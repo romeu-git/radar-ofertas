@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar de Ofertas — Apresentação Executiva, Auditoria &amp; Roadmap</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background: #F8F9FC; --card: #FFFFFF; --foreground: #111318; --muted-foreground: #4B5563; --border: #E5E7EB; --accent: #F1F3F9; --primary: #D9381E; } body { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; }
+    .slide { display: none; }
+    .slide.active { display: block; animation: slideFade 220ms cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    @media print {
+      .no-print { display: none !important; }
+      .slide { display: block !important; page-break-after: always; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Presenter Bar -->
+    <header class="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 sm:px-6 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="h-8 w-8 rounded-lg bg-[#D9381E] text-white flex items-center justify-center font-extrabold text-sm shrink-0">
+            R
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-bold leading-tight truncate">Radar de Ofertas — Deck Executivo &amp; Técnico</p>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">Auditoria v4 • Arquitetura • Gargalos • Roadmap</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="slideCounter" class="text-xs font-mono tabular px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+            01 / 11
+          </span>
+          <button id="btnIndex" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[#D9381E] transition-colors">
+            Índice
+          </button>
+          <button id="btnPrint" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[#D9381E] transition-colors hidden sm:inline-flex">
+            PDF / Imprimir
+          </button>
+          <div class="inline-flex items-center rounded-md border border-[var(--border)] overflow-hidden">
+            <button id="btnPrev" type="button" class="px-3 py-1.5 text-xs font-bold bg-[var(--background)] hover:bg-[var(--accent)] disabled:opacity-40 transition-colors" aria-label="Slide anterior">
+              ← Anterior
+            </button>
+            <button id="btnNext" type="button" class="px-3 py-1.5 text-xs font-bold bg-[#D9381E] text-white hover:bg-[#B82B14] disabled:opacity-40 transition-colors" aria-label="Próximo slide">
+              Próximo →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="max-w-6xl mx-auto mt-2.5 h-1 rounded-full bg-[var(--border)] overflow-hidden">
+        <div id="progressBar" class="h-full bg-[#D9381E] transition-all duration-300" style="width: 9.09%;"></div>
+      </div>
+
+      <!-- Collapsible Slide Index -->
+      <div id="indexDrawer" class="hidden max-w-6xl mx-auto mt-3 pt-3 border-t border-[var(--border)]">
+        <div id="indexGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5"></div>
+      </div>
+    </header>
+
+    <!-- Slide Viewport -->
+    <main class="flex-1 px-4 sm:px-6 py-6 sm:py-8">
+      <div class="max-w-6xl mx-auto">
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 1: CAPA -->
+        <!-- ============================================================ -->
+        <section class="slide active" data-title="1. Capa &amp; Resumo Executivo">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-sm">
+            <div class="p-6 sm:p-10 bg-[#111318] text-white relative overflow-hidden">
+              <div class="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#D9381E]/25 blur-3xl pointer-events-none"></div>
+              <div class="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#146EB4]/20 blur-3xl pointer-events-none"></div>
+              <div class="relative space-y-5">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-3 py-1 rounded-full bg-[#D9381E] text-white font-bold uppercase tracking-wider">
+                    Revisão v4 • Dezembro 2026
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#FFE600] text-[#2D3277] font-bold">Mercado Livre</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#146EB4] text-white font-bold">Amazon Brasil</span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#EE4D2D] text-white font-bold">Shopee</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl">
+                  Radar de Ofertas: Auditoria Técnica, Evolução do Produto &amp; Roadmap
+                </h1>
+
+                <p class="text-sm sm:text-base text-[#D1D5DB] max-w-3xl leading-relaxed">
+                  Plataforma Full-Stack de monitoramento histórico de preços, detecção de falsas promoções, centralização de cupons, vitrines compartilháveis e automação de links de afiliado para os três maiores marketplaces do Brasil.
+                </p>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+                  <div class="rounded-xl bg-[#1B1F29] border border-[#272C38] p-4">
+                    <p class="text-xs text-[#9CA3AF] uppercase font-bold tracking-wider">Testes Automatizados</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular text-[#34D399] mt-1">46 / 46</p>
+                    <p class="text-xs text-[#9CA3AF] mt-1">10 suítes Vitest + E2E live</p>
+                  </div>
+                  <div class="rounded-xl bg-[#1B1F29] border border-[#272C38] p-4">
+                    <p class="text-xs text-[#9CA3AF] uppercase font-bold tracking-wider">Defeitos Auditados</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular text-[#FF8A75] mt-1">15 / 15</p>
+                    <p class="text-xs text-[#9CA3AF] mt-1">D1 a D15 corrigidos e provados</p>
+                  </div>
+                  <div class="rounded-xl bg-[#1B1F29] border border-[#272C38] p-4">
+                    <p class="text-xs text-[#9CA3AF] uppercase font-bold tracking-wider">Qualidade &amp; Design</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular text-white mt-1">0 Erros</p>
+                    <p class="text-xs text-[#9CA3AF] mt-1">ESLint, Build e designmd lint</p>
+                  </div>
+                  <div class="rounded-xl bg-[#1B1F29] border border-[#272C38] p-4">
+                    <p class="text-xs text-[#9CA3AF] uppercase font-bold tracking-wider">Segurança CSP</p>
+                    <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular text-[#38BDF8] mt-1">100%</p>
+                    <p class="text-xs text-[#9CA3AF] mt-1">Nonce dinâmico em 16/16 scripts</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--muted-foreground)]">
+              <span>Use as teclas <strong class="text-[var(--foreground)]">← / →</strong> ou <strong class="text-[var(--foreground)]">Espaço</strong> para navegar pelos 11 slides.</span>
+              <span class="font-mono">Fonte: docs/AUDITORIA_E_MELHORIAS.md + DESIGN.md</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 2: ARQUITETURA & DOCUMENTAÇÃO -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="2. Arquitetura &amp; Documentação">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">Fundação Técnica</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Arquitetura Limpa, Desacoplada &amp; Pronta para Escalar</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Cada integração externa (marketplaces, canais de alerta, webhooks de pagamento e rate-limit) está isolada atrás de contratos tipados.
+              </p>
+            </div>
+
+            <!-- Architecture Flow Diagram -->
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 overflow-x-auto">
+              <div class="min-w-[680px] grid grid-cols-5 gap-3 items-center text-xs">
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+                  <p class="font-bold text-[#D9381E]">1. Entrada</p>
+                  <p class="font-semibold">URL / Lote / Cron</p>
+                  <p class="text-[var(--muted-foreground)]">Normalizador limpa UTMs &amp; #fragment, identifica ML / Amazon / Shopee.</p>
+                </div>
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+                  <p class="font-bold text-[#146EB4]">2. Adapters</p>
+                  <p class="font-semibold">MarketplaceAdapter</p>
+                  <p class="text-[var(--muted-foreground)]">ML (OAuth2), Amazon, Shopee ou Mock ativável via env flag.</p>
+                </div>
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+                  <p class="font-bold text-[#047857]">3. Inteligência</p>
+                  <p class="font-semibold">Snapshot + O(1)</p>
+                  <p class="text-[var(--muted-foreground)]">Série imutável + materialização em Product (mínima, média 30d, falsa promo).</p>
+                </div>
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+                  <p class="font-bold text-[#D9381E]">4. Monetização</p>
+                  <p class="font-semibold">Rewriter + Cupons</p>
+                  <p class="text-[var(--muted-foreground)]">Link afiliado + melhor cupom + telemetria anti-bot em /api/out.</p>
+                </div>
+                <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 space-y-1">
+                  <p class="font-bold text-[#7C3AED]">5. Distribuição</p>
+                  <p class="font-semibold">Canais &amp; Vitrines</p>
+                  <p class="text-[var(--muted-foreground)]">Alertas (cooldown), Central de Grupos, Vitrines /u/[slug] e Extensão MV3.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm">Stack Escolhida</p>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li><strong class="text-[var(--foreground)]">Next.js 15 App Router + TS:</strong> SSR seguro, API routes e middleware de borda.</li>
+                  <li><strong class="text-[var(--foreground)]">Prisma ORM:</strong> SQLite local zero-setup, pronto para migrar para PostgreSQL.</li>
+                  <li><strong class="text-[var(--foreground)]">Zod + Recharts + Vitest:</strong> Validação estrita, gráficos e testes rápidos.</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm">Documentação Viva</p>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li><strong class="text-[var(--foreground)]">docs/AUDITORIA_E_MELHORIAS.md:</strong> Decisões, 15 defeitos, falhas reais e roadmap.</li>
+                  <li><strong class="text-[var(--foreground)]">DESIGN.md + tailwind.tokens.json:</strong> Fonte única de verdade visual (WCAG AA).</li>
+                  <li><strong class="text-[var(--foreground)]">extensions/radar-ofertas-coupons:</strong> Extensão Manifest V3 documentada.</li>
+                </ul>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm">Por que Materialização O(1)?</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Ler arrays ilimitados de snapshots a cada abertura do Dashboard destruiria a performance. Ao materializar mínima histórica, média 30d, variação e sparkline direto em <code class="font-mono">Product</code>, o Dashboard carrega em tempo constante independente do histórico acumulado.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 3: DESIGN SYSTEM -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="3. Design System &amp; Identidade">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">@google/design.md • WCAG AA</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Sistema Visual: Graphite &amp; Solar Coral + Marcas Oficiais</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Saímos de um visual básico genérico para um terminal de inteligência de ofertas validado automaticamente com <code class="font-mono">designmd lint</code> (0 erros, 0 avisos).
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <!-- Palette Tokens -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Paleta Core da Plataforma (42 tokens)</p>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <div class="flex items-center gap-2.5 p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <span class="h-8 w-8 rounded-md bg-[#111318] border border-white/15 shrink-0"></span>
+                    <div><p class="font-bold">Rich Graphite</p><p class="font-mono text-[var(--muted-foreground)]">#111318</p></div>
+                  </div>
+                  <div class="flex items-center gap-2.5 p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <span class="h-8 w-8 rounded-md bg-[#D9381E] shrink-0"></span>
+                    <div><p class="font-bold">Solar Coral</p><p class="font-mono text-[var(--muted-foreground)]">#D9381E</p></div>
+                  </div>
+                  <div class="flex items-center gap-2.5 p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <span class="h-8 w-8 rounded-md bg-[#047857] shrink-0"></span>
+                    <div><p class="font-bold">Emerald Profit</p><p class="font-mono text-[var(--muted-foreground)]">#047857</p></div>
+                  </div>
+                  <div class="flex items-center gap-2.5 p-2 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                    <span class="h-8 w-8 rounded-md bg-[#146EB4] shrink-0"></span>
+                    <div><p class="font-bold">Prime Blue</p><p class="font-mono text-[var(--muted-foreground)]">#146EB4</p></div>
+                  </div>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] pt-1">
+                  Números financeiros utilizam tipografia tabular (<code class="font-mono">JetBrains Mono</code> / <code class="font-mono">tabular-nums</code>) para leitura vertical instantânea.
+                </p>
+              </div>
+
+              <!-- Marketplace Brand Rules -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Paletas Oficiais Documentadas dos Marketplaces</p>
+                <div class="space-y-2.5 text-xs">
+                  <div class="p-3 rounded-lg border-2 border-[#FFE600] bg-[#FFFBE0] text-[#2D3277] flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-extrabold">Mercado Livre</p>
+                      <p class="font-mono">#FFE600 • #2D3277 • #3483FA</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#2D3277] text-[#FFE600] font-bold">Tag &amp; Cupom</span>
+                  </div>
+                  <div class="p-3 rounded-lg border-2 border-[#146EB4] bg-[#EFF6FF] text-[#232F3E] flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-extrabold">Amazon Brasil</p>
+                      <p class="font-mono">#FF9900 • #232F3E • #146EB4 (Analytics)</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#146EB4] text-white font-bold">Azul Oficial</span>
+                  </div>
+                  <div class="p-3 rounded-lg border-2 border-[#EE4D2D] bg-[#FFEBE6] text-[#222222] flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-extrabold">Shopee</p>
+                      <p class="font-mono">#EE4D2D • #D0011B • #FF7337</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#EE4D2D] text-white font-bold">Ticket Coral</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 4: O QUE FOI FEITO — CORE & INTELIGÊNCIA -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="4. Entregas: Core &amp; Inteligência">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">O Que Foi Construído • Parte 1</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Monitoramento, Inteligência de Preços &amp; Experiência</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Funcionalidades prontas e testadas ponta a ponta para transformar coleta de preços em decisão de compra clara.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-[#D9381E]/15 text-[#D9381E] font-bold">Dashboard v4</span>
+                <h3 class="text-sm font-bold">Novo Gráfico Comparativo (até 10 itens)</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Alterna entre <strong>Curva em Área Gradiente</strong> (Base 0% normalizada ou R$) e <strong>Ranking 30d</strong> em barras horizontais, com seleção persistida em <code class="font-mono">localStorage</code> e micro-KPIs da cesta.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-[#047857]/15 text-[#047857] font-bold">Inteligência</span>
+                <h3 class="text-sm font-bold">Falsa Promoção &amp; Mínima Histórica</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Detecta automaticamente inflação artificial ("metade do dobro"), remove falsas promoções e esgotados do KPI de economia e exibe sparklines 30d em cada produto.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-[#146EB4]/15 text-[#146EB4] font-bold">Finanças</span>
+                <h3 class="text-sm font-bold">Simulador Pix + Cashback vs. Parcelado</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Calcula o valor presente das parcelas sem juros (CDI ~0,85% a.m.) versus desconto à vista + cupom + cashback e recomenda matematicamente a melhor forma de pagar.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-[#7C3AED]/15 text-[#7C3AED] font-bold">Produtividade</span>
+                <h3 class="text-sm font-bold">Importação em Massa &amp; Calibração</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Modal importa até <strong>20 URLs de uma vez</strong> com relatório por linha (Criado / Já existe / Inválido). No modo mock, permite calibrar o preço real do anúncio.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-[#047857]/15 text-[#047857] font-bold">Alertas</span>
+                <h3 class="text-sm font-bold">Queda, Volta ao Estoque &amp; Resumos</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Gatilhos por preço-alvo, queda %, <strong>Restock Alert</strong> (<code class="font-mono">OUT_OF_STOCK → IN_STOCK</code>) com cooldown anti-spam e worker dedicado de resumos (E-mail/Telegram).
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <span class="inline-block px-2 py-0.5 rounded bg-[#D9381E]/15 text-[#D9381E] font-bold">Personalização</span>
+                <h3 class="text-sm font-bold">Miniaturas &amp; 16 Ícones Selecionáveis</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Usa a primeira foto do anúncio por padrão; caso não exista ou o cliente prefira, oferece 16 ícones curados editáveis direto no Dashboard ou na página do produto.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 5: O QUE FOI FEITO — CONVERSÃO, CUPONS & VITRINES -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="5. Entregas: Cupons, Vitrines &amp; Analytics">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">O Que Foi Construído • Parte 2</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Motor de Conversão, Cupons, Vitrines &amp; Telemetria</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Ecossistema completo para maximizar cliques qualificados e receita de afiliados com fricção mínima.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <h3 class="text-sm font-bold flex items-center justify-between">
+                  <span>Comparador Cross-Marketplace + Agrupador Visual</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">/compare</span>
+                </h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Compara o mesmo produto nas 3 lojas aplicando o melhor cupom elegível. O vencedor destaca-se na cor oficial da marca; 2º e 3º (mais caro) ficam neutros sem ruído visual. Admin agrupa produtos visualmente sem mexer no banco.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <h3 class="text-sm font-bold flex items-center justify-between">
+                  <span>Hub de Cupons + Extensão Chrome/Edge MV3</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">/coupons</span>
+                </h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Tickets picotados com paleta multi-tom de cada loja, voto único por usuário (<code class="font-mono">CouponVote</code>) e ação 1-clique que copia o código, redireciona com link afiliado e passa <code class="font-mono">#radar_coupon=</code> para a extensão (detectada no banner do Dashboard).
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <h3 class="text-sm font-bold flex items-center justify-between">
+                  <span>Estúdio de Vitrines Compartilháveis</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">/lists &amp; /u/[slug]</span>
+                </h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Páginas públicas sem login com <strong>6 presets</strong>, 5 seletores de cor (fundo, banner, cards, borda, destaque), 3 layouts (<code class="font-mono">2 col</code>, <code class="font-mono">3 col</code>, <code class="font-mono">Lista</code>), <strong>Live Preview</strong>, assinatura privada e auto-contraste WCAG.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <h3 class="text-sm font-bold flex items-center justify-between">
+                  <span>Central de Grupos &amp; Performance de Afiliados</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">/admin/analytics</span>
+                </h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Curadoria para WhatsApp/Telegram com links rastreáveis (<code class="font-mono">source=GROUP</code> em HTTPS) e painel de telemetria com gráfico empilhado (ML amarelo/navy, <strong>Amazon azul #146EB4</strong>, Shopee laranja), origem do tráfego e comissão estimada.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 6: MELHORIAS & SEGURANÇA -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="6. Melhorias &amp; Segurança">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#047857]">Hardening Pré-Monetização</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Blindagem de Segurança Aplicada (15 Defeitos Sanados)</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Base preparada para contas reais com login/senha e integração futura com gateways de pagamento — sem 2FA neste momento para preservar a simplicidade do onboarding.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#047857]">1. Sessões &amp; Login</p>
+                <p class="text-[var(--muted-foreground)]">Sessões revogáveis no DB (<code class="font-mono">tokenHash</code>), lockout contra brute-force, rate-limit distribuído e reset de senha hasheado.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#047857]">2. CSP Nonce Dinâmico</p>
+                <p class="text-[var(--muted-foreground)]">Nonce criptográfico único por requisição no middleware; zero <code class="font-mono">unsafe-inline</code> / <code class="font-mono">unsafe-eval</code> em produção.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#047857]">3. CSRF &amp; CORS</p>
+                <p class="text-[var(--muted-foreground)]">Validação <code class="font-mono">Origin/Host</code> em todas as mutações API, <code class="font-mono">GET /api/cron</code> restrito a Bearer e CORS fechado por allowlist.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#047857]">4. Criptografia &amp; SSRF</p>
+                <p class="text-[var(--muted-foreground)]">Tokens de webhook cifrados com <strong>AES-256-GCM</strong> e bloqueio SSRF contra IPs internos/localhost/cloud metadata.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#146EB4]">5. Anti-Open-Redirect</p>
+                <p class="text-[var(--muted-foreground)]">URLs de destino de cupons restritas via allowlist estrita HTTPS dos domínios oficiais dos 3 marketplaces.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#146EB4]">6. Anti-Bot Click-Fraud</p>
+                <p class="text-[var(--muted-foreground)]">Rate-limit + filtro de crawlers/previewers (WhatsApp, Telegram, Googlebot) em <code class="font-mono">/api/out</code> protege métricas.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#146EB4]">7. Anti-Abuso &amp; XSS</p>
+                <p class="text-[var(--muted-foreground)]">Voto único atômico em cupons, bloqueio de CSS injection nos temas de vitrine e limites por plano server-side.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <p class="font-bold text-[#146EB4]">8. Pagamentos Ready</p>
+                <p class="text-[var(--muted-foreground)]"><code class="font-mono">/api/webhooks/payments</code> com assinatura HMAC, idempotência (<code class="font-mono">WebhookEvent</code>) e trilha em <code class="font-mono">AuditLog</code>.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 7: GARGALOS, FALHAS REAIS & LIÇÕES APRENDIDAS -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="7. Gargalos &amp; Desafios Reais">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#B91C1C]">Transparência Técnica</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Gargalos Atuais, Erros Enfrentados &amp; Como Mitigamos</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                O que realmente deu trabalho durante a construção e os principais gargalos antes de escalar para centenas ou milhares de usuários.
+              </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-[var(--background)] border-b border-[var(--border)] uppercase tracking-wider text-[var(--muted-foreground)]">
+                  <tr>
+                    <th class="p-3">Gargalo / Problema</th>
+                    <th class="p-3">Causa Raiz Observada</th>
+                    <th class="p-3">Mitigação Atual (MVP)</th>
+                    <th class="p-3">Solução Definitiva (Escala)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  <tr>
+                    <td class="p-3 font-bold">APIs Reais dos Marketplaces</td>
+                    <td class="p-3 text-[var(--muted-foreground)]">ML retorna <code class="font-mono">403 PolicyAgent</code> / <code class="font-mono">401</code> sem OAuth2; HTML aciona barreira anti-bot.</td>
+                    <td class="p-3">Modo Mock transparente + OAuth2 ML pronto + calibração manual.</td>
+                    <td class="p-3 font-semibold text-[#047857]">Ativar OAuth2 ML + Amazon PA-API + Shopee Open API.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">SQLite &amp; Concorrência</td>
+                    <td class="p-3 text-[var(--muted-foreground)]">Escrita single-writer trava sob múltiplos workers/usuários simultâneos.</td>
+                    <td class="p-3">Perfeito para dev local zero-custo; schema já compatível.</td>
+                    <td class="p-3 font-semibold text-[#047857]">Migrar para PostgreSQL (Neon / Supabase) + Upstash Redis.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">Worker Sequencial</td>
+                    <td class="p-3 text-[var(--muted-foreground)]"><code class="font-mono">check-prices</code> percorre produtos em série; acima de ~50 itens arrisca timeout HTTP.</td>
+                    <td class="p-3">Rápido no MVP + leitura O(1) materializada no Dashboard.</td>
+                    <td class="p-3 font-semibold text-[#047857]">Fan-out em fila assíncrona (BullMQ / QStash) com retry.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">Links Curtos Mobile</td>
+                    <td class="p-3 text-[var(--muted-foreground)]"><code class="font-mono">amzn.to</code>, <code class="font-mono">shope.ee</code> e <code class="font-mono">meli.la</code> não expõem o ID na URL curta.</td>
+                    <td class="p-3">Mensagem clara orientando colar o link expandido.</td>
+                    <td class="p-3 font-semibold text-[#047857]">Resolvedor <code class="font-mono">HEAD</code> server-side com allowlist anti-SSRF.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold">Build &amp; Ambiente Windows</td>
+                    <td class="p-3 text-[var(--muted-foreground)]">Cache <code class="font-mono">.next</code> misturado (<code class="font-mono">./897.js</code>) e lock <code class="font-mono">EPERM</code> na DLL do Prisma.</td>
+                    <td class="p-3">Protocolo fixo: encerrar porta 3000 e limpar <code class="font-mono">.next</code> antes do build.</td>
+                    <td class="p-3 font-semibold text-[#047857]">CI/CD Linux (GitHub Actions + Vercel / Docker).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 8: DECISÃO ESTRATÉGICA — MODELO DE NEGÓCIO -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="8. Estratégia: Admin vs. Multi-Afiliados">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">Decisão de Produto &amp; Receita</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Performance de Afiliados: Só Para Você ou SaaS Para Afiliados?</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Hoje o painel <code class="font-mono">/admin/analytics</code> é exclusivo do Admin (suas tags do <code class="font-mono">.env</code>). A arquitetura permite evoluir para o <strong>Modelo Híbrido</strong> — somando comissões próprias + MRR recorrente.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full border border-[var(--border)] font-bold">Modelo A (Atual)</span>
+                <h3 class="text-base font-bold">B2C Caçador + Você Monetiza</h3>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li>Usuários monitoram preços e compartilham vitrines grátis.</li>
+                  <li>100% dos cliques usam <strong>suas tags</strong> de afiliado.</li>
+                  <li>Painel de performance visível apenas para você (Admin).</li>
+                  <li><strong>Prós:</strong> Simplicidade máxima e zero risco multi-tenant.</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full border border-[var(--border)] font-bold">Modelo B</span>
+                <h3 class="text-base font-bold">SaaS B2B para Afiliados</h3>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li>Criadores e donos de grupos pagam mensalidade.</li>
+                  <li>Cada conta pluga suas tags Amazon, ML e Shopee.</li>
+                  <li>Cada afiliado acessa seu próprio dashboard de cliques.</li>
+                  <li><strong>Risco:</strong> Você abre mão das comissões diretas da base.</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border-2 border-[#D9381E] bg-[#D9381E]/5 p-5 space-y-2.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#D9381E] text-white font-bold">Recomendado ★</span>
+                <h3 class="text-base font-bold">Modelo Híbrido (2 Camadas)</h3>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li><strong class="text-[var(--foreground)]">FREE / PRO (R$ 0–29):</strong> Foco no consumidor; cliques monetizam <strong>suas tags</strong>.</li>
+                  <li><strong class="text-[var(--foreground)]">AGENCY (R$ 97/mês):</strong> Destrava tags próprias cifradas (AES-GCM), Central de Grupos e Analytics individual por <code class="font-mono">ownerUserId</code>.</li>
+                  <li><strong>Resultado:</strong> Comissão de afiliado + receita recorrente previsível (MRR).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 9: SUGESTÕES CRIATIVAS DE ALTO IMPACTO -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="9. Sugestões de Alto Impacto">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">Visão de Produto • Sugestões Novas</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">6 Ideias de Alto ROI Para Diferenciar a Plataforma</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Funcionalidades de alto impacto em aquisição orgânica, retenção e taxa de conversão (CTR) que se encaixam direto na base atual.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm text-[#D9381E]">1. OpenGraph Dinâmico nas Vitrines</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Gerar capa automática (<code class="font-mono">opengraph-image.tsx</code>) com título, cores da vitrine e menor preço ao colar <code class="font-mono">/u/slug</code> no WhatsApp/Instagram. Aumenta muito os cliques orgânicos.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm text-[#146EB4]">2. Bot Telegram <code class="font-mono">/monitorar</code></p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  O usuário encaminha um link direto no Telegram; o bot já responde com histórico 30d, melhor cupom, veredito de falsa promoção e cadastra o alerta sem precisar abrir o navegador.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm text-[#047857]">3. "Seguir Vitrine" + Captura de Leads</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Visitantes de uma vitrine pública podem se inscrever para receber alerta quando qualquer item daquela lista cair de preço — transformando tráfego social em base própria.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm text-[#7C3AED]">4. Radar Público de Quedas (SEO)</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Página pública indexável no Google listando as maiores quedas reais verificadas nas últimas 24h (excluindo falsas promoções), atraindo tráfego orgânico constante.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm text-[#D97706]">5. Evolução do Estúdio de Vitrines</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Manter guardrails de contraste/segurança e adicionar: imagem de capa curada no banner, links sociais do criador (IG/YouTube/Grupo) e dedupe de visualizações por IP.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+                <p class="font-bold text-sm text-[#0F766E]">6. Veredito "Compre Agora ou Espere"</p>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">
+                  Score simples (0 a 100) combinando distância da mínima de 90 dias, presença de cupom e estabilidade de estoque para acelerar a decisão de compra.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 10: ROADMAP PRIORIZADO -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="10. Roadmap Priorizado (P0–P3)">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#D9381E]">Plano de Evolução</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Roadmap Priorizado: Do MVP Local à Operação em Escala</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">
+                Sequenciamento projetado para manter custo zero na largada e só investir quando houver tração validada.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div class="rounded-xl border-t-4 border-t-[#D9381E] border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm">P0 • Go-Live</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">Sem. 1–2</span>
+                </div>
+                <p class="text-[11px] font-semibold text-[#047857]">Custo: R$ 0 (Free Tiers)</p>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li>Migrar SQLite → <strong>PostgreSQL</strong> (Neon/Supabase).</li>
+                  <li>Ativar <strong>Upstash Redis</strong> para rate-limit real.</li>
+                  <li>Conectar <strong>Resend</strong> (e-mails &amp; reset senha).</li>
+                  <li>Deploy HTTPS (ativa <code class="font-mono">source=GROUP</code> e cookies Secure).</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border-t-4 border-t-[#146EB4] border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm">P1 • Dados Reais</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">Sem. 3–6</span>
+                </div>
+                <p class="text-[11px] font-semibold text-[#146EB4]">Custo: US$ 5 (Chrome Store)</p>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li>OAuth2 <strong>Mercado Livre</strong> + <strong>Amazon PA-API</strong> + <strong>Shopee API</strong>.</li>
+                  <li>Resolvedor seguro de links curtos mobile.</li>
+                  <li>OpenGraph dinâmico para <code class="font-mono">/u/[slug]</code>.</li>
+                  <li>Publicar Extensão na Chrome Web Store.</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border-t-4 border-t-[#047857] border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm">P2 • Monetização</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">Mês 2–3</span>
+                </div>
+                <p class="text-[11px] font-semibold text-[#047857]">Foco: Receita &amp; Tração</p>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li>Checkout <strong>Stripe / Mercado Pago / Asaas</strong> ligado ao webhook HMAC.</li>
+                  <li>Bot Telegram <code class="font-mono">/monitorar</code> + seguir vitrine.</li>
+                  <li>Feed público SEO de quedas reais.</li>
+                  <li>Dedupe de <code class="font-mono">viewsCount</code> por IP/hora.</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border-t-4 border-t-[#7C3AED] border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm">P3 • Escala SaaS</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">Mês 4+</span>
+                </div>
+                <p class="text-[11px] font-semibold text-[#7C3AED]">Foco: 10k+ Produtos</p>
+                <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+                  <li>Fila assíncrona <strong>BullMQ / QStash</strong> para <code class="font-mono">check-prices</code>.</li>
+                  <li>Multi-tenant <strong>Plano AGENCY</strong> (tags &amp; analytics por afiliado).</li>
+                  <li>Score "Compre Agora ou Espere" (90d).</li>
+                  <li>PWA mobile com Web Push alerts.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SLIDE 11: PRÓXIMOS PASSOS IMEDIATOS -->
+        <!-- ============================================================ -->
+        <section class="slide" data-title="11. Checklist de Retomada">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+            <div class="p-6 sm:p-10 bg-[#111318] text-white space-y-6">
+              <div class="space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#047857] text-white text-xs font-bold uppercase tracking-wider">
+                  Pronto Para Retomar Quando Voltar
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+                  Checklist de Decisões &amp; Validação Visual
+                </h2>
+                <p class="text-sm text-[#D1D5DB] max-w-2xl">
+                  O servidor local está rodando em <code class="font-mono text-[#FF8A75]">http://localhost:3000</code> com todas as melhorias da v4 ativas.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="rounded-xl bg-[#1B1F29] border border-[#272C38] p-5 space-y-2.5">
+                  <p class="text-sm font-bold text-[#FF8A75]">Rotas para Testar no Navegador</p>
+                  <ul class="space-y-1.5 text-[#D1D5DB] font-mono">
+                    <li>• / — Novo gráfico (Área + Ranking 30d) &amp; ícones</li>
+                    <li>• /compare — Vencedor na cor da marca &amp; agrupador</li>
+                    <li>• /coupons — Tickets picotados &amp; voto único</li>
+                    <li>• /lists — Estúdio visual da vitrine (Live Preview)</li>
+                    <li>• /u/setup-home-office-2026 — Vitrine pública</li>
+                    <li>• /admin/analytics — Performance (Amazon Azul #146EB4)</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-xl bg-[#1B1F29] border border-[#272C38] p-5 space-y-2.5">
+                  <p class="text-sm font-bold text-[#34D399]">4 Decisões Para a Próxima Sessão</p>
+                  <ol class="space-y-2 text-[#D1D5DB] list-decimal pl-4">
+                    <li>Confirmar o <strong>Modelo Híbrido</strong> (painel de afiliados também para assinantes <code class="font-mono">AGENCY</code>) ou manter exclusivo Admin.</li>
+                    <li>Definir o nível extra de liberdade nas <strong>Vitrines</strong> (imagem de capa, links sociais, OpenGraph).</li>
+                    <li>Escolher se o próximo passo será <strong>Deploy P0 (PostgreSQL + HTTPS)</strong> ou novas features locais (Bot Telegram / OpenGraph).</li>
+                    <li>Validar o novo estilo do <strong>Gráfico do Dashboard</strong> e a paleta final das páginas.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Bottom Dot Navigation -->
+    <footer class="no-print border-t border-[var(--border)] bg-[var(--card)] px-4 py-3">
+      <div id="dotsRow" class="max-w-6xl mx-auto flex items-center justify-center gap-2 flex-wrap"></div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const total = slides.length;
+      let current = 0;
+
+      const counterEl = document.getElementById("slideCounter");
+      const progressEl = document.getElementById("progressBar");
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      const btnIndex = document.getElementById("btnIndex");
+      const btnPrint = document.getElementById("btnPrint");
+      const indexDrawer = document.getElementById("indexDrawer");
+      const indexGrid = document.getElementById("indexGrid");
+      const dotsRow = document.getElementById("dotsRow");
+
+      function renderControls() {
+        slides.forEach((s, i) => s.classList.toggle("active", i === current));
+        counterEl.textContent = String(current + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+        progressEl.style.width = (((current + 1) / total) * 100).toFixed(2) + "%";
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        Array.from(dotsRow.children).forEach((dot, i) => {
+          dot.className = i === current
+            ? "h-2.5 w-8 rounded-full bg-[#D9381E] transition-all cursor-pointer"
+            : "h-2.5 w-2.5 rounded-full bg-[var(--border)] hover:bg-[var(--muted-foreground)] transition-all cursor-pointer";
+        });
+
+        Array.from(indexGrid.children).forEach((btn, i) => {
+          btn.className = i === current
+            ? "text-left text-xs font-bold px-2.5 py-1.5 rounded-md bg-[#D9381E] text-white truncate"
+            : "text-left text-xs font-medium px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[#D9381E] truncate";
+        });
+      }
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(total - 1, idx));
+        renderControls();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      slides.forEach((s, i) => {
+        const title = s.getAttribute("data-title") || ("Slide " + (i + 1));
+
+        const idxBtn = document.createElement("button");
+        idxBtn.type = "button";
+        idxBtn.textContent = title;
+        idxBtn.addEventListener("click", () => {
+          goTo(i);
+          indexDrawer.classList.add("hidden");
+        });
+        indexGrid.appendChild(idxBtn);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", title);
+        dot.title = title;
+        dot.addEventListener("click", () => goTo(i));
+        dotsRow.appendChild(dot);
+      });
+
+      btnPrev.addEventListener("click", () => goTo(current - 1));
+      btnNext.addEventListener("click", () => goTo(current + 1));
+      btnIndex.addEventListener("click", () => indexDrawer.classList.toggle("hidden"));
+      if (btnPrint) btnPrint.addEventListener("click", () => window.print());
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          goTo(total - 1);
+        }
+      });
+
+      renderControls();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Radar de Ofertas — Cupons Automáticos BR",
+  "version": "0.1.0",
+  "description": "Mostra e aplica automaticamente os melhores cupons do Hub Radar de Ofertas no Mercado Livre, Amazon Brasil e Shopee.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*",
+    "https://*.mercadolivre.com.br/*",
+    "https://*.amazon.com.br/*",
+    "https://*.shopee.com.br/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Radar de Ofertas — Cupons"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:3000/*",
+        "http://127.0.0.1:3000/*",
+        "https://*.radarofertas.com.br/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.mercadolivre.com.br/*",
+        "https://*.amazon.com.br/*",
+        "https://*.shopee.com.br/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

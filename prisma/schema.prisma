@@ -1,0 +1,421 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // MVP local com SQLite; para produção em PostgreSQL troque provider para "postgresql" e ajuste DATABASE_URL.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// USUÁRIOS, PLANOS, SESSÕES REVOGÁVEIS E AUDITORIA DE SEGURANÇA
+// ============================================================================
+model User {
+  id                  String    @id @default(cuid())
+  name                String
+  email               String    @unique
+  passwordHash        String    @map("password_hash")
+  role                String    @default("USER") // "USER" | "ADMIN"
+  plan                String    @default("FREE") // "FREE" | "PRO" | "AGENCY"
+  emailVerifiedAt     DateTime? @map("email_verified_at")
+  failedLoginAttempts Int       @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
+  stripeCustomerId    String?   @map("stripe_customer_id")
+  telegramChatId         String?   @map("telegram_chat_id")
+  whatsappPhone          String?   @map("whatsapp_phone")
+  compareSelectedIdsJson String?   @map("compare_selected_ids_json")
+  chartSelectedIdsJson   String?   @map("chart_selected_ids_json")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  auditLogs           AuditLog[]
+  monitors            PriceMonitor[]
+  notifications       NotificationLog[]
+  approvedOffers      BroadcastOffer[]     @relation("ApprovedByUser")
+  wishlists           Wishlist[]
+  couponVotes         CouponVote[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  userAgent String?   @map("user_agent")
+  ipAddress String?   @map("ip_address")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  action    String
+  resource  String?
+  ipAddress String?  @map("ip_address")
+  metadata  String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+model WebhookEvent {
+  id              String   @id @default(cuid())
+  provider        String   // "STRIPE" | "MERCADO_PAGO" | "ASAAS"
+  externalEventId String   @unique @map("external_event_id")
+  eventType       String   @map("event_type")
+  payload         String
+  processedAt     DateTime @default(now()) @map("processed_at")
+
+  @@index([provider, processedAt])
+  @@map("webhook_events")
+}
+
+// ============================================================================
+// PRODUTO CANÔNICO (AGRUPAMENTO CROSS-MARKETPLACE PARA MELHOR PREÇO)
+// ============================================================================
+model CanonicalProduct {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  brand     String?
+  ean       String?
+  category  String   @default("GERAL")
+  imageUrl  String?  @map("image_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  listings Product[]
+
+  @@index([category])
+  @@map("canonical_products")
+}
+
+// ============================================================================
+// OFERTA DE PRODUTO EM UM MARKETPLACE (COM INTELIGÊNCIA MATERIALIZADA O(1))
+// ============================================================================
+model Product {
+  id                   String    @id @default(cuid())
+  canonicalProductId   String?   @map("canonical_product_id")
+  marketplace          String    // "MERCADO_LIVRE" | "AMAZON" | "SHOPEE"
+  externalId           String    @map("external_id")
+  canonicalUrl         String    @map("canonical_url")
+  title                String
+  category             String    @default("GERAL")
+  imageUrl             String?   @map("image_url")
+  customIcon           String?   @map("custom_icon")
+  currentPriceCents    Int       @map("current_price_cents")
+  originalPriceCents   Int?      @map("original_price_cents")
+  inStock              Boolean   @default(true) @map("in_stock")
+  sellerName           String?   @map("seller_name")
+  priceSource          String    @default("MOCK") @map("price_source") // "LIVE_API" | "MOCK" | "MANUAL"
+  clickCount           Int       @default(0) @map("click_count")
+  lastCheckedAt        DateTime  @default(now()) @map("last_checked_at")
+
+  allTimeLowCents      Int?      @map("all_time_low_cents")
+  allTimeLowAt         DateTime? @map("all_time_low_at")
+  allTimeHighCents     Int?      @map("all_time_high_cents")
+  avg30dCents          Int?      @map("avg_30d_cents")
+  change30dPercent     Float?    @map("change_30d_percent")
+  discountVsAvgPercent Float?    @map("discount_vs_avg_percent")
+  isAtAllTimeLow       Boolean   @default(false) @map("is_at_all_time_low")
+  isFakePromo          Boolean   @default(false) @map("is_fake_promo")
+  fakePromoSeverity    String    @default("NONE") @map("fake_promo_severity")
+  fakePromoReason      String?   @map("fake_promo_reason")
+  snapshotCount        Int       @default(0) @map("snapshot_count")
+  sparklineJson        String?   @map("sparkline_json")
+
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  canonicalProduct CanonicalProduct?     @relation(fields: [canonicalProductId], references: [id], onDelete: SetNull)
+  snapshots        PriceSnapshot[]
+  monitors         PriceMonitor[]
+  broadcastOffers  BroadcastOffer[]
+  wishlistItems    WishlistItem[]
+  clickEvents      AffiliateClickEvent[]
+
+  @@unique([marketplace, externalId])
+  @@index([marketplace])
+  @@index([canonicalProductId])
+  @@map("products")
+}
+
+// ============================================================================
+// HUB CENTRAL DE CUPONS + VOTO ÚNICO POR USUÁRIO
+// ============================================================================
+model Coupon {
+  id                  String    @id @default(cuid())
+  marketplace         String    // "MERCADO_LIVRE" | "AMAZON" | "SHOPEE"
+  code                String
+  title               String
+  description         String?
+  category            String    @default("GERAL")
+  discountType        String    @default("PERCENT") @map("discount_type") // "PERCENT" | "FIXED"
+  discountValue       Int       @map("discount_value")
+  minOrderCents       Int       @default(0) @map("min_order_cents")
+  maxDiscountCents    Int?      @map("max_discount_cents")
+  affiliateLandingUrl String?   @map("affiliate_landing_url")
+  expiresAt           DateTime? @map("expires_at")
+  isVerified          Boolean   @default(true) @map("is_verified")
+  isActive            Boolean   @default(true) @map("is_active")
+  workedCount         Int       @default(0) @map("worked_count")
+  failedCount         Int       @default(0) @map("failed_count")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  votes CouponVote[]
+
+  @@unique([marketplace, code])
+  @@index([marketplace, isActive])
+  @@map("coupons")
+}
+
+model CouponVote {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  couponId  String   @map("coupon_id")
+  worked    Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coupon Coupon @relation(fields: [couponId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, couponId])
+  @@index([couponId])
+  @@map("coupon_votes")
+}
+
+// ============================================================================
+// VITRINE / LISTAS DE DESEJOS COMPARTILHÁVEIS (/u/[slug])
+// ============================================================================
+model Wishlist {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  slug          String   @unique
+  title         String
+  description   String?
+  displayAuthor String?  @map("display_author")
+  themeJson     String?  @map("theme_json")
+  isPublic      Boolean  @default(true) @map("is_public")
+  viewsCount  Int      @default(0) @map("views_count")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user  User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items WishlistItem[]
+
+  @@index([userId])
+  @@map("wishlists")
+}
+
+model WishlistItem {
+  id         String   @id @default(cuid())
+  wishlistId String   @map("wishlist_id")
+  productId  String   @map("product_id")
+  note       String?
+  position   Int      @default(0)
+  addedAt    DateTime @default(now()) @map("added_at")
+
+  wishlist Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([wishlistId, productId])
+  @@map("wishlist_items")
+}
+
+// ============================================================================
+// PERFORMANCE DE AFILIADOS — TELEMETRIA DE CLIQUES E COMISSÃO ESTIMADA
+// ============================================================================
+model AffiliateClickEvent {
+  id                       String   @id @default(cuid())
+  productId                String   @map("product_id")
+  marketplace              String
+  source                   String   @default("DIRECT") // "DASHBOARD" | "COMPARE" | "COUPON" | "WISHLIST" | "GROUP" | "PRODUCT_DETAIL" | "DIRECT"
+  couponCode               String?  @map("coupon_code")
+  priceAtClickCents        Int      @default(0) @map("price_at_click_cents")
+  estimatedCommissionCents Int      @default(0) @map("estimated_commission_cents")
+  createdAt                DateTime @default(now()) @map("created_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([marketplace, createdAt])
+  @@index([source, createdAt])
+  @@map("affiliate_click_events")
+}
+
+model PriceSnapshot {
+  id                 String   @id @default(cuid())
+  productId          String   @map("product_id")
+  priceCents         Int      @map("price")
+  originalPriceCents Int?     @map("original_price")
+  inStock            Boolean  @default(true) @map("in_stock")
+  sellerName         String?  @map("seller_name")
+  checkedAt          DateTime @default(now()) @map("checked_at")
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, checkedAt])
+  @@map("price_snapshots")
+}
+
+model PriceMonitor {
+  id                    String    @id @default(cuid())
+  userId                String    @map("user_id")
+  productId             String    @map("product_id")
+  originalSubmittedUrl  String    @map("original_submitted_url")
+  initialPriceCents     Int       @map("initial_price_cents")
+  targetPriceCents      Int?      @map("target_price_cents")
+  minDropPercent        Float?    @map("min_drop_percent")
+  notifyOnRestock       Boolean   @default(true) @map("notify_on_restock")
+  alertChannel          String    @default("EMAIL") @map("alert_channel")
+  digestFrequency       String    @default("NONE") @map("digest_frequency")
+  digestChannel         String?   @map("digest_channel")
+  lastDigestSentAt      DateTime? @map("last_digest_sent_at")
+  cooldownHours         Int       @default(24) @map("cooldown_hours")
+  lastAlertedAt         DateTime? @map("last_alerted_at")
+  lastAlertedPriceCents Int?      @map("last_alerted_price_cents")
+  isActive              Boolean   @default(true) @map("is_active")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product       Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  notifications NotificationLog[]
+
+  @@unique([userId, productId])
+  @@index([isActive])
+  @@index([digestFrequency, isActive])
+  @@map("price_monitors")
+}
+
+model NotificationLog {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  monitorId     String?  @map("monitor_id")
+  channel       String
+  eventType     String   @map("event_type") // "PRICE_ALERT" | "RESTOCK_ALERT" | "DIGEST"
+  triggerReason String?  @map("trigger_reason") // "TARGET_PRICE" | "PERCENT_DROP" | "BOTH" | "RESTOCK" | "SCHEDULED_DIGEST"
+  status        String   // "SENT" | "MOCK_SENT" | "SKIPPED_COOLDOWN" | "FAILED"
+  recipient     String
+  subject       String?
+  message       String
+  affiliateUrl  String?  @map("affiliate_url")
+  priceCents    Int?     @map("price_cents")
+  errorMessage  String?  @map("error_message")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  monitor PriceMonitor? @relation(fields: [monitorId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([monitorId, createdAt])
+  @@map("notification_logs")
+}
+
+model BroadcastOffer {
+  id                 String    @id @default(cuid())
+  productId          String?   @map("product_id")
+  source             String    @default("AUTO_DROP")
+  marketplace        String
+  title              String
+  imageUrl           String?   @map("image_url")
+  originalPriceCents Int       @map("original_price_cents")
+  promoPriceCents    Int       @map("promo_price_cents")
+  discountPercent    Float     @map("discount_percent")
+  couponCode         String?   @map("coupon_code")
+  affiliateUrl       String    @map("affiliate_url")
+  isHistoricalLow    Boolean   @default(false) @map("is_historical_low")
+  isFakePromoFlagged Boolean   @default(false) @map("is_fake_promo_flagged")
+  formattedMessage   String    @map("formatted_message")
+  status             String    @default("PENDING")
+  approvedById       String?   @map("approved_by_id")
+  sentAt             DateTime? @map("sent_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  product    Product?               @relation(fields: [productId], references: [id], onDelete: SetNull)
+  approvedBy User?                  @relation("ApprovedByUser", fields: [approvedById], references: [id], onDelete: SetNull)
+  dispatches BroadcastDispatchLog[]
+
+  @@index([status, createdAt])
+  @@map("broadcast_offers")
+}
+
+model BroadcastChannelConfig {
+  id         String   @id @default(cuid())
+  name       String
+  provider   String
+  webhookUrl String   @map("webhook_url")
+  targetId   String   @map("target_id")
+  authToken  String?  @map("auth_token")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  dispatches BroadcastDispatchLog[]
+
+  @@map("broadcast_channel_configs")
+}
+
+model BroadcastDispatchLog {
+  id              String   @id @default(cuid())
+  offerId         String   @map("offer_id")
+  channelConfigId String?  @map("channel_config_id")
+  provider        String
+  status          String
+  responseBody    String?  @map("response_body")
+  errorMessage    String?  @map("error_message")
+  dispatchedAt    DateTime @default(now()) @map("dispatched_at")
+
+  offer         BroadcastOffer          @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  channelConfig BroadcastChannelConfig? @relation(fields: [channelConfigId], references: [id], onDelete: SetNull)
+
+  @@index([offerId])
+  @@map("broadcast_dispatch_logs")
+}
+
+model PriceCheckRun {
+  id               String   @id @default(cuid())
+  triggerSource    String   @map("trigger_source")
+  simulationMode   String?  @map("simulation_mode")
+  productsChecked  Int      @default(0) @map("products_checked")
+  snapshotsCreated Int      @default(0) @map("snapshots_created")
+  alertsTriggered  Int      @default(0) @map("alerts_triggered")
+  alertsSkipped    Int      @default(0) @map("alerts_skipped")
+  broadcastsQueued Int      @default(0) @map("broadcasts_queued")
+  durationMs       Int      @default(0) @map("duration_ms")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("price_check_runs")
+}
