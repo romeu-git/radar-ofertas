@@ -3,8 +3,14 @@ import { prisma } from "@/lib/db";
 import { requireApiAdmin } from "@/lib/auth/guards";
 import { rewriteToAffiliateUrl } from "@/lib/affiliates/rewriter";
 import { formatBroadcastPost } from "@/lib/broadcasts/formatter";
-import { resolveAdapterForUrl } from "@/lib/marketplaces/registry";
-import { UnsupportedMarketplaceUrlError } from "@/lib/marketplaces/url-parser";
+import {
+  assertMarketplaceAvailable,
+  resolveAdapterForUrl,
+} from "@/lib/marketplaces/registry";
+import {
+  MarketplaceComingSoonError,
+  UnsupportedMarketplaceUrlError,
+} from "@/lib/marketplaces/url-parser";
 import { createManualBroadcastSchema } from "@/lib/validation/schemas";
 
 export async function GET(request: Request) {
@@ -49,6 +55,7 @@ export async function POST(request: Request) {
     }
 
     const { normalized, adapter } = resolveAdapterForUrl(parsed.data.url);
+    assertMarketplaceAvailable(normalized.marketplace);
     const metadata = await adapter.fetchProduct(normalized);
     const { affiliateUrl } = rewriteToAffiliateUrl(normalized.canonicalUrl);
 
@@ -99,6 +106,17 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ offer }, { status: 201 });
   } catch (err) {
+    if (err instanceof MarketplaceComingSoonError) {
+      return NextResponse.json(
+        {
+          error: err.message,
+          code: err.code,
+          marketplace: err.marketplace,
+          comingSoon: true,
+        },
+        { status: err.statusCode }
+      );
+    }
     if (err instanceof UnsupportedMarketplaceUrlError) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }

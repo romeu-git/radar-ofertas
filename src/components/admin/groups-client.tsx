@@ -269,9 +269,9 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2DFD5]">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
         <div className="space-y-1">
-          <p className="label-caps text-[#0F766E]">Broadcast &amp; Curadoria</p>
+          <p className="label-caps text-[#047857]">Broadcast &amp; Curadoria</p>
           <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
             Central de Grupos (WhatsApp &amp; Telegram)
           </h1>
@@ -343,7 +343,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                     onChange={(e) => setWhToken(e.target.value)}
                   />
                 </div>
-                <div className="flex justify-end gap-2 pt-2 border-t border-[#E2DFD5]">
+                <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8F0]">
                   <Button
                     type="button"
                     variant="outline"
@@ -426,7 +426,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                     onChange={(e) => setManualCoupon(e.target.value)}
                   />
                 </div>
-                <div className="flex justify-end gap-2 pt-2 border-t border-[#E2DFD5]">
+                <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8F0]">
                   <Button
                     type="button"
                     variant="outline"
@@ -464,15 +464,15 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                 onClick={() => toggleChannel(ch.id)}
                 className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-state ${
                   checked
-                    ? "border-[#0F766E] bg-[#E6F4F1]/70 text-[#111827]"
-                    : "border-[#E2DFD5] bg-white text-[#57534E] hover:border-[#CBC6B8]"
+                    ? "border-[#047857] bg-[#ECFDF5]/70 text-[#111827]"
+                    : "border-[#E2E8F0] bg-white text-[#57534E] hover:border-[#CBC6B8]"
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   readOnly
-                  className="pointer-events-none accent-[#0F766E]"
+                  className="pointer-events-none accent-[#047857]"
                 />
                 <div>
                   <p className="font-semibold text-[#111827]">{ch.name}</p>
@@ -487,7 +487,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
       </Card>
 
       {/* Abas de filtro por status (Melhoria D10) */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg bg-[#EFECE4] border border-[#E2DFD5] w-fit">
+      <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-lg bg-[#EEF2F7] border border-[#E2E8F0] w-fit">
         {(
           [
             { id: "ALL", label: "Todas" },
@@ -504,14 +504,14 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
               onClick={() => setStatusTab(tab.id)}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-state ${
                 active
-                  ? "bg-[#111827] text-[#FAF9F5]"
+                  ? "bg-[#111827] text-[#F6F8FC]"
                   : "text-[#57534E] hover:text-[#111827]"
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`font-price text-[11px] ${
-                  active ? "text-[#FAF9F5]/80" : "text-[#78716C]"
+                  active ? "text-[#F6F8FC]/80" : "text-[#78716C]"
                 }`}
               >
                 {counts[tab.id]}
@@ -603,7 +603,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                     <div className="flex items-end gap-2 max-w-sm">
                       <div className="flex-1 space-y-1">
                         <Label className="text-xs text-[#57534E] flex items-center gap-1">
-                          <Tag className="h-3 w-3 text-[#0F766E]" />
+                          <Tag className="h-3 w-3 text-[#047857]" />
                           Cupom opcional
                         </Label>
                         <Input
@@ -640,7 +640,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                             [offer.id]: e.target.value,
                           }))
                         }
-                        className="font-mono text-xs bg-[#FAF9F5]"
+                        className="font-mono text-xs bg-[#F6F8FC]"
                       />
                     </div>
 
@@ -668,11 +668,11 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
 
                   {/* Preview Estilo Grupo + Botões */}
                   <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                    <div className="rounded-lg border border-[#E2DFD5] bg-[#EFECE4] p-4 space-y-2.5">
-                      <p className="label-caps text-[#0B5550]">
+                    <div className="rounded-lg border border-[#E2E8F0] bg-[#EEF2F7] p-4 space-y-2.5">
+                      <p className="label-caps text-[#047857]">
                         Preview do Post no Grupo
                       </p>
-                      <div className="rounded-md bg-white p-4 text-xs text-[#141413] whitespace-pre-wrap leading-relaxed border border-[#E2DFD5] break-words shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
+                      <div className="rounded-md bg-white p-4 text-xs text-[#141413] whitespace-pre-wrap leading-relaxed border border-[#E2E8F0] break-words shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
                         {currentMessage}
                       </div>
                     </div>

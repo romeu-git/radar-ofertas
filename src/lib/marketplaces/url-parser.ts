@@ -7,6 +7,27 @@ export class UnsupportedMarketplaceUrlError extends Error {
   }
 }
 
+export class MarketplaceComingSoonError extends Error {
+  readonly marketplace: MarketplaceId;
+  readonly code = "MARKETPLACE_COMING_SOON";
+  readonly statusCode = 422;
+
+  constructor(marketplace: MarketplaceId, message?: string) {
+    const label =
+      marketplace === "AMAZON"
+        ? "Amazon Brasil"
+        : marketplace === "SHOPEE"
+          ? "Shopee"
+          : "Mercado Livre";
+    super(
+      message ??
+        `Em breve! O monitoramento automático da ${label} estará disponível assim que a integração oficial for ativada. Por enquanto, utilize links do Mercado Livre.`
+    );
+    this.name = "MarketplaceComingSoonError";
+    this.marketplace = marketplace;
+  }
+}
+
 function safeParseUrl(rawUrl: string): URL {
   const trimmed = rawUrl.trim();
   try {
@@ -79,9 +100,12 @@ function extractStrippedParams(parsed: URL): string[] {
 
 export function normalizeMercadoLivreUrl(rawUrl: string): NormalizedProductUrl {
   const parsed = safeParseUrl(rawUrl);
-  if (parsed.hostname.toLowerCase() === "meli.la") {
+  if (
+    parsed.hostname.toLowerCase() === "meli.la" ||
+    /^\/sec\//i.test(parsed.pathname)
+  ) {
     throw new UnsupportedMarketplaceUrlError(
-      "Links encurtados do Mercado Livre (meli.la) precisam ser expandidos — cole a URL completa da página do produto (/p/MLB... ou /MLB-...)."
+      "Links encurtados do Mercado Livre (meli.la / mercadolivre.com/sec) precisam ser expandidos — cole a URL completa da página do produto (/p/MLB... ou /MLB-...)."
     );
   }
   const strippedParams = extractStrippedParams(parsed);
@@ -172,9 +196,13 @@ export function normalizeAmazonUrl(rawUrl: string): NormalizedProductUrl {
 export function normalizeShopeeUrl(rawUrl: string): NormalizedProductUrl {
   const parsed = safeParseUrl(rawUrl);
   const host = parsed.hostname.toLowerCase();
-  if (host === "shope.ee" || host === "br.shp.ee") {
+  if (
+    host === "shope.ee" ||
+    host === "br.shp.ee" ||
+    host === "s.shopee.com.br"
+  ) {
     throw new UnsupportedMarketplaceUrlError(
-      "Links encurtados da Shopee (shope.ee / br.shp.ee) precisam ser expandidos — cole a URL completa da página do produto (-i.SHOP.ITEM ou /product/SHOP/ITEM)."
+      "Links encurtados da Shopee (shope.ee / br.shp.ee / s.shopee.com.br) precisam ser expandidos — cole a URL completa da página do produto (-i.SHOP.ITEM ou /product/SHOP/ITEM)."
     );
   }
   const strippedParams = Array.from(parsed.searchParams.keys());

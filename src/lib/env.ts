@@ -5,8 +5,16 @@ const DEV_ENCRYPTION_FALLBACK =
   "radar-ofertas-aes256-dev-encryption-key-change-in-prod";
 
 export function getEnvConfig() {
+  const isProduction = process.env.NODE_ENV === "production";
   const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build";
-  const isProdRuntime = process.env.NODE_ENV === "production" && !isBuildPhase;
+  const isProdRuntime = isProduction && !isBuildPhase;
+
+  const readAffiliateEnv = (key: string, devFallback: string): string => {
+    const value = process.env[key]?.trim();
+    if (value) return value;
+    // Em produção, nunca permitir fallback silencioso para tags fictícias
+    return isProduction ? "" : devFallback;
+  };
 
   const authSecret =
     process.env.AUTH_SECRET ?? (isProdRuntime ? "" : DEV_AUTH_FALLBACK);
@@ -54,13 +62,20 @@ export function getEnvConfig() {
       mercadoLivreClientSecret: process.env.MERCADOLIVRE_CLIENT_SECRET ?? "",
     },
     affiliates: {
-      amazonTag: process.env.AMAZON_AFFILIATE_TAG ?? "radarofertas-20",
-      mercadoLivreMattTool:
-        process.env.MERCADOLIVRE_AFFILIATE_MATT_TOOL ?? "98765432",
-      mercadoLivreMattWord:
-        process.env.MERCADOLIVRE_AFFILIATE_MATT_WORD ?? "radarofertas",
-      shopeeAffiliateId: process.env.SHOPEE_AFFILIATE_ID ?? "radar_ofertas_br",
-      shopeeSubId: process.env.SHOPEE_SUB_ID ?? "dashboard",
+      amazonTag: readAffiliateEnv("AMAZON_AFFILIATE_TAG", "radarofertas-20"),
+      mercadoLivreMattTool: readAffiliateEnv(
+        "MERCADOLIVRE_AFFILIATE_MATT_TOOL",
+        "98765432"
+      ),
+      mercadoLivreMattWord: readAffiliateEnv(
+        "MERCADOLIVRE_AFFILIATE_MATT_WORD",
+        "radarofertas"
+      ),
+      shopeeAffiliateId: readAffiliateEnv(
+        "SHOPEE_AFFILIATE_ID",
+        "radar_ofertas_br"
+      ),
+      shopeeSubId: readAffiliateEnv("SHOPEE_SUB_ID", "dashboard"),
     },
     notifications: {
       telegramBotToken: process.env.TELEGRAM_BOT_TOKEN ?? "",

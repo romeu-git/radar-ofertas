@@ -19,12 +19,13 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-export function ExtensionBanner() {
+export function ExtensionBanner({ enabled = false }: { enabled?: boolean }) {
   const [installedVersion, setInstalledVersion] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    if (!enabled) return;
     // 1. Checagem síncrona via atributo DOM injetado pelo bridge.js da extensão
     const domAttr = document.documentElement.dataset.radarExtension;
     if (domAttr) {
@@ -52,7 +53,12 @@ export function ExtensionBanner() {
       window.removeEventListener("message", handleMessage);
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [enabled]);
+
+  // Congelado na v1 por padrão (ver AGENTS.md / design-system.md)
+  if (!enabled) {
+    return null;
+  }
 
   if (!checked && !installedVersion) {
     return null;

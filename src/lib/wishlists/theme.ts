@@ -89,7 +89,7 @@ export const wishlistThemeSchema = z.object({
   cardBg: hexColorSchema,
   cardBorder: hexColorSchema,
   accentColor: hexColorSchema,
-  layout: z.enum(["grid", "compact", "list"]).default("grid"),
+  layout: z.enum(["grid", "compact", "list"]).default("list"),
   cardRadius: z.enum(["none", "sm", "md", "xl", "2xl"]).default("xl"),
   backgroundImageUrl: backgroundImageUrlSchema,
 });
@@ -105,16 +105,16 @@ export interface WishlistThemePreset {
 
 export const DEFAULT_WISHLIST_THEME: WishlistTheme = {
   presetId: "pastel-glass",
-  pageBg: "#F6F4F0",
-  bannerBg: "#2B3040",
-  bannerBgSecondary: "#5B5FC7",
-  bannerStyle: "glass",
+  pageBg: "#F6F8FC",
+  bannerBg: "#111827",
+  bannerBgSecondary: "#EA3815",
+  bannerStyle: "gradient",
   cardBg: "#FFFFFF",
-  cardBorder: "#E5E2DC",
-  accentColor: "#5B5FC7",
-  layout: "grid",
+  cardBorder: "#E2E8F0",
+  accentColor: "#EA3815",
+  layout: "list",
   cardRadius: "xl",
-  backgroundImageUrl: "/backgrounds/pastel-aurora.svg",
+  backgroundImageUrl: null,
 };
 
 export const WISHLIST_THEME_PRESETS: WishlistThemePreset[] = [

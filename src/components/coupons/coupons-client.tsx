@@ -580,7 +580,7 @@ export function CouponsClient({
                         className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                           active
                             ? "bg-[#14171F] text-white"
-                            : "text-[#475569] hover:bg-[#F6F4F0] hover:text-[#14171F]"
+                            : "text-[#475569] hover:bg-[#EEF2F7] dark:hover:bg-white/10 hover:text-[#14171F]"
                         }`}
                       >
                         <span>{opt.label}</span>
@@ -667,7 +667,7 @@ export function CouponsClient({
                     className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                       onlyMyProducts
                         ? "border-[#5B5FC7] bg-[#EEF0FF] text-[#14171F]"
-                        : "border-black/10 bg-white text-[#475569] hover:bg-[#F6F4F0]"
+                        : "border-black/10 bg-white text-[#475569] hover:bg-[#EEF2F7] dark:hover:bg-white/10"
                     }`}
                   >
                     <span className="flex items-center gap-2">
@@ -702,7 +702,7 @@ export function CouponsClient({
                           className={`w-full flex items-center justify-between rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
                             active
                               ? "bg-[#EEF0FF] text-[#14171F] font-semibold"
-                              : "text-[#475569] hover:bg-[#F6F4F0]"
+                              : "text-[#475569] hover:bg-[#EEF2F7] dark:hover:bg-white/10"
                           }`}
                         >
                           <span>{opt.label}</span>
@@ -881,7 +881,7 @@ export function CouponsClient({
                 <div className="relative flex items-center px-4">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-3 h-6 w-6 rounded-full bg-[#F6F4F0] border-r-2"
+                    className="absolute -left-3 h-6 w-6 rounded-full bg-[#F6F8FC] dark:bg-[#0B0F19] border-r-2"
                     style={{ borderColor: brand.outerBorder }}
                   />
                   <div
@@ -890,7 +890,7 @@ export function CouponsClient({
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute -right-3 h-6 w-6 rounded-full bg-[#F6F4F0] border-l-2"
+                    className="absolute -right-3 h-6 w-6 rounded-full bg-[#F6F8FC] dark:bg-[#0B0F19] border-l-2"
                     style={{ borderColor: brand.outerBorder }}
                   />
                 </div>

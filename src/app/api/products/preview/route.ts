@@ -1,9 +1,16 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/auth/guards";
 import { rewriteToAffiliateUrl } from "@/lib/affiliates/rewriter";
-import { resolveAdapterForUrl } from "@/lib/marketplaces/registry";
+import {
+  assertMarketplaceAvailable,
+  resolveAdapterForUrl,
+} from "@/lib/marketplaces/registry";
 import { resolveShortMarketplaceUrl } from "@/lib/marketplaces/short-link-resolver";
-import { UnsupportedMarketplaceUrlError } from "@/lib/marketplaces/url-parser";
+import {
+  MarketplaceComingSoonError,
+  UnsupportedMarketplaceUrlError,
+  detectMarketplaceFromUrl,
+} from "@/lib/marketplaces/url-parser";
 import { previewUrlSchema } from "@/lib/validation/schemas";
 
 export async function POST(request: Request) {
@@ -20,10 +27,16 @@ export async function POST(request: Request) {
       );
     }
 
+    const detectedBeforeExpand = detectMarketplaceFromUrl(parsed.data.url);
+    if (detectedBeforeExpand) {
+      assertMarketplaceAvailable(detectedBeforeExpand);
+    }
+
     const shortResolution = await resolveShortMarketplaceUrl(parsed.data.url);
     const { normalized, adapter } = resolveAdapterForUrl(
       shortResolution.resolvedUrl
     );
+    assertMarketplaceAvailable(normalized.marketplace);
     const metadata = await adapter.fetchProduct(normalized);
     const affiliate = rewriteToAffiliateUrl(normalized.canonicalUrl);
 
@@ -35,6 +48,17 @@ export async function POST(request: Request) {
       isMockAdapter: adapter.isMock,
     });
   } catch (err) {
+    if (err instanceof MarketplaceComingSoonError) {
+      return NextResponse.json(
+        {
+          error: err.message,
+          code: err.code,
+          marketplace: err.marketplace,
+          comingSoon: true,
+        },
+        { status: err.statusCode }
+      );
+    }
     if (err instanceof UnsupportedMarketplaceUrlError) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }

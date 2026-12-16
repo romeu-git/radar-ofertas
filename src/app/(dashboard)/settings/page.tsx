@@ -58,12 +58,12 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-2xl space-y-6">
-      <div className="space-y-1 pb-5 border-b border-[#E2DFD5]">
-        <p className="label-caps text-[#0F766E]">Preferências de Conta</p>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+      <div className="space-y-1 pb-5 border-b border-[#E2E8F0] dark:border-white/10">
+        <p className="label-caps text-[#D63010] dark:text-[#FF4D2D]">Preferências de Conta</p>
+        <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
           Canais de Notificação &amp; Perfil
         </h1>
-        <p className="text-sm text-[#57534E]">
+        <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
           Configure seus destinos para alertas instantâneos de queda de preço e resumos periódicos.
         </p>
       </div>
@@ -104,7 +104,7 @@ export default function SettingsPage() {
                   htmlFor="settings-tg"
                   className="flex items-center gap-1.5"
                 >
-                  <Send className="h-3.5 w-3.5 text-[#0F766E]" />
+                  <Send className="h-3.5 w-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                   Telegram Chat ID ou @usuario
                 </Label>
                 <Input

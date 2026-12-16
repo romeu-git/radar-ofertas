@@ -4,9 +4,16 @@ import { prisma } from "@/lib/db";
 import { requireApiUser } from "@/lib/auth/guards";
 import { getPlanEntitlements } from "@/lib/billing/entitlements";
 import { recomputeProductIntelligence } from "@/lib/intelligence/materialize";
-import { resolveAdapterForUrl } from "@/lib/marketplaces/registry";
+import {
+  assertMarketplaceAvailable,
+  resolveAdapterForUrl,
+} from "@/lib/marketplaces/registry";
 import { resolveShortMarketplaceUrl } from "@/lib/marketplaces/short-link-resolver";
-import { UnsupportedMarketplaceUrlError } from "@/lib/marketplaces/url-parser";
+import {
+  MarketplaceComingSoonError,
+  UnsupportedMarketplaceUrlError,
+  detectMarketplaceFromUrl,
+} from "@/lib/marketplaces/url-parser";
 import {
   checkRateLimitDistributed,
   getClientIp,
@@ -100,8 +107,14 @@ export async function POST(request: Request) {
 
   for (const rawUrl of uniqueUrls) {
     try {
+      const detectedBeforeExpand = detectMarketplaceFromUrl(rawUrl);
+      if (detectedBeforeExpand) {
+        assertMarketplaceAvailable(detectedBeforeExpand);
+      }
+
       const shortRes = await resolveShortMarketplaceUrl(rawUrl);
       const { normalized, adapter } = resolveAdapterForUrl(shortRes.resolvedUrl);
+      assertMarketplaceAvailable(normalized.marketplace);
 
       let product = await prisma.product.findUnique({
         where: {
@@ -203,6 +216,15 @@ export async function POST(request: Request) {
         marketplace: product.marketplace,
       });
     } catch (err) {
+      if (err instanceof MarketplaceComingSoonError) {
+        results.push({
+          url: rawUrl,
+          status: "INVALID",
+          marketplace: err.marketplace,
+          reason: err.message,
+        });
+        continue;
+      }
       results.push({
         url: rawUrl,
         status: "INVALID",

@@ -92,7 +92,7 @@ export function PriceHistoryChart({
               if (!active || !payload || payload.length === 0) return null;
               const point = payload[0].payload as (typeof data)[number];
               return (
-                <div className="rounded-lg border border-[#E2DFD5] bg-white p-3 shadow-md text-xs space-y-1">
+                <div className="rounded-xl border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#161C2C] p-3 shadow-md text-xs space-y-1">
                   <p className="label-caps text-[#57534E]">{point.fullDate}</p>
                   <p className="text-base font-bold text-[#111827] font-price">
                     {formatBRL(point.priceCents)}

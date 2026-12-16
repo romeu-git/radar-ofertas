@@ -162,10 +162,28 @@ export function clearRateLimitKey(key: string): void {
   buckets.delete(key);
 }
 
+function extractFirstIp(headerValue: string | null): string | null {
+  if (!headerValue) return null;
+  const first = headerValue.split(",")[0]?.trim();
+  return first && first.length > 0 ? first : null;
+}
+
+/**
+ * Extrai o IP real do cliente priorizando headers confiáveis de borda
+ * (Vercel / Cloudflare / proxy reverso) antes de `x-forwarded-for`.
+ */
 export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0].trim();
+  const headerPriority = [
+    "x-vercel-forwarded-for",
+    "cf-connecting-ip",
+    "x-real-ip",
+    "x-forwarded-for",
+  ];
+
+  for (const headerName of headerPriority) {
+    const ip = extractFirstIp(request.headers.get(headerName));
+    if (ip) return ip;
   }
-  return request.headers.get("x-real-ip") ?? "127.0.0.1";
+
+  return "127.0.0.1";
 }

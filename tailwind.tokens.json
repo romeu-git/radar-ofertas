@@ -2,36 +2,46 @@
   "theme": {
     "extend": {
       "colors": {
-        "atmo-canvas": "#f6f4f0",
-        "atmo-blue": "#c7d2fe",
-        "atmo-purple": "#e9d5ff",
-        "atmo-pink": "#fde2e4",
+        "atmo-canvas": "#f6f8fc",
+        "atmo-blue": "#dbeafe",
+        "atmo-purple": "#e0e7ff",
+        "atmo-pink": "#ffedd5",
         "atmo-mint": "#d1fae5",
-        "primary": "#d9381e",
+        "dark-canvas": "#0b0f19",
+        "dark-surface-card": "#161c2c",
+        "dark-border": "#263046",
+        "dark-on-surface": "#f8fafc",
+        "dark-secondary": "#94a3b8",
+        "primary": "#ea3815",
+        "primary-hot": "#ff4d2d",
+        "primary-cta": "#d63010",
         "on-primary": "#ffffff",
-        "primary-hover": "#b82b14",
+        "primary-hover": "#c82d0e",
         "primary-soft": "#fff1ee",
         "primary-ink": "#9a2411",
-        "rail": "#ece8e1",
-        "rail-surface": "#f6f4f0",
-        "rail-border": "#ddd8ce",
-        "on-rail": "#1c202a",
-        "on-rail-muted": "#5a6275",
-        "secondary": "#5a6275",
+        "rail": "#ffffff",
+        "rail-surface": "#f1f5f9",
+        "rail-border": "#e2e8f0",
+        "on-rail": "#111827",
+        "on-rail-muted": "#475569",
+        "secondary": "#475569",
         "on-secondary": "#ffffff",
-        "accent": "#5b5fc7",
+        "accent": "#2563eb",
         "on-accent": "#ffffff",
-        "accent-soft": "#eef0ff",
-        "accent-ink": "#3f439e",
-        "surface": "#f6f4f0",
+        "accent-soft": "#eff6ff",
+        "accent-ink": "#1e40af",
+        "surface": "#f6f8fc",
         "surface-card": "#ffffff",
-        "surface-subtle": "#f0ede7",
-        "border-subtle": "#e2dfd8",
-        "on-surface": "#14171f",
-        "success": "#047857",
+        "surface-subtle": "#eef2f7",
+        "border-subtle": "#e2e8f0",
+        "on-surface": "#111827",
+        "success": "#059669",
+        "success-ink": "#047857",
+        "success-dark": "#22c55e",
         "on-success": "#ffffff",
         "success-soft": "#ecfdf5",
-        "danger": "#b91c1c",
+        "danger": "#dc2626",
+        "danger-ink": "#b91c1c",
         "on-danger": "#ffffff",
         "danger-soft": "#fef2f2",
         "warning": "#92400e",
@@ -52,47 +62,50 @@
       },
       "fontFamily": {
         "display-kpi": [
-          "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+          "Rubik, system-ui, sans-serif"
         ],
         "headline-lg": [
-          "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+          "Rubik, system-ui, sans-serif"
         ],
         "headline-md": [
-          "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+          "Rubik, system-ui, sans-serif"
         ],
         "body-md": [
-          "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+          "Rubik, system-ui, sans-serif"
         ],
         "body-sm": [
-          "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+          "Rubik, system-ui, sans-serif"
+        ],
+        "price-xl": [
+          "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
         ],
         "price-lg": [
-          "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+          "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
         ],
         "price-md": [
-          "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+          "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
         ],
         "label-caps": [
-          "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+          "Rubik, system-ui, sans-serif"
         ],
         "code-mono": [
-          "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+          "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
         ]
       },
       "fontSize": {
         "display-kpi": [
-          "30px",
+          "32px",
           {
             "lineHeight": "1.1",
-            "letterSpacing": "-0.03em",
+            "letterSpacing": "-0.025em",
             "fontWeight": "800"
           }
         ],
         "headline-lg": [
-          "24px",
+          "26px",
           {
             "lineHeight": "1.2",
-            "letterSpacing": "-0.025em",
+            "letterSpacing": "-0.02em",
             "fontWeight": "700"
           }
         ],
@@ -118,10 +131,18 @@
             "fontWeight": "500"
           }
         ],
+        "price-xl": [
+          "28px",
+          {
+            "lineHeight": "1.1",
+            "letterSpacing": "-0.025em",
+            "fontWeight": "700"
+          }
+        ],
         "price-lg": [
           "22px",
           {
-            "lineHeight": "1.1",
+            "lineHeight": "1.15",
             "letterSpacing": "-0.02em",
             "fontWeight": "700"
           }
@@ -165,7 +186,8 @@
         "xl": "32px",
         "2xl": "48px",
         "sidebar-width": "252px",
-        "gutter": "16px",
+        "sidebar-collapsed": "76px",
+        "gutter": "20px",
         "card-padding": "20px"
       },
       "transitionDuration": {

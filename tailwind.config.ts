@@ -12,8 +12,31 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-rubik)", "Rubik", "system-ui", "sans-serif"],
+        price: [
+          "var(--font-roboto-mono)",
+          "Roboto Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace",
+        ],
+        mono: [
+          "var(--font-roboto-mono)",
+          "Roboto Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace",
+        ],
+      },
       colors: {
-        // Tokens exportados diretamente de DESIGN.md — Graphite & Solar Coral
+        // Tokens exportados diretamente de DESIGN.md — Light Clean Glass & Caçador Tech Dark
         brand: exportedColors,
         rail: exportedColors.rail,
         "rail-surface": exportedColors["rail-surface"],
@@ -81,8 +104,8 @@ const config: Config = {
         full: designTokens.theme.extend.borderRadius.full,
       },
       transitionDuration: {
-        state: "120ms",
-        enter: "180ms",
+        state: "140ms",
+        enter: "200ms",
         exit: "130ms",
       },
     },

@@ -50,10 +50,10 @@ export function CalibratePriceForm({
   return (
     <form
       onSubmit={handleSave}
-      className="rounded-lg border border-[#E2DFD5] bg-[#FAF9F5] p-3.5 flex flex-col sm:flex-row sm:items-end gap-3"
+      className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] dark:border-white/10 dark:bg-white/5 p-3.5 flex flex-col sm:flex-row sm:items-end gap-3"
     >
       <div className="flex-1 space-y-1">
-        <Label htmlFor="calibrate-price" className="text-xs text-[#57534E]">
+        <Label htmlFor="calibrate-price" className="text-xs text-[#475569] dark:text-[#94A3B8]">
           {priceSource === "MOCK"
             ? "Modo Mock ativo: informe o preço real visto na loja (R$)"
             : "Atualizar preço atual manualmente (R$)"}
@@ -65,7 +65,7 @@ export function CalibratePriceForm({
           min="0.01"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          className="font-price bg-white"
+          className="font-price"
         />
       </div>
       <Button type="submit" size="sm" variant="accent" disabled={saving}>

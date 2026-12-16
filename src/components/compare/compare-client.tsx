@@ -242,7 +242,7 @@ export function CompareClient({
                       className={`w-full flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
                         isSelected
                           ? "bg-[#EEF0FF] text-[#14171F] font-semibold"
-                          : "hover:bg-[#F6F4F0] text-[#5A6275]"
+                          : "hover:bg-[#EEF2F7] dark:hover:bg-white/10 text-[#5A6275]"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">

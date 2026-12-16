@@ -1,5 +1,6 @@
 const ALLOWED_MARKETPLACE_HOSTS = [
   "mercadolivre.com.br",
+  "mercadolivre.com",
   "mercadolibre.com",
   "mercadolibre.com.br",
   "meli.la",
@@ -7,6 +8,7 @@ const ALLOWED_MARKETPLACE_HOSTS = [
   "amzn.to",
   "a.co",
   "shopee.com.br",
+  "s.shopee.com.br",
   "shope.ee",
   "br.shp.ee",
 ];
@@ -34,6 +36,20 @@ export function validateMarketplaceAffiliateUrl(rawUrl: string): {
     return {
       valid: false,
       reason: "A URL de destino do cupom deve usar protocolo HTTPS.",
+    };
+  }
+
+  if (parsed.username || parsed.password) {
+    return {
+      valid: false,
+      reason: "URLs com credenciais embutidas não são permitidas.",
+    };
+  }
+
+  if (parsed.port && parsed.port !== "443") {
+    return {
+      valid: false,
+      reason: "Portas não padrão não são permitidas em URLs de marketplace.",
     };
   }
 

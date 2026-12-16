@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { validateCsrfProtection } from "@/lib/security/csrf";
 
 const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 const MAX_API_PAYLOAD_BYTES = 131_072; // 128 KB — mitiga DoS de parsing/memória (ex.: GHSA-mrhx-c7xc-m3w5)
@@ -62,35 +63,20 @@ export function middleware(request: NextRequest) {
       );
     }
 
-    if (!pathname.startsWith("/api/webhooks/")) {
-      const authHeader = request.headers.get("authorization") ?? "";
-      const isCronBearer =
-        pathname.startsWith("/api/cron/") && authHeader.startsWith("Bearer ");
-
-      if (!isCronBearer) {
-        const origin = request.headers.get("origin");
-        const host = request.headers.get("host");
-
-        if (origin && host) {
-          try {
-            const originHost = new URL(origin).host;
-            if (originHost !== host) {
-              return NextResponse.json(
-                {
-                  error:
-                    "Requisição bloqueada pela proteção CSRF (Origin inválido).",
-                },
-                { status: 403 }
-              );
-            }
-          } catch {
-            return NextResponse.json(
-              { error: "Header Origin malformado." },
-              { status: 403 }
-            );
-          }
-        }
-      }
+    const csrfCheck = validateCsrfProtection(
+      request.headers,
+      pathname,
+      request.nextUrl.host
+    );
+    if (!csrfCheck.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            csrfCheck.reason ??
+            "Requisição bloqueada pela proteção CSRF.",
+        },
+        { status: 403 }
+      );
     }
   }
 

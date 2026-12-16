@@ -21,9 +21,10 @@ interface EditMonitorFormProps {
     notifyOnRestock?: boolean;
     isActive: boolean;
   };
+  onSaved?: () => void;
 }
 
-export function EditMonitorForm({ monitor }: EditMonitorFormProps) {
+export function EditMonitorForm({ monitor, onSaved }: EditMonitorFormProps) {
   const router = useRouter();
   const [targetPrice, setTargetPrice] = useState(
     monitor.targetPriceCents ? (monitor.targetPriceCents / 100).toFixed(2) : ""
@@ -69,6 +70,7 @@ export function EditMonitorForm({ monitor }: EditMonitorFormProps) {
         return;
       }
       toast.success("Regras de monitoramento atualizadas!");
+      onSaved?.();
       router.refresh();
     } finally {
       setSaving(false);
@@ -150,12 +152,12 @@ export function EditMonitorForm({ monitor }: EditMonitorFormProps) {
         </div>
       </div>
 
-      <label className="flex items-center gap-2 text-xs text-[#111318] cursor-pointer">
+      <label className="flex items-center gap-2 text-xs text-[#111827] dark:text-[#F8FAFC] cursor-pointer">
         <input
           type="checkbox"
           checked={notifyOnRestock}
           onChange={(e) => setNotifyOnRestock(e.target.checked)}
-          className="accent-[#D9381E]"
+          className="accent-[#EA3815]"
         />
         Avisar quando o produto voltar ao estoque (Restock Alert)
       </label>

@@ -4,7 +4,36 @@ import { MercadoLivreAdapter } from "@/lib/marketplaces/adapters/mercado-livre.a
 import { AmazonAdapter } from "@/lib/marketplaces/adapters/amazon.adapter";
 import { ShopeeAdapter } from "@/lib/marketplaces/adapters/shopee.adapter";
 import { MockMarketplaceAdapter } from "@/lib/marketplaces/adapters/mock.adapter";
-import { normalizeProductUrl } from "@/lib/marketplaces/url-parser";
+import {
+  MarketplaceComingSoonError,
+  normalizeProductUrl,
+} from "@/lib/marketplaces/url-parser";
+
+export function getAvailableMarketplaces(forceMock?: boolean): MarketplaceId[] {
+  const useMock = forceMock ?? getEnvConfig().useMockScrapers;
+  if (useMock) {
+    return ["MERCADO_LIVRE", "AMAZON", "SHOPEE"];
+  }
+  return ["MERCADO_LIVRE"];
+}
+
+export function isMarketplaceComingSoon(
+  marketplace: MarketplaceId,
+  forceMock?: boolean
+): boolean {
+  const useMock = forceMock ?? getEnvConfig().useMockScrapers;
+  if (useMock) return false;
+  return marketplace === "AMAZON" || marketplace === "SHOPEE";
+}
+
+export function assertMarketplaceAvailable(
+  marketplace: MarketplaceId,
+  forceMock?: boolean
+): void {
+  if (isMarketplaceComingSoon(marketplace, forceMock)) {
+    throw new MarketplaceComingSoonError(marketplace);
+  }
+}
 
 export function getMarketplaceAdapter(
   marketplace: MarketplaceId,

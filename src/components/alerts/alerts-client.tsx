@@ -70,13 +70,13 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2DFD5]">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2E8F0] dark:border-white/10">
         <div className="space-y-1">
-          <p className="label-caps text-[#0F766E]">Auditoria de Mensageria</p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <p className="label-caps text-[#D63010] dark:text-[#FF4D2D]">Auditoria de Mensageria</p>
+          <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
             Histórico de Alertas &amp; Cooldown
           </h1>
-          <p className="text-sm text-[#57534E]">
+          <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
             Registro de notificações disparadas por Telegram, E-mail e WhatsApp, incluindo bloqueios anti-spam.
           </p>
         </div>
@@ -154,10 +154,10 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
                   )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#EFECE4] text-xs text-[#57534E]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E2E8F0] dark:border-white/10 text-xs text-[#475569] dark:text-[#94A3B8]">
                   <span>
                     Destinatário:{" "}
-                    <strong className="text-[#111827] font-mono">
+                    <strong className="text-[#111827] dark:text-[#F8FAFC] font-mono">
                       {log.recipient}
                     </strong>
                   </span>
@@ -165,7 +165,7 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
                     {log.productId && (
                       <Link
                         href={`/products/${log.productId}`}
-                        className="text-[#0F766E] hover:underline font-semibold"
+                        className="text-[#D63010] dark:text-[#FF4D2D] hover:underline font-semibold"
                       >
                         Ver produto
                       </Link>

@@ -134,14 +134,14 @@ export function AdminSimulatorClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2DFD5]">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
         <div className="space-y-1">
-          <p className="label-caps text-[#0F766E]">Automação &amp; Testes</p>
+          <p className="label-caps text-[#047857]">Automação &amp; Testes</p>
           <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
             Worker de Verificação &amp; Simulador
           </h1>
           <p className="text-sm text-[#57534E]">
-            Acione <code className="text-xs font-mono bg-[#EFECE4] border border-[#E2DFD5] px-1.5 py-0.5 rounded">POST /api/cron/check-prices</code> e simule quedas de preço ou falsas promoções em tempo real.
+            Acione <code className="text-xs font-mono bg-[#EEF2F7] border border-[#E2E8F0] px-1.5 py-0.5 rounded">POST /api/cron/check-prices</code> e simule quedas de preço ou falsas promoções em tempo real.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -213,12 +213,12 @@ export function AdminSimulatorClient({
             </div>
 
             <div className="space-y-1.5 flex flex-col justify-end">
-              <label className="flex items-center gap-2 text-xs text-[#141413] cursor-pointer h-9 px-3 rounded-md border border-[#E2DFD5] bg-[#FAF9F5]">
+              <label className="flex items-center gap-2 text-xs text-[#141413] cursor-pointer h-9 px-3 rounded-md border border-[#E2E8F0] bg-[#F6F8FC]">
                 <input
                   type="checkbox"
                   checked={bypassCooldown}
                   onChange={(e) => setBypassCooldown(e.target.checked)}
-                  className="accent-[#0F766E]"
+                  className="accent-[#047857]"
                 />
                 Ignorar trava anti-spam (cooldown) neste teste
               </label>
@@ -269,7 +269,7 @@ export function AdminSimulatorClient({
 
       {/* Resultado da última execução */}
       {lastResult && (
-        <Card className="border-[#0F766E]/35 bg-[#E6F4F1]/35">
+        <Card className="border-[#047857]/35 bg-[#ECFDF5]/35">
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-[#065F46]" />
@@ -285,10 +285,10 @@ export function AdminSimulatorClient({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="overflow-x-auto bg-white rounded-md border border-[#E2DFD5] p-3">
+            <div className="overflow-x-auto bg-white rounded-md border border-[#E2E8F0] p-3">
               <table className="w-full text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-[#E2DFD5] text-left">
+                  <tr className="border-b border-[#E2E8F0] text-left">
                     <th className="pb-2 label-caps text-[#57534E]">Produto</th>
                     <th className="pb-2 label-caps text-[#57534E]">Anterior</th>
                     <th className="pb-2 label-caps text-[#57534E]">Novo Preço</th>
@@ -297,13 +297,13 @@ export function AdminSimulatorClient({
                     <th className="pb-2 label-caps text-[#57534E]">Alertas</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFECE4]">
+                <tbody className="divide-y divide-[#EEF2F7]">
                   {lastResult.details.map((d) => (
                     <tr key={d.productId}>
                       <td className="py-2.5 pr-3">
                         <Link
                           href={`/products/${d.productId}`}
-                          className="font-medium text-[#111827] hover:text-[#0F766E] line-clamp-1"
+                          className="font-medium text-[#111827] hover:text-[#047857] line-clamp-1"
                         >
                           {d.title}
                         </Link>
@@ -369,11 +369,11 @@ export function AdminSimulatorClient({
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Mail className="h-4 w-4 text-[#0F766E]" />
+            <Mail className="h-4 w-4 text-[#047857]" />
             Worker de Resumos Periódicos (E-mail &amp; Telegram)
           </CardTitle>
           <CardDescription>
-            Dispara <code className="text-xs font-mono bg-[#EFECE4] border border-[#E2DFD5] px-1.5 py-0.5 rounded">POST /api/cron/send-digests</code> consolidando monitoramentos Diários, Semanais e Mensais com link de afiliado (WhatsApp bloqueado por controle de custos).
+            Dispara <code className="text-xs font-mono bg-[#EEF2F7] border border-[#E2E8F0] px-1.5 py-0.5 rounded">POST /api/cron/send-digests</code> consolidando monitoramentos Diários, Semanais e Mensais com link de afiliado (WhatsApp bloqueado por controle de custos).
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -392,12 +392,12 @@ export function AdminSimulatorClient({
               </NativeSelect>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#141413] cursor-pointer h-9 px-3 rounded-md border border-[#E2DFD5] bg-[#FAF9F5]">
+            <label className="flex items-center gap-2 text-xs text-[#141413] cursor-pointer h-9 px-3 rounded-md border border-[#E2E8F0] bg-[#F6F8FC]">
               <input
                 type="checkbox"
                 checked={forceDigest}
                 onChange={(e) => setForceDigest(e.target.checked)}
-                className="accent-[#0F766E]"
+                className="accent-[#047857]"
               />
               Forçar reenvio (ignorar janela lastDigestSentAt)
             </label>
@@ -417,7 +417,7 @@ export function AdminSimulatorClient({
           </div>
 
           {digestResult && (
-            <div className="rounded-md border border-[#0F766E]/25 bg-[#E6F4F1]/40 p-3.5 text-xs space-y-2">
+            <div className="rounded-md border border-[#047857]/25 bg-[#ECFDF5]/40 p-3.5 text-xs space-y-2">
               <p className="font-semibold text-[#111827]">
                 {digestResult.digestsSent} resumo(s) enviado(s) •{" "}
                 {digestResult.dueMonitors} monitoramento(s) elegível(is) de{" "}
@@ -454,7 +454,7 @@ export function AdminSimulatorClient({
             <div className="overflow-x-auto">
               <table className="w-full text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-[#E2DFD5] text-left">
+                  <tr className="border-b border-[#E2E8F0] text-left">
                     <th className="pb-2.5 label-caps text-[#57534E]">Data</th>
                     <th className="pb-2.5 label-caps text-[#57534E]">Origem</th>
                     <th className="pb-2.5 label-caps text-[#57534E]">Modo</th>
@@ -465,7 +465,7 @@ export function AdminSimulatorClient({
                     <th className="pb-2.5 label-caps text-[#57534E]">Duração</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFECE4]">
+                <tbody className="divide-y divide-[#EEF2F7]">
                   {recentRuns.map((r) => (
                     <tr key={r.id}>
                       <td className="py-2.5 text-[#57534E] font-price">
@@ -486,7 +486,7 @@ export function AdminSimulatorClient({
                       <td className="py-2.5 text-[#92400E] font-semibold font-price">
                         {r.alertsSkipped}
                       </td>
-                      <td className="py-2.5 text-[#0F766E] font-semibold font-price">
+                      <td className="py-2.5 text-[#047857] font-semibold font-price">
                         {r.broadcastsQueued}
                       </td>
                       <td className="py-2.5 text-[#57534E] font-price">

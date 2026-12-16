@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -29,7 +29,6 @@ import {
   Wand2,
   Package,
   X,
-  Upload,
   Monitor,
   Smartphone,
   Loader2,
@@ -147,8 +146,6 @@ export function ListsClient({
   const [draftAuthor, setDraftAuthor] = useState("");
   const [draftDescription, setDraftDescription] = useState("");
   const [savingTheme, setSavingTheme] = useState(false);
-  const [uploadingBg, setUploadingBg] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Drag-and-drop state
   const [dragState, setDragState] = useState<{
@@ -201,43 +198,6 @@ export function ListsClient({
       itemCount: list.items.length,
     });
     window.open(url, "_blank", "noopener,noreferrer");
-  }
-
-  async function handleUploadBackground(
-    listId: string,
-    file: File | null | undefined
-  ) {
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      toast.error("Escolha uma imagem de até 2 MB (PNG, JPG ou WEBP).");
-      return;
-    }
-
-    setUploadingBg(true);
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch(`/api/lists/${listId}/background`, {
-        method: "POST",
-        body: fd,
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error ?? "Erro ao enviar imagem.");
-        return;
-      }
-      setDraftTheme((t) => ({
-        ...t,
-        presetId: "custom",
-        backgroundImageUrl: data.url,
-      }));
-      toast.success("Imagem de fundo aplicada na pré-visualização!");
-    } catch {
-      toast.error("Erro de rede ao enviar imagem.");
-    } finally {
-      setUploadingBg(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    }
   }
 
   async function handleSaveTheme(listId: string) {
@@ -604,7 +564,7 @@ export function ListsClient({
                           className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                             checked
                               ? "border-[#5B5FC7] bg-[#EEF0FF]"
-                              : "border-black/10 bg-white hover:bg-[#F6F4F0]"
+                              : "border-black/10 bg-white hover:bg-[#EEF2F7] dark:hover:bg-white/10"
                           }`}
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
@@ -1017,7 +977,7 @@ export function ListsClient({
                                           className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
                                             active
                                               ? "bg-[#EEF0FF] text-[#14171F]"
-                                              : "hover:bg-[#F6F4F0] text-[#475569]"
+                                              : "hover:bg-[#EEF2F7] dark:hover:bg-white/10 text-[#475569]"
                                           }`}
                                         >
                                           <div className="min-w-0">
@@ -1184,33 +1144,12 @@ export function ListsClient({
                                       })}
                                     </div>
 
-                                    <input
-                                      ref={fileInputRef}
-                                      type="file"
-                                      accept="image/png,image/jpeg,image/webp"
-                                      className="hidden"
-                                      onChange={(e) =>
-                                        handleUploadBackground(
-                                          list.id,
-                                          e.target.files?.[0]
-                                        )
-                                      }
-                                    />
-                                    <button
-                                      type="button"
-                                      disabled={uploadingBg}
-                                      onClick={() => fileInputRef.current?.click()}
-                                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-dashed border-[#5B5FC7]/50 bg-[#EEF0FF]/45 hover:bg-[#EEF0FF] px-3 py-2.5 text-xs font-bold text-[#14171F] transition-colors"
-                                    >
-                                      {uploadingBg ? (
-                                        <Loader2 className="h-4 w-4 animate-spin text-[#5B5FC7]" />
-                                      ) : (
-                                        <Upload className="h-4 w-4 text-[#5B5FC7]" />
-                                      )}
-                                      {uploadingBg
-                                        ? "Enviando imagem..."
-                                        : "Enviar imagem do computador / Drive (PNG, JPG, WEBP)"}
-                                    </button>
+                                    <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F6F8FC] px-3 py-2.5 text-[11px] text-[#475569] leading-relaxed">
+                                      <strong className="text-[#111827]">
+                                        Upload de imagem própria desativado na v1:
+                                      </strong>{" "}
+                                      use os fundos CSS/SVG prontos acima e a personalização livre de cores e banners.
+                                    </div>
                                   </div>
                                 )}
                               </div>

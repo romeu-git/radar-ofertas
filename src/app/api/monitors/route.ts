@@ -7,9 +7,16 @@ import {
   readMaterializedIntelligence,
   recomputeProductIntelligence,
 } from "@/lib/intelligence/materialize";
-import { resolveAdapterForUrl } from "@/lib/marketplaces/registry";
+import {
+  assertMarketplaceAvailable,
+  resolveAdapterForUrl,
+} from "@/lib/marketplaces/registry";
 import { resolveShortMarketplaceUrl } from "@/lib/marketplaces/short-link-resolver";
-import { UnsupportedMarketplaceUrlError } from "@/lib/marketplaces/url-parser";
+import {
+  MarketplaceComingSoonError,
+  UnsupportedMarketplaceUrlError,
+  detectMarketplaceFromUrl,
+} from "@/lib/marketplaces/url-parser";
 import { createMonitorSchema } from "@/lib/validation/schemas";
 
 export async function GET() {
@@ -84,10 +91,16 @@ export async function POST(request: Request) {
       );
     }
 
+    const detectedBeforeExpand = detectMarketplaceFromUrl(parsed.data.url);
+    if (detectedBeforeExpand) {
+      assertMarketplaceAvailable(detectedBeforeExpand);
+    }
+
     const shortResolution = await resolveShortMarketplaceUrl(parsed.data.url);
     const { normalized, adapter } = resolveAdapterForUrl(
       shortResolution.resolvedUrl
     );
+    assertMarketplaceAvailable(normalized.marketplace);
     const canOverrideGlobalCatalog = user.role === "ADMIN";
     const hasManualPrice =
       canOverrideGlobalCatalog &&
@@ -249,6 +262,17 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (err) {
+    if (err instanceof MarketplaceComingSoonError) {
+      return NextResponse.json(
+        {
+          error: err.message,
+          code: err.code,
+          marketplace: err.marketplace,
+          comingSoon: true,
+        },
+        { status: err.statusCode }
+      );
+    }
     if (err instanceof UnsupportedMarketplaceUrlError) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }

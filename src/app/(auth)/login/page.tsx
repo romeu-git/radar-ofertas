@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Radar,
-  ShieldCheck,
   User,
   ArrowRight,
   Scale,
@@ -59,11 +58,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F8F9FC]">
-      {/* Painel Esquerdo Dark Graphite + Solar Coral */}
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 app-canvas">
+      {/* Painel Esquerdo Caçador Tech Dark + Coral */}
       <div className="lg:col-span-6 hero-graphite text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-lg bg-[#D9381E] text-white flex items-center justify-center shadow-[0_0_24px_rgba(217,56,30,0.45)]">
+          <div className="h-10 w-10 rounded-xl bg-[#EA3815] text-white flex items-center justify-center shadow-[0_0_24px_rgba(234,56,21,0.45)]">
             <Radar className="h-5 w-5" />
           </div>
           <div>
@@ -94,10 +93,10 @@ export default function LoginPage() {
               </p>
             </div>
             <div className="rounded-lg bg-white/5 border border-white/10 p-3.5 space-y-1.5">
-              <Ticket className="h-4 w-4 text-[#34D399]" />
-              <p className="text-xs font-bold">Hub Central de Cupons</p>
-              <p className="text-[11px] text-[#9CA3AF]">
-                Auto-copy 1-clique + extensão Chrome/Edge Manifest V3.
+              <Ticket className="h-4 w-4 text-[#22C55E]" />
+              <p className="text-xs font-bold">Alertas Reais no Telegram</p>
+              <p className="text-[11px] text-[#94A3B8]">
+                Queda de preço, alvo atingido e volta ao estoque sem ruído.
               </p>
             </div>
             <div className="rounded-lg bg-white/5 border border-white/10 p-3.5 space-y-1.5">
@@ -143,7 +142,7 @@ export default function LoginPage() {
                     <Label htmlFor="password">Senha</Label>
                     <Link
                       href="/forgot-password"
-                      className="text-xs font-semibold text-[#D9381E] hover:underline"
+                      className="text-xs font-semibold text-[#D63010] dark:text-[#FF4D2D] hover:underline"
                     >
                       Esqueci minha senha
                     </Link>
@@ -165,29 +164,16 @@ export default function LoginPage() {
 
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <span className="w-full border-t border-[#E5E7EB]" />
+                  <span className="w-full border-t border-[#E2E8F0] dark:border-white/10" />
                 </div>
                 <div className="relative flex justify-center">
-                  <span className="bg-white px-2.5 label-caps text-[#4B5563]">
+                  <span className="bg-white dark:bg-[#161C2C] px-2.5 label-caps text-[#475569] dark:text-[#94A3B8] rounded">
                     Acesso rápido MVP
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={loading}
-                  onClick={() =>
-                    submitCredentials("admin@radarofertas.com.br", "admin123")
-                  }
-                  className="justify-start"
-                >
-                  <ShieldCheck className="h-4 w-4 text-[#D9381E]" />
-                  Entrar como Admin
-                </Button>
+              <div>
                 <Button
                   type="button"
                   variant="outline"
@@ -196,18 +182,18 @@ export default function LoginPage() {
                   onClick={() =>
                     submitCredentials("demo@radarofertas.com.br", "demo123")
                   }
-                  className="justify-start"
+                  className="w-full justify-center"
                 >
-                  <User className="h-4 w-4 text-[#1D4ED8]" />
+                  <User className="h-4 w-4 text-[#D63010] dark:text-[#FF4D2D]" />
                   Entrar como Demo
                 </Button>
               </div>
 
-              <p className="text-center text-xs text-[#4B5563]">
+              <p className="text-center text-xs text-[#475569] dark:text-[#94A3B8]">
                 Ainda não tem conta?{" "}
                 <Link
                   href="/register"
-                  className="font-semibold text-[#D9381E] hover:underline"
+                  className="font-semibold text-[#D63010] dark:text-[#FF4D2D] hover:underline"
                 >
                   Criar conta gratuita
                 </Link>

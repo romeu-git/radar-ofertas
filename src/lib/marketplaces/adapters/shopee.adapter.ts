@@ -4,6 +4,7 @@ import type {
   ProductMetadata,
 } from "@/lib/marketplaces/types";
 import {
+  MarketplaceComingSoonError,
   detectMarketplaceFromUrl,
   normalizeShopeeUrl,
 } from "@/lib/marketplaces/url-parser";
@@ -24,11 +25,7 @@ export class ShopeeAdapter implements MarketplaceAdapter {
     return normalizeShopeeUrl(url);
   }
 
-  async fetchProduct(
-    normalized: NormalizedProductUrl
-  ): Promise<ProductMetadata> {
-    throw new Error(
-      `ShopeeAdapter requer credenciais da Shopee Affiliate Open API (SHOPEE_APP_ID / SECRET) para consultar ${normalized.externalId}. Mantenha USE_MOCK_SCRAPERS=true no MVP.`
-    );
+  async fetchProduct(): Promise<ProductMetadata> {
+    throw new MarketplaceComingSoonError("SHOPEE");
   }
 }

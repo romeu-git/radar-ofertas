@@ -65,6 +65,29 @@ export function formatShortDateBR(date: Date | string): string {
   }).format(d);
 }
 
+/**
+ * Formata data/hora relativa amigável em português brasileiro para `lastCheckedAt`.
+ * Ex.: "agora mesmo", "há 8 min", "há 3 h", "há 2 dias".
+ */
+export function formatRelativeTimeBR(
+  date: Date | string | null | undefined,
+  nowMs: number = Date.now()
+): string {
+  if (!date) return "sem verificação";
+  const d = typeof date === "string" ? new Date(date) : date;
+  const diffMs = Math.max(0, nowMs - d.getTime());
+  const diffSec = Math.floor(diffMs / 1000);
+  if (diffSec < 60) return "agora mesmo";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `há ${diffMin} min`;
+  const diffHours = Math.floor(diffMin / 60);
+  if (diffHours < 24) return `há ${diffHours} h`;
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays === 1) return "há 1 dia";
+  if (diffDays < 30) return `há ${diffDays} dias`;
+  return formatShortDateBR(d);
+}
+
 export interface MarketplaceBrandTheme {
   label: string;
   shortLabel: string;

@@ -1,63 +1,81 @@
 ---
 version: alpha
-name: Radar de Ofertas — Pastel Atmospheric Glass & Deal Intelligence
-description: Soft pastel & warm neutral frosted crystalline glassmorphism inspired by Google Labs @google/design.md (atmospheric-glass), preserving atmospheric gradients with high-contrast marketplace intelligence and WCAG AA legibility.
+name: Radar de Ofertas — Light Clean Glass & Caçador Tech Dark
+description: Identidade visual oficial v1 do Radar de Ofertas — base clara espaçosa com glassmorphism limpo (referência Hostinger/Omnisend), toggle para Dark Mode Caçador Tech, tipografia Rubik + Roboto Mono e CTA coral de alta conversão com contraste WCAG AA.
 ---
 
-# Radar de Ofertas — Atmospheric Glass & Deal Intelligence Design System
+# Radar de Ofertas — Official v1 Design System
 
 ## Overview
 
-**Pastel Atmospheric Glass & Deal Intelligence** pairs Google Labs' `examples/atmospheric-glass` frosted crystalline lenses (`backdrop-filter: blur(20px) saturate(145%)`) with a calm **Warm Alabaster (`#F6F4F0`)** neutral canvas bathed in soft pastel ambient gradients (**Periwinkle `#C7D2FE`**, **Lilac `#E9D5FF`**, **Blush `#FDE2E4`**, **Mint `#D1FAE5`**). Verified historical lows shine in **Emerald Profit** (`#047857`), deal actions pop in **Indigo Glass** (`#5B5FC7`) and **Solar Coral** (`#D9381E`), and official marketplace brand hexes render reliably via inline styles.
+A identidade visual oficial do **Radar de Ofertas** combina a clareza editorial e o respiro visual de referências como **Hostinger** e **Omnisend** com a energia autêntica de quem encontra uma oferta real e comprovada. O **Modo Claro (`#F6F8FC`)** é o padrão da experiência, apoiado por superfícies translúcidas de vidro fosco (`rgba(255, 255, 255, 0.78)` + `backdrop-filter: blur(18px)` com fallback `@supports`). Com um clique no alternador de tema, o usuário ativa o **Modo Escuro Caçador Tech (`#0B0F19` / `#161C2C`)** persistido em `localStorage`.
+
+Regra de ouro: **base neutra limpa + cor vibrante APENAS onde importa** — preço final em `R$`, desconto real verificado e CTA principal. As cores das lojas (Mercado Livre, Amazon Brasil e Shopee) são restritas à etiqueta pequena (`MarketplaceTag`).
 
 ## Colors
 
-Every foreground/background pair meets or exceeds WCAG AA contrast (4.5:1 for normal text).
+Todas as combinações de primeiro plano e fundo em `components` atendem ou excedem o critério **WCAG AA (≥ 4,5:1 para texto normal)**.
 
-- **Pastel Atmospheric Backdrop (`atmo-canvas` #F6F4F0, `atmo-blue` #C7D2FE, `atmo-purple` #E9D5FF, `atmo-pink` #FDE2E4, `atmo-mint` #D1FAE5):** Calm pastel ambient gradient powering the frosted crystalline depth.
-- **Neutral Frosted Rail (`rail` #ECE8E1 & `rail-surface` #F6F4F0 with `on-rail` #1C202A):** Soft frosted neutral command rail keeping focus on price signals.
-- **Indigo Focus (`accent` #5B5FC7) & Solar Coral (`primary` #D9381E):** Primary interactive actions, active filters, and hot-drop highlights.
-- **Emerald Profit (`success` #047857):** Verified lowest historical prices, net effective deal winners, and monetized affiliate purchase CTAs.
-- **Crystalline Card (`surface-card` #FFFFFF over frosted alpha 0.72):** Crisp frosted glass surfaces separated by luminous hairline borders.
-- **Crimson Alert (`danger` #B91C1C):** Fake-promotion ("metade do dobro") warnings, lockouts, and destructive controls.
-- **Amber Ledger (`warning` #92400E):** Cooldown anti-spam locks and pending broadcast approvals.
-- **Official Marketplace Brand Systems:**
-  - **Mercado Livre:** `#FFE600` (Primary Yellow), `#2D3277` (Corporate Navy Ink), `#3483FA` (UI Action Blue), `#FFFBE0` (Soft Yellow Tint).
-  - **Amazon Brasil:** `#FF9900` (Amazon Orange), `#232F3E` (Squid Ink), `#146EB4` (Prime Blue — also used in Analytics charts), `#FFF7EB` (Soft Amber Tint).
-  - **Shopee:** `#EE4D2D` (Shopee Orange), `#D0011B` (Shopee Mall Red), `#FF7337` (Supporting Coral), `#FFEBE6` (Official Blush Tint), `#222222` (Charcoal Text).
+- **Modo Claro (Padrão — Hostinger / Omnisend):**
+  - Fundo da página (`atmo-canvas` / `surface`): `#F6F8FC` com gradiente atmosférico sutil (`#DBEAFE`, `#E0E7FF`, `#FFEDD5`, `#D1FAE5`).
+  - Cards Glassmorphism (`surface-card` `#FFFFFF` sobre `rgba(255, 255, 255, 0.78)` + `blur(18px)` + borda `rgba(226, 232, 240, 0.9)`).
+  - Texto principal (`on-surface`): `#111827` | Texto secundário (`secondary`): `#475569`.
+  - Sidebar clara recolhível (`rail` `#FFFFFF`, `rail-surface` `#F1F5F9`, `rail-border` `#E2E8F0`, `on-rail` `#111827`, `on-rail-muted` `#475569`).
+- **Modo Escuro (Toggle — Caçador Tech Dark):**
+  - Fundo da página (`dark-canvas`): `#0B0F19`.
+  - Cards Glassmorphism Dark (`dark-surface-card` `#161C2C` sobre `rgba(22, 28, 44, 0.78)` + `blur(18px)` + borda `rgba(255, 255, 255, 0.10)`).
+  - Texto principal (`dark-on-surface`): `#F8FAFC` | Texto secundário (`dark-secondary`): `#94A3B8`.
+- **Cores de Destaque e Conversão (Ambos os Temas):**
+  - **CTA Principal / Oferta Quente:** Laranja-Vermelho Coral `#EA3815` / `#FF4D2D` (`primary-cta` `#D63010` / `primary-hover` `#C82D0E` com texto `#FFFFFF` WCAG AA ≥ 4,8:1).
+  - **Desconto Real / Mínima Histórica / Cupom:** Verde Esmeralda `#059669` (Claro, com `success-ink` `#047857` para texto normal WCAG AA ≥ 5,2:1) / `#22C55E` (Escuro — 8,3:1 sobre `#0B0F19`).
+  - **Falsa Promoção / Alerta de Risco:** Vermelho `#DC2626` (4,83:1 com `#FFFFFF`, e `danger-ink` `#B91C1C` sobre `#FEF2F2`).
+- **Cores dos Marketplaces (EXCLUSIVAMENTE em `MarketplaceTag`):**
+  - **Mercado Livre:** `#FFE600` (Yellow), `#2D3277` (Navy Ink), `#3483FA` (Action Blue), `#FFFBE0` (Tint).
+  - **Amazon Brasil:** `#FF9900` (Orange), `#232F3E` (Squid Ink), `#146EB4` (Prime Blue), `#FFF7EB` (Tint).
+  - **Shopee:** `#EE4D2D` (Orange), `#D0011B` (Mall Red), `#FF7337` (Light Coral), `#FFEBE6` (Blush Tint), `#222222` (Charcoal).
 
 ```yaml
 colors:
-  atmo-canvas: "#F6F4F0"
-  atmo-blue: "#C7D2FE"
-  atmo-purple: "#E9D5FF"
-  atmo-pink: "#FDE2E4"
+  atmo-canvas: "#F6F8FC"
+  atmo-blue: "#DBEAFE"
+  atmo-purple: "#E0E7FF"
+  atmo-pink: "#FFEDD5"
   atmo-mint: "#D1FAE5"
-  primary: "#D9381E"
+  dark-canvas: "#0B0F19"
+  dark-surface-card: "#161C2C"
+  dark-border: "#263046"
+  dark-on-surface: "#F8FAFC"
+  dark-secondary: "#94A3B8"
+  primary: "#EA3815"
+  primary-hot: "#FF4D2D"
+  primary-cta: "#D63010"
   on-primary: "#FFFFFF"
-  primary-hover: "#B82B14"
+  primary-hover: "#C82D0E"
   primary-soft: "#FFF1EE"
   primary-ink: "#9A2411"
-  rail: "#ECE8E1"
-  rail-surface: "#F6F4F0"
-  rail-border: "#DDD8CE"
-  on-rail: "#1C202A"
-  on-rail-muted: "#5A6275"
-  secondary: "#5A6275"
+  rail: "#FFFFFF"
+  rail-surface: "#F1F5F9"
+  rail-border: "#E2E8F0"
+  on-rail: "#111827"
+  on-rail-muted: "#475569"
+  secondary: "#475569"
   on-secondary: "#FFFFFF"
-  accent: "#5B5FC7"
+  accent: "#2563EB"
   on-accent: "#FFFFFF"
-  accent-soft: "#EEF0FF"
-  accent-ink: "#3F439E"
-  surface: "#F6F4F0"
+  accent-soft: "#EFF6FF"
+  accent-ink: "#1E40AF"
+  surface: "#F6F8FC"
   surface-card: "#FFFFFF"
-  surface-subtle: "#F0EDE7"
-  border-subtle: "#E2DFD8"
-  on-surface: "#14171F"
-  success: "#047857"
+  surface-subtle: "#EEF2F7"
+  border-subtle: "#E2E8F0"
+  on-surface: "#111827"
+  success: "#059669"
+  success-ink: "#047857"
+  success-dark: "#22C55E"
   on-success: "#FFFFFF"
   success-soft: "#ECFDF5"
-  danger: "#B91C1C"
+  danger: "#DC2626"
+  danger-ink: "#B91C1C"
   on-danger: "#FFFFFF"
   danger-soft: "#FEF2F2"
   warning: "#92400E"
@@ -79,64 +97,71 @@ colors:
 
 ## Typography
 
-Typographic contrast separates calm editorial headlines from high-precision tabular financial figures:
+A tipografia via `next/font/google` separa títulos amigáveis e modernos de valores financeiros de leitura instantânea:
 
-- **Headlines & UI Copy:** Clean geometric sans-serif (`Plus Jakarta Sans`, `Inter`, system sans) with tight negative tracking on hero numbers and KPI counters.
-- **Prices, Coupons & Telemetry:** Monospace tabular figures (`JetBrains Mono`, `tabular-nums`) for all BRL prices (`R$ 1.379,00`), coupon codes (`TECH100`), percentage deltas (`-28,0%`), and affiliate URLs.
-- **Eyebrows & Table Headers:** Crisp `11px` uppercase labels (`0.07em` tracking) to structure dense information without visual noise.
+- **Interface e Títulos (`font-sans`):** **`Rubik`** (pesos `400`, `500`, `600`, `700`, `800`) — neo-grotesca com cantos levemente arredondados e excelente legibilidade em português.
+- **Preços e Métricas (`font-price`):** **`Roboto Mono`** com `font-variant-numeric: tabular-nums` para todos os valores em reais (`R$ 1.379,00`), descontos (`-28%`) e códigos de cupom (`TECH100`).
+- **Hierarquia do Card de Produto:** Preço final em `R$` bem grande (`price-xl` / `price-lg`), preço anterior riscado + selo de desconto limpo (`-XX%`). Parcelamento `12x` e simulação Pix permanecem exclusivamente na página `/products/[id]`.
 
 ```yaml
 typography:
   display-kpi:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, sans-serif"
-    fontSize: 30px
+    fontFamily: "Rubik, system-ui, sans-serif"
+    fontSize: 32px
     fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: -0.03em
+    letterSpacing: -0.025em
     fontFeature: '"tnum" 1'
   headline-lg:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, sans-serif"
-    fontSize: 24px
+    fontFamily: "Rubik, system-ui, sans-serif"
+    fontSize: 26px
     fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: -0.025em
+    letterSpacing: -0.02em
   headline-md:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    fontFamily: "Rubik, system-ui, sans-serif"
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: -0.01em
   body-md:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    fontFamily: "Rubik, system-ui, sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.55
   body-sm:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    fontFamily: "Rubik, system-ui, sans-serif"
     fontSize: 13px
     fontWeight: 500
     lineHeight: 1.45
-  price-lg:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
-    fontSize: 22px
+  price-xl:
+    fontFamily: "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: 28px
     fontWeight: 700
     lineHeight: 1.1
+    letterSpacing: -0.025em
+    fontFeature: '"tnum" 1'
+  price-lg:
+    fontFamily: "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: 22px
+    fontWeight: 700
+    lineHeight: 1.15
     letterSpacing: -0.02em
     fontFeature: '"tnum" 1'
   price-md:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontFamily: "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.2
     fontFeature: '"tnum" 1'
   label-caps:
-    fontFamily: "Plus Jakarta Sans, Inter, system-ui, sans-serif"
+    fontFamily: "Rubik, system-ui, sans-serif"
     fontSize: 11px
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: 0.07em
   code-mono:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontFamily: "Roboto Mono, ui-monospace, SFMono-Regular, monospace"
     fontSize: 12px
     fontWeight: 600
     lineHeight: 1.4
@@ -144,10 +169,12 @@ typography:
 
 ## Layout
 
-The platform uses a **Crystalline Atmospheric Command-Rail Shell** (with live switcher supporting `atmospheric-glass`, `simple-web`, and `deal-hunter`):
+Arquitetura limpa, espaçosa e focada em leitura rápida (referência Hostinger/Omnisend):
 
-- **Desktop (`>= 1024px`):** Fixed `252px` frosted glass left sidebar with grouped navigation, active luminous accent indicator, live 3-theme preview selector, and scrollable main canvas (`max-width: 1280px`) over the atmospheric backdrop.
-- **Performance Isolation (`modern-web-guidance`):** Product monitor rows apply `content-visibility: auto` and `contain-intrinsic-size` so long lists stay instant without jank.
+- **Desktop (`>= 1024px`):** Sidebar lateral esquerda fixa (`252px` expandida, recolhível para `76px` modo somente ícones) + canvas principal (`max-width: 1320px`) com alternador de tema Claro/Escuro.
+- **Dashboard:** Gráfico comparativo grande no topo (aberto por padrão) com botão recolher/expandir, barra fixa de busca/filtros com alternador **Grade ↔ Lista** e cards espaçosos com foco no preço final.
+- **Vitrine Pública (`/u/[slug]`):** Layout mobile-first estilo **Linktree de ofertas** (1 coluna limpa, foto, preço gigante, `lastCheckedAt` relativo, aviso de afiliado visível e apenas 1 botão de compartilhamento).
+- **Performance (`modern-web-guidance`):** Cards repetidos usam `content-visibility: auto` e `contain-intrinsic-size`, e não há uso de `background-attachment: fixed` nem `@import` bloqueante.
 
 ```yaml
 spacing:
@@ -158,26 +185,26 @@ spacing:
   xl: 32px
   2xl: 48px
   sidebar-width: 252px
-  gutter: 16px
+  sidebar-collapsed: 76px
+  gutter: 20px
   card-padding: 20px
 ```
 
 ## Elevation & Depth
 
-Depth uses **frosted crystalline glass layering** instead of heavy opaque shadows:
+Camadas translúcidas leves em vez de sombras pesadas:
 
-- **Atmospheric Backdrop:** Soft multi-stop radial orbs (`#1E3A8A`, `#7E22CE`, `#DB2777`) anchored behind the canvas.
-- **Glass Lenses:** Translucent frosted cards (`backdrop-filter: blur(20px) saturate(165%)`) with luminous `rgba(255,255,255,0.72)` borders and subtle inset top specular highlight (`inset 0 1px 0 rgba(255,255,255,0.85)`), always guarded by `@supports (backdrop-filter: blur(1px))`.
-- **AI Energy Hero:** Deep atmospheric glass hero card blending `#1E3A8A → #7E22CE → #DB2777` behind the **Melhor Preço Efetivo Agora** spotlight.
+- **Glassmorphism Claro (Padrão):** `rgba(255, 255, 255, 0.78)` + `backdrop-filter: blur(18px)` + borda `rgba(226, 232, 240, 0.9)` com fallback sólido (`rgba(255, 255, 255, 0.96)`) protegido por `@supports (backdrop-filter: blur(1px))`.
+- **Glassmorphism Escuro (Caçador Tech):** `rgba(22, 28, 44, 0.78)` + `backdrop-filter: blur(18px)` + borda `rgba(255, 255, 255, 0.10)` com fallback sólido (`rgba(22, 28, 44, 0.96)`).
 
 ## Shapes
 
-Soft crystalline geometry adapted from `examples/atmospheric-glass`:
+Geometria amigável e moderna:
 
-- Controls, inputs, and buttons: `10px` (`md`).
-- Frosted glass cards and coupon tickets: `16px` (`lg`).
-- Hero banners and modal dialogs: `20px` (`xl`).
-- Status badges and marketplace pills: `9999px` (`full`).
+- Controles, inputs e botões: `10px` (`md`).
+- Cards glassmorphism e tickets de cupom: `16px` (`lg`).
+- Modais e destaques: `20px` (`xl`).
+- Badges de desconto e tags de marketplace: `9999px` (`full`).
 
 ```yaml
 rounded:
@@ -191,11 +218,11 @@ rounded:
 
 ## Motion & Micro-interaction
 
-GPU-friendly transitions using individual CSS transform properties (`translate`, `scale`) per `modern-web-guidance`:
+Transições leves com propriedades individuais de transform (`translate`, `scale`, `rotate`) conforme `modern-web-guidance`:
 
-- State hovers and border illumination complete in `140ms`.
-- Surface reveals enter smoothly in `200ms` with ease-out deceleration.
-- Strictly honor `prefers-reduced-motion: reduce` globally.
+- Hover de cards e botões em `140ms` (`ease-out`).
+- Abertura de painéis e modais em `200ms`.
+- Efeitos chamativos (chama/brilho) restritos a ofertas realmente quentes, **sempre respeitando `@media (prefers-reduced-motion: reduce)`**.
 
 ```yaml
 motion:
@@ -215,35 +242,72 @@ motion:
 
 ## Voice & Content Strategy
 
-- **Tone of voice:** Ágil, transparente e orientado a economia real (português brasileiro).
-- **Capitalization:** Sentence case em títulos, botões e descrições; `label-caps` reservado a seções da sidebar, eyebrows e cabeçalhos de tabela.
-- **Numbers, dates, and units:** Sempre `R$ 1.379,00`, percentuais com sinal (`-28,0%`), e datas `DD/MM/AAAA HH:mm`.
+- **Tom de voz:** Empolgado de amigo achando oferta quente, mas 100% transparente e baseado em dados verificados (português brasileiro).
+- **Capitalização:** Sentence case em títulos, botões e descrições; `label-caps` apenas para rótulos de seção e eyebrows.
+- **Números e datas:** Sempre `R$ 1.379,00`, descontos limpos (`-28%`) e data/hora relativa de verificação (`Verificado há 12 min`).
 
 ## Components
 
-Every component token below is mapped to verified WCAG AA color combinations.
+Todos os tokens de componente abaixo foram validados para contraste WCAG AA (≥ 4,5:1).
 
 ```yaml
 components:
-  atmospheric-hero:
+  page-canvas:
+    backgroundColor: "{colors.atmo-canvas}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+  page-canvas-dark:
+    backgroundColor: "{colors.dark-canvas}"
+    textColor: "{colors.dark-on-surface}"
+    typography: "{typography.body-md}"
+  card-surface:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 20px
+  card-surface-dark:
+    backgroundColor: "{colors.dark-surface-card}"
+    textColor: "{colors.dark-on-surface}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 20px
+  card-secondary-text-dark:
+    backgroundColor: "{colors.dark-surface-card}"
+    textColor: "{colors.dark-secondary}"
+    typography: "{typography.body-sm}"
+  dark-border-divider:
+    backgroundColor: "{colors.dark-border}"
+    height: 1px
+  hot-deal-dark-highlight:
+    backgroundColor: "{colors.dark-canvas}"
+    textColor: "{colors.primary-hot}"
+    typography: "{typography.price-lg}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  dark-discount-text:
+    backgroundColor: "{colors.dark-surface-card}"
+    textColor: "{colors.success-dark}"
+    typography: "{typography.price-md}"
+  atmo-tint-blue:
     backgroundColor: "{colors.atmo-blue}"
     textColor: "{colors.on-surface}"
-    typography: "{typography.headline-lg}"
-    rounded: "{rounded.xl}"
-    padding: 24px
-  atmospheric-energy-pill:
+    typography: "{typography.label-caps}"
+    rounded: "{rounded.full}"
+    padding: 6px
+  atmo-tint-purple:
     backgroundColor: "{colors.atmo-purple}"
     textColor: "{colors.on-surface}"
     typography: "{typography.label-caps}"
     rounded: "{rounded.full}"
     padding: 6px
-  atmospheric-pink-accent:
+  atmo-tint-pink:
     backgroundColor: "{colors.atmo-pink}"
     textColor: "{colors.on-surface}"
     typography: "{typography.label-caps}"
     rounded: "{rounded.full}"
     padding: 6px
-  atmospheric-mint-accent:
+  atmo-tint-mint:
     backgroundColor: "{colors.atmo-mint}"
     textColor: "{colors.on-surface}"
     typography: "{typography.label-caps}"
@@ -268,19 +332,10 @@ components:
   sidebar-divider:
     backgroundColor: "{colors.rail-border}"
     height: 1px
-  page-canvas:
-    backgroundColor: "{colors.atmo-canvas}"
-    textColor: "{colors.on-surface}"
-    typography: "{typography.body-md}"
   surface-base-panel:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.on-surface}"
     rounded: "{rounded.md}"
-  card-surface:
-    backgroundColor: "{colors.surface-card}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.lg}"
-    padding: 20px
   surface-well:
     backgroundColor: "{colors.surface-subtle}"
     textColor: "{colors.on-surface}"
@@ -290,15 +345,22 @@ components:
     backgroundColor: "{colors.border-subtle}"
     height: 1px
   button-primary:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.primary-cta}"
     textColor: "{colors.on-primary}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 12px
-    height: 38px
+    height: 40px
+  button-primary-dark-accent:
+    backgroundColor: "{colors.dark-canvas}"
+    textColor: "{colors.primary}"
+    typography: "{typography.price-xl}"
+    rounded: "{rounded.md}"
+    padding: 12px
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
     textColor: "{colors.on-primary}"
+    typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
   button-secondary:
     backgroundColor: "{colors.secondary}"
@@ -306,21 +368,25 @@ components:
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 12px
-    height: 38px
+    height: 40px
   button-accent:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 12px
-    height: 38px
+    height: 40px
   button-affiliate:
-    backgroundColor: "{colors.success}"
+    backgroundColor: "{colors.success-ink}"
     textColor: "{colors.on-success}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
     padding: 12px
-    height: 38px
+    height: 40px
+  price-discount-hero-dark:
+    backgroundColor: "{colors.dark-canvas}"
+    textColor: "{colors.success}"
+    typography: "{typography.price-xl}"
   button-danger:
     backgroundColor: "{colors.danger}"
     textColor: "{colors.on-danger}"
@@ -342,13 +408,13 @@ components:
     padding: 6px
   badge-historical-low:
     backgroundColor: "{colors.success-soft}"
-    textColor: "{colors.success}"
+    textColor: "{colors.success-ink}"
     typography: "{typography.label-caps}"
     rounded: "{rounded.full}"
     padding: 6px
   badge-fake-promo:
     backgroundColor: "{colors.danger-soft}"
-    textColor: "{colors.danger}"
+    textColor: "{colors.danger-ink}"
     typography: "{typography.label-caps}"
     rounded: "{rounded.full}"
     padding: 6px
@@ -408,7 +474,7 @@ components:
 
 ## Do's and Don'ts
 
-- **Do** float content on translucent crystalline lenses (`backdrop-filter: blur(20px)`) over the warm neutral `#F6F4F0` canvas bathed in pastel `#C7D2FE` / `#E9D5FF` / `#FDE2E4` / `#D1FAE5` mist while preserving ≥ 4.5:1 WCAG AA text contrast.
-- **Do** apply `content-visibility: auto` on repeated feed cards (`modern-web-guidance`) and individual transform properties for smooth hover feedback.
-- **Do** preserve official marketplace hex colors on all product/coupon tags and keep Amazon in Prime Blue (`#146EB4`) in Analytics.
-- **Don't** sacrifice financial readability for excessive transparency or introduce blocking CSS `@import` chains.
+- **Do** manter o Modo Claro (`#F6F8FC`) como padrão com glassmorphism suave (`rgba(255,255,255,0.78)` + `blur(18px)` + fallback `@supports`) e oferecer o toggle para Caçador Tech Dark (`#0B0F19` / `#161C2C`).
+- **Do** destacar o preço final em `R$` com `Roboto Mono` + `tabular-nums`, preço anterior riscado e selo de desconto limpo na capa do card.
+- **Do** manter cores de marketplaces exclusivamente na `MarketplaceTag` e exibir `lastCheckedAt` relativo + aviso de afiliado na vitrine `/u/[slug]`.
+- **Don't** usar restos da paleta antiga bege/teal (`#0F766E`, `#EFECE4`, `#E2DFD5`, `#E6F4F1`), poluir a capa dos cards com `12x`/Pix, usar `background-attachment: fixed` ou ignorar `prefers-reduced-motion`.

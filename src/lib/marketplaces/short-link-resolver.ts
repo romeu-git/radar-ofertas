@@ -6,7 +6,15 @@ const SHORTENER_HOSTS = new Set([
   "a.co",
   "shope.ee",
   "br.shp.ee",
+  "s.shopee.com.br",
   "meli.la",
+]);
+
+const MERCADO_LIVRE_SHORT_PATH_HOSTS = new Set([
+  "mercadolivre.com",
+  "www.mercadolivre.com",
+  "mercadolivre.com.br",
+  "www.mercadolivre.com.br",
 ]);
 
 const MAX_HOPS = 4;
@@ -15,10 +23,23 @@ const TIMEOUT_MS = 4000;
 export function isShortMarketplaceUrl(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl.trim());
-    return (
-      parsed.protocol === "https:" &&
-      SHORTENER_HOSTS.has(parsed.hostname.toLowerCase())
-    );
+    if (parsed.protocol !== "https:") return false;
+    if (parsed.username || parsed.password) return false;
+    if (parsed.port && parsed.port !== "443") return false;
+
+    const host = parsed.hostname.toLowerCase();
+    if (SHORTENER_HOSTS.has(host)) {
+      return true;
+    }
+
+    if (
+      MERCADO_LIVRE_SHORT_PATH_HOSTS.has(host) &&
+      /^\/sec\/[^/]+/i.test(parsed.pathname)
+    ) {
+      return true;
+    }
+
+    return false;
   } catch {
     return false;
   }
@@ -32,9 +53,10 @@ export interface ShortLinkResolutionResult {
 }
 
 /**
- * Resolvedor seguro de links encurtados dos marketplaces (amzn.to, a.co, shope.ee, br.shp.ee, meli.la).
+ * Resolvedor seguro de links encurtados dos marketplaces
+ * (amzn.to, a.co, shope.ee, br.shp.ee, s.shopee.com.br, meli.la, mercadolivre.com/sec/...).
  * Blindagem anti-SSRF:
- * - Só dispara requisições para domínios na allowlist de encurtadores oficiais;
+ * - Só dispara requisições para domínios/rotas na allowlist de encurtadores oficiais;
  * - Segue redirecionamentos manualmente (redirect: "manual", máx. 4 saltos);
  * - Valida CADA salto via validateMarketplaceAffiliateUrl (exige HTTPS + domínio oficial);
  * - Timeout estrito de 4s para não travar workers.

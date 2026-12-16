@@ -48,16 +48,16 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8F9FC] px-4 py-12">
+    <div className="app-canvas min-h-screen flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center space-y-2">
-          <div className="h-11 w-11 rounded-lg bg-[#111318] text-white flex items-center justify-center shadow-md">
-            <Radar className="h-5 w-5 text-[#FF4D2D]" />
+          <div className="h-11 w-11 rounded-xl bg-[#EA3815] text-white flex items-center justify-center shadow-md">
+            <Radar className="h-5 w-5" />
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#111318]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
             Criar conta no Radar de Ofertas
           </h1>
-          <p className="text-sm text-[#4B5563]">
+          <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
             Configure alertas de preço, cupons e links de afiliado em segundos.
           </p>
         </div>
@@ -110,11 +110,11 @@ export default function RegisterPage() {
               </Button>
             </form>
 
-            <p className="text-center text-xs text-[#57534E]">
+            <p className="text-center text-xs text-[#475569] dark:text-[#94A3B8]">
               Já possui conta?{" "}
               <Link
                 href="/login"
-                className="font-semibold text-[#0F766E] hover:underline"
+                className="font-semibold text-[#D63010] dark:text-[#FF4D2D] hover:underline"
               >
                 Fazer login
               </Link>

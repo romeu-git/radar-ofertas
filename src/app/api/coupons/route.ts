@@ -2,9 +2,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { requireApiAdmin } from "@/lib/auth/guards";
-import { rewriteToAffiliateUrl } from "@/lib/affiliates/rewriter";
+import {
+  buildMarketplaceCouponsLandingUrl,
+  rewriteToAffiliateUrl,
+} from "@/lib/affiliates/rewriter";
 import { computeCouponSuccessRate } from "@/lib/intelligence/best-deal";
-import { getEnvConfig } from "@/lib/env";
 import { resolveAllowedCouponCorsOrigin } from "@/lib/security/cors";
 import { validateMarketplaceAffiliateUrl } from "@/lib/security/url-safety";
 
@@ -28,14 +30,7 @@ const createCouponSchema = z.object({
 });
 
 function buildDefaultMarketplaceAffiliateUrl(marketplace: string): string {
-  const aff = getEnvConfig().affiliates;
-  if (marketplace === "AMAZON") {
-    return `https://www.amazon.com.br/gp/goldbox?tag=${encodeURIComponent(aff.amazonTag)}`;
-  }
-  if (marketplace === "MERCADO_LIVRE") {
-    return `https://www.mercadolivre.com.br/cupons?matt_tool=${encodeURIComponent(aff.mercadoLivreMattTool)}&matt_word=${encodeURIComponent(aff.mercadoLivreMattWord)}`;
-  }
-  return `https://shopee.com.br/m/cupom-de-desconto?af_siteid=0&pid=affiliates&c=${encodeURIComponent(aff.shopeeAffiliateId)}&sub_id=${encodeURIComponent(aff.shopeeSubId)}`;
+  return buildMarketplaceCouponsLandingUrl(marketplace);
 }
 
 export async function GET(request: Request) {

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { requirePageUser } from "@/lib/auth/guards";
-import { getEnvConfig } from "@/lib/env";
+import { buildMarketplaceCouponsLandingUrl } from "@/lib/affiliates/rewriter";
 import { calculateCouponDiscount } from "@/lib/intelligence/best-deal";
 import {
   CouponsClient,
@@ -10,14 +10,7 @@ import {
 export const dynamic = "force-dynamic";
 
 function fallbackAffiliateLanding(marketplace: string): string {
-  const aff = getEnvConfig().affiliates;
-  if (marketplace === "AMAZON") {
-    return `https://www.amazon.com.br/gp/goldbox?tag=${encodeURIComponent(aff.amazonTag)}`;
-  }
-  if (marketplace === "MERCADO_LIVRE") {
-    return `https://www.mercadolivre.com.br/cupons?matt_tool=${encodeURIComponent(aff.mercadoLivreMattTool)}&matt_word=${encodeURIComponent(aff.mercadoLivreMattWord)}`;
-  }
-  return `https://shopee.com.br/m/cupom-de-desconto?af_siteid=0&pid=affiliates&c=${encodeURIComponent(aff.shopeeAffiliateId)}&sub_id=${encodeURIComponent(aff.shopeeSubId)}`;
+  return buildMarketplaceCouponsLandingUrl(marketplace);
 }
 
 export default async function CouponsPage() {

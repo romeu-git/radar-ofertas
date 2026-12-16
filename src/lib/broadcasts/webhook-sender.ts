@@ -74,6 +74,8 @@ export function validateSafeWebhookUrl(rawUrl: string): {
   return { valid: true };
 }
 
+export const WEBHOOK_TIMEOUT_MS = 5000;
+
 /**
  * Envia o post aprovado para Telegram Bot API, Evolution API ou WhatsApp Cloud API.
  * Quando o webhook é um placeholder de demonstração ou não há authToken configurado,
@@ -81,7 +83,8 @@ export function validateSafeWebhookUrl(rawUrl: string): {
  */
 export async function sendBroadcastToChannel(
   channel: BroadcastChannelTarget,
-  message: string
+  message: string,
+  fetchImpl: typeof fetch = fetch
 ): Promise<BroadcastSendResult> {
   if (isPlaceholderWebhook(channel.webhookUrl) || !channel.authToken) {
     return {
@@ -108,6 +111,9 @@ export async function sendBroadcastToChannel(
       errorMessage: safety.reason ?? "Webhook bloqueado pela política anti-SSRF.",
     };
   }
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
 
   try {
     let body: Record<string, unknown>;
@@ -138,10 +144,12 @@ export async function sendBroadcastToChannel(
       };
     }
 
-    const res = await fetch(channel.webhookUrl, {
+    const res = await fetchImpl(channel.webhookUrl, {
       method: "POST",
       headers,
       body: JSON.stringify(body),
+      redirect: "error",
+      signal: controller.signal,
     });
 
     const text = await res.text();
@@ -163,13 +171,19 @@ export async function sendBroadcastToChannel(
       responseBody: text.slice(0, 500),
     };
   } catch (err) {
+    const isTimeout = err instanceof Error && err.name === "AbortError";
     return {
       channelId: channel.id,
       provider: channel.provider,
       status: "FAILED",
       responseBody: "",
-      errorMessage:
-        err instanceof Error ? err.message : "Erro de conexão com webhook",
+      errorMessage: isTimeout
+        ? `Timeout ao conectar com webhook (${WEBHOOK_TIMEOUT_MS / 1000}s).`
+        : err instanceof Error
+          ? err.message
+          : "Erro de conexão com webhook",
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
 }

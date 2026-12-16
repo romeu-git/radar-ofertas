@@ -112,7 +112,7 @@ export default async function ProductDetailPage({
         </Button>
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="font-price">
-            <MousePointerClick className="h-3 w-3 text-[#0F766E]" />
+            <MousePointerClick className="h-3 w-3 text-[#D63010] dark:text-[#FF4D2D]" />
             {product.clickCount} cliques afiliados
           </Badge>
           <BuyWithCouponButton
@@ -355,7 +355,7 @@ export default async function ProductDetailPage({
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Link2 className="h-4 w-4 text-[#0F766E]" />
+              <Link2 className="h-4 w-4 text-[#047857] dark:text-[#22C55E]" />
               Motor de Afiliados (Link Reescrito)
             </CardTitle>
             <CardDescription>
@@ -364,18 +364,18 @@ export default async function ProductDetailPage({
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="space-y-1.5">
-              <p className="label-caps text-[#57534E]">
+              <p className="label-caps text-[#475569] dark:text-[#94A3B8]">
                 URL Canônica Normalizada
               </p>
-              <p className="text-xs font-mono bg-[#EFECE4] border border-[#E2DFD5] rounded-md p-2.5 break-all text-[#141413]">
+              <p className="text-xs font-mono bg-[#EEF2F7] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 rounded-lg p-2.5 break-all text-[#111827] dark:text-[#F8FAFC]">
                 {affiliate.cleanUrl}
               </p>
             </div>
             <div className="space-y-1.5">
-              <p className="label-caps text-[#0B5550]">
+              <p className="label-caps text-[#047857] dark:text-[#22C55E]">
                 URL Final com Tag de Afiliado
               </p>
-              <p className="text-xs font-mono bg-[#E6F4F1] border border-[#0F766E]/25 rounded-md p-2.5 break-all text-[#0B5550]">
+              <p className="text-xs font-mono bg-[#ECFDF5] dark:bg-[#22C55E]/10 border border-[#059669]/25 dark:border-[#22C55E]/30 rounded-lg p-2.5 break-all text-[#047857] dark:text-[#4ADE80]">
                 {affiliate.affiliateUrl}
               </p>
             </div>
@@ -409,24 +409,24 @@ export default async function ProductDetailPage({
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-[#E2DFD5] text-left">
-                  <th className="pb-2.5 label-caps text-[#57534E]">Data / Hora</th>
-                  <th className="pb-2.5 label-caps text-[#57534E]">Preço</th>
-                  <th className="pb-2.5 label-caps text-[#57534E]">Preço &ldquo;De&rdquo;</th>
-                  <th className="pb-2.5 label-caps text-[#57534E]">Estoque</th>
-                  <th className="pb-2.5 label-caps text-[#57534E]">Vendedor</th>
+                <tr className="border-b border-[#E2E8F0] dark:border-white/10 text-left">
+                  <th className="pb-2.5 label-caps text-[#475569] dark:text-[#94A3B8]">Data / Hora</th>
+                  <th className="pb-2.5 label-caps text-[#475569] dark:text-[#94A3B8]">Preço</th>
+                  <th className="pb-2.5 label-caps text-[#475569] dark:text-[#94A3B8]">Preço &ldquo;De&rdquo;</th>
+                  <th className="pb-2.5 label-caps text-[#475569] dark:text-[#94A3B8]">Estoque</th>
+                  <th className="pb-2.5 label-caps text-[#475569] dark:text-[#94A3B8]">Vendedor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFECE4]">
+              <tbody className="divide-y divide-[#E2E8F0] dark:divide-white/10">
                 {recentSnapshots.map((s) => (
                   <tr key={s.id} className="text-xs sm:text-sm">
-                    <td className="py-2.5 text-[#57534E] font-price">
+                    <td className="py-2.5 text-[#475569] dark:text-[#94A3B8] font-price">
                       {formatDateTimeBR(s.checkedAt)}
                     </td>
-                    <td className="py-2.5 font-semibold text-[#111827] font-price">
+                    <td className="py-2.5 font-semibold text-[#111827] dark:text-[#F8FAFC] font-price">
                       {formatBRL(s.priceCents)}
                     </td>
-                    <td className="py-2.5 text-[#78716C] font-price">
+                    <td className="py-2.5 text-[#64748B] dark:text-[#94A3B8] font-price">
                       {formatBRL(s.originalPriceCents)}
                     </td>
                     <td className="py-2.5">
@@ -434,7 +434,7 @@ export default async function ProductDetailPage({
                         {s.inStock ? "Em estoque" : "Esgotado"}
                       </Badge>
                     </td>
-                    <td className="py-2.5 text-[#57534E]">
+                    <td className="py-2.5 text-[#475569] dark:text-[#94A3B8]">
                       {s.sellerName ?? "—"}
                     </td>
                   </tr>
