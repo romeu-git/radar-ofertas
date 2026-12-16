@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default:
           "bg-[#D63010] text-white shadow-sm hover:bg-[#C82D0E]",
         graphite:
-          "bg-[#111827] text-[#F8FAFC] shadow-sm hover:bg-[#1F2937] dark:bg-[#F8FAFC] dark:text-[#0B0F19] dark:hover:bg-[#E2E8F0]",
+          "bg-[#111827] text-[#F8FAFC] shadow-sm hover:bg-[#1F2937] dark:bg-white/10 dark:text-[#F8FAFC] dark:border dark:border-white/15 dark:hover:bg-white/15",
         accent:
           "bg-[#2563EB] text-white shadow-sm hover:bg-[#1D4ED8]",
         destructive:

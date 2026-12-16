@@ -75,57 +75,6 @@ const MARKETPLACE_OPTIONS = [
   { id: "SHOPEE", label: "Shopee" },
 ];
 
-/**
- * Paleta oficial por marketplace (Amazon em Azul Prime #146EB4).
- */
-function getCouponBrandTheme(marketplace: string) {
-  switch (marketplace) {
-    case "MERCADO_LIVRE":
-      return {
-        outerBorder: "#FFE600",
-        outerRing: "0 6px 20px rgba(45, 50, 119, 0.08)",
-        topRibbonBg: "linear-gradient(90deg, #FFE600 0%, #FFF380 65%, #3483FA 100%)",
-        stubBg: "#FFFBE0",
-        perforationColor: "#2D327755",
-        discountColor: "#2D3277",
-        codeBorder: "#2D3277",
-        codeText: "#2D3277",
-        copyIconColor: "#3483FA",
-        ctaBg: "#2D3277",
-        ctaText: "#FFE600",
-      };
-    case "AMAZON":
-      return {
-        outerBorder: "#146EB4",
-        outerRing: "0 6px 20px rgba(20, 110, 180, 0.10)",
-        topRibbonBg: "linear-gradient(90deg, #0F5A96 0%, #146EB4 55%, #38BDF8 100%)",
-        stubBg: "#EBF5FF",
-        perforationColor: "#146EB466",
-        discountColor: "#0F5A96",
-        codeBorder: "#146EB4",
-        codeText: "#0F5A96",
-        copyIconColor: "#146EB4",
-        ctaBg: "#146EB4",
-        ctaText: "#FFFFFF",
-      };
-    case "SHOPEE":
-    default:
-      return {
-        outerBorder: "#EE4D2D",
-        outerRing: "0 6px 20px rgba(238, 77, 45, 0.10)",
-        topRibbonBg: "linear-gradient(90deg, #D0011B 0%, #EE4D2D 55%, #FF7337 100%)",
-        stubBg: "#FFEBE6",
-        perforationColor: "#EE4D2D66",
-        discountColor: "#EE4D2D",
-        codeBorder: "#EE4D2D",
-        codeText: "#222222",
-        copyIconColor: "#EE4D2D",
-        ctaBg: "#EE4D2D",
-        ctaText: "#FFFFFF",
-      };
-  }
-}
-
 function parseSmartCartQuery(raw: string): {
   cartCents: number | null;
   textQuery: string;
@@ -394,13 +343,13 @@ export function CouponsClient({
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho clean */}
+      {/* Cabeçalho padronizado com o Dashboard */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#14171F]">
-            HUB DE CUPONS
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            Hub de Cupons
           </h1>
-          <p className="text-sm text-[#5A6275]">
+          <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
             Cupons verificados em marketplaces parceiros.
           </p>
         </div>
@@ -408,7 +357,7 @@ export function CouponsClient({
         {isAdmin && (
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <Button variant="graphite" size="sm">
+              <Button variant="default" size="sm">
                 <Plus className="h-4 w-4" />
                 Cadastrar cupom
               </Button>
@@ -527,19 +476,19 @@ export function CouponsClient({
       {/* BARRA DE PESQUISA PRINCIPAL: "Qual cupom funciona no meu carrinho?" */}
       <div className="space-y-3">
         <div className="relative">
-          <Search className="h-4.5 w-4.5 text-[#5B5FC7] absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="h-4 w-4 text-[#64748B] dark:text-[#94A3B8] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <Input
             value={smartQuery}
             onChange={(e) => setSmartQuery(e.target.value)}
             placeholder="Qual cupom funciona no meu carrinho? Digite o valor (ex: 350), código ou produto..."
-            className="h-12 pl-11 pr-10 rounded-2xl bg-white/85 backdrop-blur-md border-white/90 shadow-sm text-sm text-[#14171F] placeholder:text-[#94A3B8]"
+            className="h-12 pl-11 pr-10 rounded-2xl bg-white/90 dark:bg-[#161C2C]/90 border-[#E2E8F0] dark:border-white/10 shadow-sm text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8]"
           />
           {smartQuery && (
             <button
               type="button"
               onClick={() => setSmartQuery("")}
               aria-label="Limpar busca"
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#14171F]"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -555,18 +504,18 @@ export function CouponsClient({
                 type="button"
                 onClick={() => setStoreDropdownOpen((v) => !v)}
                 aria-expanded={storeDropdownOpen}
-                className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white/80 hover:bg-white px-3.5 py-2 text-xs font-bold text-[#14171F] shadow-xs transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white/90 hover:bg-white px-3.5 py-2 text-xs font-bold text-[#111827] shadow-xs transition-colors dark:border-white/15 dark:bg-white/5 dark:text-[#F8FAFC] dark:hover:bg-white/10"
               >
                 <span>{currentStoreLabel}</span>
                 <ChevronDown
-                  className={`h-3.5 w-3.5 text-[#5A6275] transition-transform ${
+                  className={`h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                     storeDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               {storeDropdownOpen && (
-                <div className="absolute left-0 mt-2 w-52 rounded-2xl border border-black/10 bg-white/95 backdrop-blur-xl shadow-xl p-1.5 z-30 space-y-0.5 view-motion-in">
+                <div className="absolute left-0 mt-2 w-52 rounded-2xl border border-[#E2E8F0] bg-white/95 dark:border-white/10 dark:bg-[#161C2C]/95 backdrop-blur-xl shadow-xl p-1.5 z-30 space-y-0.5 view-motion-in">
                   {MARKETPLACE_OPTIONS.map((opt) => {
                     const active = marketplaceFilter === opt.id;
                     return (
@@ -579,8 +528,8 @@ export function CouponsClient({
                         }}
                         className={`w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                           active
-                            ? "bg-[#14171F] text-white"
-                            : "text-[#475569] hover:bg-[#EEF2F7] dark:hover:bg-white/10 hover:text-[#14171F]"
+                            ? "bg-[#111827] text-white dark:bg-[#D63010]"
+                            : "text-[#475569] hover:bg-[#EEF2F7] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-[#F8FAFC]"
                         }`}
                       >
                         <span>{opt.label}</span>
@@ -594,18 +543,18 @@ export function CouponsClient({
 
             {/* Pílulas de filtros ativos (se houver) */}
             {effectiveCartCents !== null && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] border border-[#059669]/25 px-2.5 py-1 text-[11px] font-bold text-[#047857]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] dark:bg-[#22C55E]/15 border border-[#059669]/25 dark:border-[#22C55E]/30 px-2.5 py-1 text-[11px] font-bold text-[#047857] dark:text-[#4ADE80]">
                 Carrinho: {formatBRL(effectiveCartCents)}
               </span>
             )}
             {onlyMyProducts && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF0FF] border border-[#5B5FC7]/30 px-2.5 py-1 text-[11px] font-bold text-[#5B5FC7]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1EE] dark:bg-[#EA3815]/15 border border-[#EA3815]/30 px-2.5 py-1 text-[11px] font-bold text-[#D63010] dark:text-[#FF8A75]">
                 <ShoppingBag className="h-3 w-3" />
                 Válido nos seus produtos
                 <button
                   type="button"
                   onClick={() => setOnlyMyProducts(false)}
-                  className="ml-0.5 hover:text-[#14171F]"
+                  className="ml-0.5 hover:opacity-75"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -617,13 +566,13 @@ export function CouponsClient({
               return (
                 <span
                   key={intentId}
-                  className="inline-flex items-center gap-1 rounded-full bg-white/85 border border-black/10 px-2.5 py-1 text-[11px] font-semibold text-[#14171F]"
+                  className="inline-flex items-center gap-1 rounded-full bg-white/90 dark:bg-white/10 border border-[#E2E8F0] dark:border-white/15 px-2.5 py-1 text-[11px] font-semibold text-[#111827] dark:text-[#F8FAFC]"
                 >
                   {label}
                   <button
                     type="button"
                     onClick={() => toggleIntent(intentId)}
-                    className="text-[#94A3B8] hover:text-[#14171F]"
+                    className="text-[#64748B] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -642,8 +591,8 @@ export function CouponsClient({
               title="Filtrar cupons"
               className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold shadow-xs transition-colors ${
                 activeFiltersCount > 0 || filterDropdownOpen
-                  ? "bg-[#14171F] text-white border-[#14171F]"
-                  : "bg-white/80 text-[#14171F] border-black/10 hover:bg-white"
+                  ? "bg-[#111827] text-white border-[#111827] dark:bg-[#D63010] dark:border-[#D63010]"
+                  : "bg-white/90 text-[#111827] border-[#E2E8F0] hover:bg-white dark:bg-white/5 dark:text-[#F8FAFC] dark:border-white/15 dark:hover:bg-white/10"
               }`}
             >
               <SlidersHorizontal className="h-4 w-4" />
@@ -655,10 +604,10 @@ export function CouponsClient({
             </button>
 
             {filterDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-black/10 bg-white/95 backdrop-blur-xl shadow-xl p-3.5 z-30 space-y-3.5 view-motion-in">
+              <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-[#E2E8F0] bg-white/95 dark:border-white/10 dark:bg-[#161C2C]/95 backdrop-blur-xl shadow-xl p-3.5 z-30 space-y-3.5 view-motion-in">
                 {/* Filtro: Válido nos seus produtos */}
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A6275]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                     Seus monitoramentos
                   </p>
                   <button
@@ -666,19 +615,19 @@ export function CouponsClient({
                     onClick={() => setOnlyMyProducts((v) => !v)}
                     className={`w-full flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
                       onlyMyProducts
-                        ? "border-[#5B5FC7] bg-[#EEF0FF] text-[#14171F]"
-                        : "border-black/10 bg-white text-[#475569] hover:bg-[#EEF2F7] dark:hover:bg-white/10"
+                        ? "border-[#EA3815] bg-[#FFF1EE] text-[#111827] dark:bg-[#EA3815]/15 dark:text-[#F8FAFC]"
+                        : "border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#EEF2F7] dark:border-white/10 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-[#F8FAFC]"
                     }`}
                   >
                     <span className="flex items-center gap-2">
-                      <ShoppingBag className="h-3.5 w-3.5 text-[#5B5FC7]" />
+                      <ShoppingBag className="h-3.5 w-3.5 text-[#EA3815] dark:text-[#FF4D2D]" />
                       Válido nos seus produtos
                     </span>
                     <span
                       className={`h-4 w-4 rounded flex items-center justify-center border ${
                         onlyMyProducts
-                          ? "bg-[#5B5FC7] border-[#5B5FC7] text-white"
-                          : "border-black/20 bg-white"
+                          ? "bg-[#D63010] border-[#D63010] text-white"
+                          : "border-[#CBD5E1] bg-white dark:border-white/20 dark:bg-transparent"
                       }`}
                     >
                       {onlyMyProducts && <Check className="h-3 w-3" />}
@@ -688,7 +637,7 @@ export function CouponsClient({
 
                 {/* Filtros por intenção */}
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#5A6275]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                     Intenção
                   </p>
                   <div className="space-y-1">
@@ -701,16 +650,16 @@ export function CouponsClient({
                           onClick={() => toggleIntent(opt.id)}
                           className={`w-full flex items-center justify-between rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
                             active
-                              ? "bg-[#EEF0FF] text-[#14171F] font-semibold"
-                              : "text-[#475569] hover:bg-[#EEF2F7] dark:hover:bg-white/10"
+                              ? "bg-[#EEF2F7] text-[#111827] font-semibold dark:bg-white/10 dark:text-[#F8FAFC]"
+                              : "text-[#475569] hover:bg-[#EEF2F7] dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-[#F8FAFC]"
                           }`}
                         >
                           <span>{opt.label}</span>
                           <span
                             className={`h-4 w-4 rounded flex items-center justify-center border ${
                               active
-                                ? "bg-[#14171F] border-[#14171F] text-white"
-                                : "border-black/20 bg-white"
+                                ? "bg-[#111827] border-[#111827] text-white dark:bg-[#D63010] dark:border-[#D63010]"
+                                : "border-[#CBD5E1] bg-white dark:border-white/20 dark:bg-transparent"
                             }`}
                           >
                             {active && <Check className="h-3 w-3" />}
@@ -722,15 +671,15 @@ export function CouponsClient({
                 </div>
 
                 {/* Valor da compra opcional */}
-                <div className="space-y-1 pt-1 border-t border-black/10">
-                  <Label className="text-[10px] font-bold uppercase tracking-wider text-[#5A6275]">
+                <div className="space-y-1 pt-1 border-t border-[#E2E8F0] dark:border-white/10">
+                  <Label className="text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                     Simular valor do carrinho (R$)
                   </Label>
                   <Input
                     value={manualCartReais}
                     onChange={(e) => setManualCartReais(e.target.value)}
                     placeholder="Ex: 350,00"
-                    className="h-8 text-xs font-price bg-white"
+                    className="h-8 text-xs font-price"
                   />
                 </div>
 
@@ -742,7 +691,7 @@ export function CouponsClient({
                       setOnlyMyProducts(false);
                       setManualCartReais("");
                     }}
-                    className="w-full text-center text-[11px] font-semibold text-[#B91C1C] hover:underline pt-1"
+                    className="w-full text-center text-[11px] font-semibold text-[#DC2626] dark:text-[#FCA5A5] hover:underline pt-1"
                   >
                     Limpar filtros
                   </button>
@@ -753,15 +702,14 @@ export function CouponsClient({
         </div>
       </div>
 
-      {/* GRID DE TICKETS FÍSICOS COM PICOTES LATERAIS (SEM selo comunitário) */}
+      {/* GRID DE TICKETS FÍSICOS COM PICOTES LATERAIS */}
       {evaluatedFiltered.length === 0 ? (
-        <div className="glass-card p-10 text-center text-sm text-[#5A6275]">
+        <div className="glass-card border p-10 text-center text-sm text-[#475569] dark:text-[#94A3B8]">
           Nenhum cupom encontrado com esses filtros.
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {evaluatedFiltered.map(({ coupon, sim }) => {
-            const brand = getCouponBrandTheme(coupon.marketplace);
             const discountHeadline =
               coupon.discountType === "PERCENT"
                 ? `${coupon.discountValue}% OFF`
@@ -784,33 +732,23 @@ export function CouponsClient({
             return (
               <div
                 key={coupon.id}
-                style={{
-                  borderColor: brand.outerBorder,
-                  boxShadow: brand.outerRing,
-                }}
-                className={`relative rounded-[24px] border-2 bg-white/90 backdrop-blur-md overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-0.5 ${
+                className={`glass-card relative rounded-[20px] border overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-0.5 ${
                   missingCents !== null ? "opacity-70" : ""
                 }`}
               >
-                {/* Faixa superior oficial da marca */}
-                <div
-                  className="h-1.5 w-full"
-                  style={{ background: brand.topRibbonBg }}
-                />
-
                 {/* Parte superior do ticket */}
                 <div className="p-5 pb-4 space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <MarketplaceTag marketplace={coupon.marketplace} />
                     <div className="flex items-center gap-1.5">
                       {expiresSoon && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF2F2] text-[#B91C1C] px-2 py-0.5 text-[10px] font-bold">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF2F2] dark:bg-[#DC2626]/20 text-[#B91C1C] dark:text-[#FCA5A5] px-2 py-0.5 text-[10px] font-bold">
                           <Clock className="h-2.5 w-2.5" />
                           Expira hoje
                         </span>
                       )}
                       {coupon.isVerified && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#047857]">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#047857] dark:text-[#22C55E]">
                           <CheckCircle2 className="h-3 w-3" />
                           Verificado
                         </span>
@@ -820,7 +758,7 @@ export function CouponsClient({
                           type="button"
                           onClick={() => handleDelete(coupon.id)}
                           title="Excluir cupom"
-                          className="p-1 rounded-md text-[#94A3B8] hover:text-[#B91C1C]"
+                          className="p-1 rounded-md text-[#64748B] hover:text-[#DC2626] dark:text-[#94A3B8] dark:hover:text-[#FCA5A5]"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -829,33 +767,30 @@ export function CouponsClient({
                   </div>
 
                   <div>
-                    <p
-                      className="text-2xl font-extrabold font-price tracking-tight"
-                      style={{ color: brand.discountColor }}
-                    >
+                    <p className="text-2xl font-extrabold font-price tracking-tight text-[#047857] dark:text-[#22C55E]">
                       {discountHeadline}
                     </p>
-                    <h3 className="text-sm font-bold text-[#14171F] mt-0.5 line-clamp-2">
+                    <h3 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC] mt-0.5 line-clamp-2">
                       {coupon.title}
                     </h3>
                   </div>
 
                   {/* Economia calculada no carrinho ou aviso de valor faltante */}
                   {sim && sim.eligible && (
-                    <div className="rounded-xl bg-[#ECFDF5] border border-[#059669]/25 px-3 py-2 text-xs font-bold text-[#047857]">
+                    <div className="rounded-xl bg-[#ECFDF5] dark:bg-[#22C55E]/15 border border-[#059669]/25 dark:border-[#22C55E]/30 px-3 py-2 text-xs font-bold text-[#047857] dark:text-[#4ADE80]">
                       Você economiza {formatBRL(sim.discountCents)} → paga{" "}
                       {formatBRL(sim.netPriceCents)}
                     </div>
                   )}
                   {missingCents !== null && (
-                    <div className="rounded-xl bg-[#FEF3C7]/80 border border-[#D97706]/25 px-3 py-2 text-xs font-semibold text-[#92400E]">
+                    <div className="rounded-xl bg-[#FEF3C7]/80 dark:bg-[#F59E0B]/15 border border-[#D97706]/25 dark:border-[#F59E0B]/30 px-3 py-2 text-xs font-semibold text-[#92400E] dark:text-[#FDE68A]">
                       Faltam {formatBRL(missingCents)} para ativar
                     </div>
                   )}
 
                   {/* Produtos do Dashboard elegíveis */}
                   {coupon.matchingProducts.length > 0 && (
-                    <p className="text-[11px] font-semibold text-[#5B5FC7] flex items-center gap-1">
+                    <p className="text-[11px] font-semibold text-[#D63010] dark:text-[#FF8A75] flex items-center gap-1">
                       <ShoppingBag className="h-3 w-3 shrink-0" />
                       Válido em {coupon.matchingProducts.length}{" "}
                       {coupon.matchingProducts.length === 1
@@ -864,7 +799,7 @@ export function CouponsClient({
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#64748B]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                     {coupon.minOrderCents > 0 && (
                       <span>Mín. {formatBRL(coupon.minOrderCents)}</span>
                     )}
@@ -881,37 +816,20 @@ export function CouponsClient({
                 <div className="relative flex items-center px-4">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-3 h-6 w-6 rounded-full bg-[#F6F8FC] dark:bg-[#0B0F19] border-r-2"
-                    style={{ borderColor: brand.outerBorder }}
+                    className="absolute -left-3 h-6 w-6 rounded-full bg-[#F6F8FC] dark:bg-[#0B0F19] border-r border-[#E2E8F0] dark:border-white/10"
                   />
-                  <div
-                    className="w-full border-t-2 border-dashed"
-                    style={{ borderColor: brand.perforationColor }}
-                  />
+                  <div className="w-full border-t-2 border-dashed border-[#E2E8F0] dark:border-white/15" />
                   <span
                     aria-hidden="true"
-                    className="absolute -right-3 h-6 w-6 rounded-full bg-[#F6F8FC] dark:bg-[#0B0F19] border-l-2"
-                    style={{ borderColor: brand.outerBorder }}
+                    className="absolute -right-3 h-6 w-6 rounded-full bg-[#F6F8FC] dark:bg-[#0B0F19] border-l border-[#E2E8F0] dark:border-white/10"
                   />
                 </div>
 
                 {/* Canhoto inferior: código copiável + botão 1-clique "Copiar + Ir à loja" */}
-                <div
-                  className="p-4 pt-4 space-y-2.5"
-                  style={{ backgroundColor: brand.stubBg }}
-                >
-                  <div
-                    className="flex items-center justify-between gap-2 rounded-xl border bg-white px-3 py-2"
-                    style={{ borderColor: brand.codeBorder }}
-                  >
-                    <span
-                      className="font-mono text-sm font-extrabold tracking-wider flex items-center gap-1.5 truncate"
-                      style={{ color: brand.codeText }}
-                    >
-                      <Ticket
-                        className="h-3.5 w-3.5 shrink-0"
-                        style={{ color: brand.copyIconColor }}
-                      />
+                <div className="p-4 pt-4 space-y-2.5 bg-[#F6F8FC]/60 dark:bg-white/[0.02]">
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#EA3815]/50 bg-white dark:bg-[#0B0F19]/80 px-3 py-2">
+                    <span className="font-mono text-sm font-extrabold tracking-wider flex items-center gap-1.5 truncate text-[#111827] dark:text-[#F8FAFC]">
+                      <Ticket className="h-3.5 w-3.5 shrink-0 text-[#EA3815] dark:text-[#FF4D2D]" />
                       {coupon.code}
                     </span>
                     <button
@@ -919,8 +837,7 @@ export function CouponsClient({
                       onClick={() => handleCopyOnly(coupon.code)}
                       title="Copiar código"
                       aria-label={`Copiar código ${coupon.code}`}
-                      className="p-1.5 rounded-lg hover:bg-black/5 transition-colors shrink-0"
-                      style={{ color: brand.copyIconColor }}
+                      className="p-1.5 rounded-lg text-[#475569] hover:text-[#111827] hover:bg-[#EEF2F7] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] dark:hover:bg-white/10 transition-colors shrink-0"
                     >
                       <Copy className="h-4 w-4" />
                     </button>
@@ -929,11 +846,7 @@ export function CouponsClient({
                   <button
                     type="button"
                     onClick={() => handleCopyAndOpen(coupon)}
-                    style={{
-                      backgroundColor: brand.ctaBg,
-                      color: brand.ctaText,
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold shadow-xs hover:opacity-92 transition-opacity"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D63010] hover:bg-[#C82D0E] text-white px-4 py-2.5 text-xs font-extrabold shadow-xs transition-colors"
                   >
                     <span>Copiar + Ir à loja</span>
                     <ExternalLink className="h-3.5 w-3.5" />

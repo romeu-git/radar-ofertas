@@ -137,7 +137,7 @@ export function AdminSimulatorClient({
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
         <div className="space-y-1">
           <p className="label-caps text-[#047857]">Automação &amp; Testes</p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
             Worker de Verificação &amp; Simulador
           </h1>
           <p className="text-sm text-[#57534E]">
@@ -213,7 +213,7 @@ export function AdminSimulatorClient({
             </div>
 
             <div className="space-y-1.5 flex flex-col justify-end">
-              <label className="flex items-center gap-2 text-xs text-[#141413] cursor-pointer h-9 px-3 rounded-md border border-[#E2E8F0] bg-[#F6F8FC]">
+              <label className="flex items-center gap-2 text-xs text-[#111827] dark:text-[#F8FAFC] cursor-pointer h-9 px-3 rounded-md border border-[#E2E8F0] dark:border-white/15 bg-[#F6F8FC] dark:bg-white/5">
                 <input
                   type="checkbox"
                   checked={bypassCooldown}
@@ -275,7 +275,7 @@ export function AdminSimulatorClient({
               <CheckCircle2 className="h-4 w-4 text-[#065F46]" />
               Resultado da Execução ({lastResult.durationMs}ms)
             </CardTitle>
-            <CardDescription className="text-[#141413]">
+            <CardDescription>
               {lastResult.productsChecked} produtos verificados •{" "}
               {lastResult.snapshotsCreated} snapshots gravados •{" "}
               {lastResult.alertsTriggered} alertas disparados •{" "}
@@ -303,7 +303,7 @@ export function AdminSimulatorClient({
                       <td className="py-2.5 pr-3">
                         <Link
                           href={`/products/${d.productId}`}
-                          className="font-medium text-[#111827] hover:text-[#047857] line-clamp-1"
+                          className="font-medium text-[#111827] dark:text-[#F8FAFC] hover:text-[#D63010] dark:hover:text-[#FF4D2D] line-clamp-1"
                         >
                           {d.title}
                         </Link>
@@ -311,7 +311,7 @@ export function AdminSimulatorClient({
                       <td className="py-2.5 text-[#57534E] font-price">
                         {formatBRL(d.previousPriceCents)}
                       </td>
-                      <td className="py-2.5 font-semibold text-[#111827] font-price">
+                      <td className="py-2.5 font-semibold text-[#111827] dark:text-[#F8FAFC] font-price">
                         {formatBRL(d.newPriceCents)}
                       </td>
                       <td
@@ -418,7 +418,7 @@ export function AdminSimulatorClient({
 
           {digestResult && (
             <div className="rounded-md border border-[#047857]/25 bg-[#ECFDF5]/40 p-3.5 text-xs space-y-2">
-              <p className="font-semibold text-[#111827]">
+              <p className="font-semibold text-[#111827] dark:text-[#F8FAFC]">
                 {digestResult.digestsSent} resumo(s) enviado(s) •{" "}
                 {digestResult.dueMonitors} monitoramento(s) elegível(is) de{" "}
                 {digestResult.evaluatedMonitors} configurado(s) ({digestResult.durationMs}ms)

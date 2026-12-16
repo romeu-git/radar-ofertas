@@ -272,7 +272,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2E8F0]">
         <div className="space-y-1">
           <p className="label-caps text-[#047857]">Broadcast &amp; Curadoria</p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
             Central de Grupos (WhatsApp &amp; Telegram)
           </h1>
           <p className="text-sm text-[#57534E]">
@@ -464,7 +464,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                 onClick={() => toggleChannel(ch.id)}
                 className={`flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-xs transition-colors duration-state ${
                   checked
-                    ? "border-[#047857] bg-[#ECFDF5]/70 text-[#111827]"
+                    ? "border-[#047857] dark:border-[#22C55E] bg-[#ECFDF5]/70 dark:bg-[#22C55E]/15 text-[#111827] dark:text-[#F8FAFC]"
                     : "border-[#E2E8F0] bg-white text-[#57534E] hover:border-[#CBC6B8]"
                 }`}
               >
@@ -475,7 +475,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                   className="pointer-events-none accent-[#047857]"
                 />
                 <div>
-                  <p className="font-semibold text-[#111827]">{ch.name}</p>
+                  <p className="font-semibold text-[#111827] dark:text-[#F8FAFC]">{ch.name}</p>
                   <p className="text-[11px] font-mono text-[#57534E]">
                     {ch.provider} • {ch.targetId}
                   </p>
@@ -505,7 +505,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-state ${
                 active
                   ? "bg-[#111827] text-[#F6F8FC]"
-                  : "text-[#57534E] hover:text-[#111827]"
+                  : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
               }`}
             >
               <span>{tab.label}</span>
@@ -525,7 +525,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
       {visibleOffers.length === 0 ? (
         <Card>
           <CardContent className="p-10 text-center space-y-1.5">
-            <p className="text-sm font-semibold text-[#111827]">
+            <p className="text-sm font-semibold text-[#111827] dark:text-[#F8FAFC]">
               Nenhuma oferta nesta aba.
             </p>
             <p className="text-xs text-[#57534E]">
@@ -584,7 +584,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                       )}
                     </div>
 
-                    <h3 className="text-base font-semibold text-[#111827]">
+                    <h3 className="text-base font-semibold text-[#111827] dark:text-[#F8FAFC]">
                       {offer.title}
                     </h3>
 
@@ -672,7 +672,7 @@ export function GroupsClient({ offers, channels }: GroupsClientProps) {
                       <p className="label-caps text-[#047857]">
                         Preview do Post no Grupo
                       </p>
-                      <div className="rounded-md bg-white p-4 text-xs text-[#141413] whitespace-pre-wrap leading-relaxed border border-[#E2E8F0] break-words shadow-[0_1px_2px_rgba(20,20,19,0.04)]">
+                      <div className="rounded-md bg-white dark:bg-[#0B0F19]/80 p-4 text-xs text-[#111827] dark:text-[#F8FAFC] whitespace-pre-wrap leading-relaxed border border-[#E2E8F0] dark:border-white/10 break-words shadow-xs">
                         {currentMessage}
                       </div>
                     </div>

@@ -103,11 +103,11 @@ export function SecurityClient({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <p className="label-caps text-[#D9381E]">Blindagem &amp; Monetização</p>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111318]">
+        <p className="label-caps text-[#D63010] dark:text-[#FF4D2D]">Blindagem &amp; Monetização</p>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
           Segurança, Sessões &amp; Planos
         </h1>
-        <p className="text-sm text-[#4B5563]">
+        <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
           Controle suas sessões ativas, acompanhe a trilha de auditoria e veja os limites de entitlements prontos para Stripe / Mercado Pago.
         </p>
       </div>
@@ -117,7 +117,7 @@ export function SecurityClient({
         <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <CardTitle className="text-base flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#047857]" />
+              <ShieldCheck className="h-4 w-4 text-[#047857] dark:text-[#22C55E]" />
               Controles de Segurança Ativos na Plataforma
             </CardTitle>
             <CardDescription>
@@ -135,9 +135,9 @@ export function SecurityClient({
           {securityChecks.map((item) => (
             <div
               key={item}
-              className="flex items-start gap-2 rounded-lg border border-[#E5E7EB] bg-[#F8F9FC] p-3 text-xs text-[#111318]"
+              className="flex items-start gap-2 rounded-lg border border-[#E2E8F0] bg-[#F6F8FC] p-3 text-xs text-[#111827] dark:border-white/10 dark:bg-white/5 dark:text-[#F8FAFC]"
             >
-              <CheckCircle2 className="h-4 w-4 text-[#047857] shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 text-[#047857] dark:text-[#22C55E] shrink-0 mt-0.5" />
               <span>{item}</span>
             </div>
           ))}
@@ -147,8 +147,8 @@ export function SecurityClient({
       {/* Planos & Entitlements (Monetização) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#111318] flex items-center gap-2">
-            <Crown className="h-4 w-4 text-[#D9381E]" />
+          <h2 className="text-lg font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
+            <Crown className="h-4 w-4 text-[#EA3815] dark:text-[#FF4D2D]" />
             Planos &amp; Limites (Enforced no Servidor)
           </h2>
           <Badge variant="accent">
@@ -165,34 +165,34 @@ export function SecurityClient({
                 key={tier}
                 className={
                   isCurrent
-                    ? "border-2 border-[#D9381E] shadow-md"
-                    : "border-[#E5E7EB]"
+                    ? "border-2 border-[#EA3815] shadow-md"
+                    : "border-[#E2E8F0] dark:border-white/10"
                 }
               >
                 <CardContent className="p-5 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-[#111318]">{p.label}</span>
+                    <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">{p.label}</span>
                     {isCurrent && <Badge>Ativo</Badge>}
                   </div>
-                  <p className="text-2xl font-extrabold font-price text-[#111318]">
+                  <p className="text-2xl font-extrabold font-price text-[#111827] dark:text-[#F8FAFC]">
                     {p.priceMonthlyBRL === 0
                       ? "R$ 0"
                       : `R$ ${p.priceMonthlyBRL}/mês`}
                   </p>
-                  <ul className="space-y-1.5 text-xs text-[#4B5563]">
-                    <li>• Até <strong>{p.maxMonitors}</strong> produtos monitorados</li>
-                    <li>• Verificação a cada <strong>{p.minCheckIntervalMinutes} min</strong></li>
+                  <ul className="space-y-1.5 text-xs text-[#475569] dark:text-[#94A3B8]">
+                    <li>• Até <strong className="text-[#111827] dark:text-[#F8FAFC]">{p.maxMonitors}</strong> produtos monitorados</li>
+                    <li>• Verificação a cada <strong className="text-[#111827] dark:text-[#F8FAFC]">{p.minCheckIntervalMinutes} min</strong></li>
                     <li>• Comparador Multi-Loja + Hub de Cupons</li>
                     <li>
                       • Alertas WhatsApp:{" "}
-                      <strong>{p.allowWhatsAppAlerts ? "Incluído" : "Apenas Pro+"}</strong>
+                      <strong className="text-[#111827] dark:text-[#F8FAFC]">{p.allowWhatsAppAlerts ? "Incluído" : "Apenas Pro+"}</strong>
                     </li>
                     <li>
                       • Central de Grupos Broadcast:{" "}
-                      <strong>{p.allowGroupBroadcastHub ? "Incluído" : "Apenas Agency"}</strong>
+                      <strong className="text-[#111827] dark:text-[#F8FAFC]">{p.allowGroupBroadcastHub ? "Incluído" : "Apenas Agency"}</strong>
                     </li>
                   </ul>
-                  <p className="text-[11px] text-[#6B7280] pt-2 border-t border-[#E5E7EB]">
+                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] pt-2 border-t border-[#E2E8F0] dark:border-white/10">
                     Ativação via webhook assinado em{" "}
                     <code className="font-mono">/api/webhooks/payments</code> (Stripe / Mercado Pago).
                   </p>
@@ -209,7 +209,7 @@ export function SecurityClient({
           <CardHeader className="flex flex-row items-start justify-between gap-3">
             <div>
               <CardTitle className="text-base flex items-center gap-2">
-                <Lock className="h-4 w-4 text-[#D9381E]" />
+                <Lock className="h-4 w-4 text-[#EA3815] dark:text-[#FF4D2D]" />
                 Sessões Ativas ({sessions.length})
               </CardTitle>
               <CardDescription>
@@ -230,10 +230,10 @@ export function SecurityClient({
             {sessions.map((s) => (
               <div
                 key={s.id}
-                className="rounded-lg border border-[#E5E7EB] p-3 text-xs space-y-1 bg-[#F8F9FC]"
+                className="rounded-lg border border-[#E2E8F0] dark:border-white/10 p-3 text-xs space-y-1 bg-[#F6F8FC] dark:bg-white/5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-semibold text-[#111318]">
+                  <span className="font-mono font-semibold text-[#111827] dark:text-[#F8FAFC]">
                     IP: {s.ipAddress ?? "127.0.0.1"}
                   </span>
                   {s.id === currentSessionId ? (
@@ -242,7 +242,7 @@ export function SecurityClient({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="h-7 px-2 text-xs text-[#B91C1C] hover:bg-[#FEF2F2]"
+                      className="h-7 px-2 text-xs text-[#DC2626] dark:text-[#FCA5A5] hover:bg-[#FEF2F2] dark:hover:bg-[#DC2626]/15"
                       disabled={revokingSessionId === s.id}
                       onClick={() => handleRevokeSingle(s.id)}
                     >
@@ -251,10 +251,10 @@ export function SecurityClient({
                     </Button>
                   )}
                 </div>
-                <p className="text-[#4B5563] truncate">
+                <p className="text-[#475569] dark:text-[#94A3B8] truncate">
                   {s.userAgent ?? "Navegador web"}
                 </p>
-                <p className="text-[11px] text-[#6B7280]">
+                <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                   Criada em {formatDateTimeBR(s.createdAt)} • Expira em{" "}
                   {formatDateTimeBR(s.expiresAt)}
                 </p>
@@ -266,7 +266,7 @@ export function SecurityClient({
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Activity className="h-4 w-4 text-[#1D4ED8]" />
+              <Activity className="h-4 w-4 text-[#2563EB] dark:text-[#60A5FA]" />
               Trilha de Auditoria (AuditLog)
             </CardTitle>
             <CardDescription>
@@ -275,22 +275,22 @@ export function SecurityClient({
           </CardHeader>
           <CardContent className="space-y-2">
             {auditLogs.length === 0 ? (
-              <p className="text-xs text-[#4B5563]">
+              <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
                 Nenhum evento de auditoria registrado ainda.
               </p>
             ) : (
               auditLogs.slice(0, 10).map((log) => (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between gap-2 py-2 border-b border-[#F1F3F9] last:border-b-0 text-xs"
+                  className="flex items-center justify-between gap-2 py-2 border-b border-[#E2E8F0] dark:border-white/10 last:border-b-0 text-xs"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <KeyRound className="h-3.5 w-3.5 text-[#4B5563] shrink-0" />
-                    <span className="font-mono font-semibold text-[#111318] truncate">
+                    <KeyRound className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
+                    <span className="font-mono font-semibold text-[#111827] dark:text-[#F8FAFC] truncate">
                       {log.action}
                     </span>
                   </div>
-                  <span className="text-[11px] text-[#6B7280] font-price shrink-0">
+                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] font-price shrink-0">
                     {formatDateTimeBR(log.createdAt)}
                   </span>
                 </div>

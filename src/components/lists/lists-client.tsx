@@ -470,13 +470,13 @@ export function ListsClient({
 
   return (
     <div className="space-y-6">
-      {/* Cabeçalho ultra-limpo: somente MINHAS VITRINES + limite do plano */}
+      {/* Cabeçalho padronizado com o Dashboard */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#14171F]">
-            MINHAS VITRINES
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            Minhas Vitrines
           </h1>
-          <span className="rounded-full border border-black/10 bg-white/75 px-3 py-1 font-mono text-xs font-bold text-[#14171F]">
+          <span className="rounded-full border border-[#E2E8F0] bg-white/90 px-3 py-1 font-mono text-xs font-bold text-[#111827] dark:border-white/15 dark:bg-white/5 dark:text-[#F8FAFC]">
             {lists.length}/{maxWishlists === -1 ? "∞" : maxWishlists} • Plano {planLabel}
           </span>
         </div>
@@ -484,7 +484,7 @@ export function ListsClient({
         <Button
           onClick={() => setShowCreate((v) => !v)}
           disabled={limitReached && !showCreate}
-          variant="graphite"
+          variant="default"
           size="sm"
         >
           <Plus className="h-4 w-4" />
@@ -494,9 +494,9 @@ export function ListsClient({
 
       {/* Formulário de Criação */}
       {showCreate && (
-        <Card className="glass-panel border-[#5B5FC7]/30 view-motion-in">
+        <Card className="border-[#EA3815]/30 view-motion-in">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base text-[#14171F]">
+            <CardTitle className="text-base">
               Nova vitrine
             </CardTitle>
           </CardHeader>
@@ -544,7 +544,7 @@ export function ListsClient({
                   placeholder="Usada na página pública e no disparo no WhatsApp, Telegram e redes sociais"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-black/15 bg-white/80 px-3 py-2 text-sm text-[#14171F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#5B5FC7]/40 resize-none"
+                  className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#111827] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#EA3815]/30 resize-none dark:border-white/15 dark:bg-[#0B0F19]/80 dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
                 />
               </div>
 
@@ -553,7 +553,7 @@ export function ListsClient({
                   <Label>
                     Produtos iniciais ({selectedInitialIds.length})
                   </Label>
-                  <div className="max-h-40 overflow-y-auto rounded-xl border border-black/10 bg-white/70 p-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  <div className="max-h-40 overflow-y-auto rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] dark:border-white/10 dark:bg-[#0B0F19]/60 p-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {availableProducts.map((p) => {
                       const checked = selectedInitialIds.includes(p.id);
                       return (
@@ -563,17 +563,17 @@ export function ListsClient({
                           onClick={() => toggleInitialProduct(p.id)}
                           className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                             checked
-                              ? "border-[#5B5FC7] bg-[#EEF0FF]"
-                              : "border-black/10 bg-white hover:bg-[#EEF2F7] dark:hover:bg-white/10"
+                              ? "border-[#EA3815] bg-[#FFF1EE] dark:bg-[#EA3815]/15"
+                              : "border-[#E2E8F0] bg-white hover:bg-[#EEF2F7] dark:border-white/10 dark:bg-[#161C2C] dark:hover:bg-white/10"
                           }`}
                         >
                           <div className="flex items-center gap-1.5 min-w-0">
                             <MarketplaceTag marketplace={p.marketplace} compact />
-                            <span className="truncate font-medium text-[#14171F]">
+                            <span className="truncate font-medium text-[#111827] dark:text-[#F8FAFC]">
                               {p.title}
                             </span>
                           </div>
-                          <span className="font-price font-semibold shrink-0 text-[#14171F]">
+                          <span className="font-price font-semibold shrink-0 text-[#111827] dark:text-[#F8FAFC]">
                             {formatBRL(p.currentPriceCents)}
                           </span>
                         </button>
@@ -591,7 +591,7 @@ export function ListsClient({
                 >
                   Cancelar
                 </Button>
-                <Button type="submit" disabled={creating} variant="graphite">
+                <Button type="submit" disabled={creating} variant="default">
                   {creating ? "Criando..." : "Criar vitrine"}
                 </Button>
               </div>
@@ -602,10 +602,10 @@ export function ListsClient({
 
       {/* Lista de Vitrines (Minimizadas por padrão -> abrem em Dropdown ao clicar) */}
       {lists.length === 0 ? (
-        <Card className="glass-panel">
+        <Card>
           <CardContent className="p-10 text-center space-y-2">
-            <Sparkles className="h-8 w-8 text-[#5B5FC7] mx-auto" />
-            <p className="text-sm font-semibold text-[#14171F]">
+            <Sparkles className="h-8 w-8 text-[#EA3815] mx-auto" />
+            <p className="text-sm font-semibold text-[#111827] dark:text-[#F8FAFC]">
               Nenhuma vitrine criada ainda.
             </p>
           </CardContent>
@@ -626,7 +626,7 @@ export function ListsClient({
             return (
               <Card
                 key={list.id}
-                className="glass-panel overflow-hidden transition-all"
+                className="overflow-hidden transition-all"
               >
                 {/* ==================== BARRA MINIMIZADA ==================== */}
                 <div
@@ -640,25 +640,25 @@ export function ListsClient({
                     }
                   }}
                   aria-expanded={isExpanded}
-                  className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-white/60 transition-colors"
+                  className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-[#F6F8FC]/80 dark:hover:bg-white/[0.03] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
-                      className="h-8 w-2 rounded-full shrink-0 border border-black/10"
+                      className="h-8 w-2 rounded-full shrink-0 border border-black/10 dark:border-white/15"
                       style={{
                         background: `linear-gradient(180deg, ${list.theme.bannerBg} 0%, ${list.theme.accentColor} 100%)`,
                       }}
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-sm sm:text-base font-bold text-[#14171F] truncate">
+                        <h2 className="text-sm sm:text-base font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
                           {list.title}
                         </h2>
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold border ${
                             list.isPublic
-                              ? "bg-[#ECFDF5] text-[#047857] border-[#047857]/20"
-                              : "bg-black/5 text-[#5A6275] border-black/10"
+                              ? "bg-[#ECFDF5] text-[#047857] border-[#047857]/20 dark:bg-[#22C55E]/15 dark:text-[#4ADE80] dark:border-[#22C55E]/30"
+                              : "bg-[#EEF2F7] text-[#475569] border-[#CBD5E1] dark:bg-white/10 dark:text-[#94A3B8] dark:border-white/15"
                           }`}
                         >
                           {list.isPublic ? (
@@ -670,21 +670,21 @@ export function ListsClient({
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-3 mt-0.5 text-xs text-[#5A6275]">
+                      <div className="flex items-center gap-3 mt-0.5 text-xs text-[#475569] dark:text-[#94A3B8]">
                         <span className="inline-flex items-center gap-1 font-medium">
-                          <Package className="h-3 w-3 text-[#5B5FC7]" />
+                          <Package className="h-3 w-3 text-[#EA3815] dark:text-[#FF4D2D]" />
                           {list.items.length}{" "}
                           {list.items.length === 1 ? "produto" : "produtos"}
                         </span>
                         <span className="inline-flex items-center gap-1 font-mono text-[11px]">
-                          <Eye className="h-3 w-3 text-[#5A6275]" />
+                          <Eye className="h-3 w-3" />
                           {list.viewsCount}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Miniaturas de Ícones */}
+                  {/* Miniaturas de Ícones (estilo dark glass no Modo Escuro) */}
                   <div
                     className="flex items-center gap-1.5 shrink-0 flex-wrap"
                     onClick={(e) => e.stopPropagation()}
@@ -696,8 +696,8 @@ export function ListsClient({
                       aria-label="Personalizar visual"
                       className={`h-8 w-8 rounded-lg border flex items-center justify-center transition-colors ${
                         isCustomizing
-                          ? "bg-[#14171F] text-white border-[#14171F]"
-                          : "bg-white/80 text-[#14171F] border-black/10 hover:bg-white hover:border-[#5B5FC7]"
+                          ? "bg-[#111827] text-white border-[#111827] dark:bg-[#D63010] dark:border-[#D63010]"
+                          : "bg-white/90 text-[#111827] border-[#E2E8F0] hover:bg-white dark:bg-white/5 dark:text-[#F8FAFC] dark:border-white/15 dark:hover:bg-white/10"
                       }`}
                     >
                       <Palette className="h-3.5 w-3.5" />
@@ -710,7 +710,7 @@ export function ListsClient({
                           onClick={() => handleOpenWhatsApp(list)}
                           title="Enviar no WhatsApp"
                           aria-label="Compartilhar no WhatsApp"
-                          className="h-8 w-8 rounded-lg border border-[#25D366]/40 bg-[#25D366]/15 text-[#128C7E] hover:bg-[#25D366] hover:text-white flex items-center justify-center transition-colors"
+                          className="h-8 w-8 rounded-lg border border-[#25D366]/40 bg-[#25D366]/15 text-[#047857] dark:text-[#4ADE80] hover:bg-[#25D366] hover:text-[#052E16] flex items-center justify-center transition-colors"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
                         </button>
@@ -720,10 +720,10 @@ export function ListsClient({
                           onClick={() => handleCopyShareLink(list.slug)}
                           title="Copiar link"
                           aria-label="Copiar link"
-                          className="h-8 w-8 rounded-lg border border-black/10 bg-white/80 text-[#14171F] hover:bg-white flex items-center justify-center transition-colors"
+                          className="h-8 w-8 rounded-lg border border-[#E2E8F0] bg-white/90 text-[#111827] hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-[#F8FAFC] dark:hover:bg-white/10 flex items-center justify-center transition-colors"
                         >
                           {copiedSlug === list.slug ? (
-                            <Check className="h-3.5 w-3.5 text-[#047857]" />
+                            <Check className="h-3.5 w-3.5 text-[#047857] dark:text-[#22C55E]" />
                           ) : (
                             <Copy className="h-3.5 w-3.5" />
                           )}
@@ -734,7 +734,7 @@ export function ListsClient({
                           target="_blank"
                           title="Abrir vitrine"
                           aria-label="Abrir vitrine"
-                          className="h-8 w-8 rounded-lg border border-black/10 bg-white/80 text-[#14171F] hover:bg-white flex items-center justify-center transition-colors"
+                          className="h-8 w-8 rounded-lg border border-[#E2E8F0] bg-white/90 text-[#111827] hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-[#F8FAFC] dark:hover:bg-white/10 flex items-center justify-center transition-colors"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </Link>
@@ -746,7 +746,7 @@ export function ListsClient({
                       onClick={() => handleToggleVisibility(list)}
                       title={list.isPublic ? "Tornar privada" : "Tornar pública"}
                       aria-label="Alternar visibilidade"
-                      className="h-8 w-8 rounded-lg border border-black/10 bg-white/80 text-[#5A6275] hover:text-[#14171F] hover:bg-white flex items-center justify-center transition-colors"
+                      className="h-8 w-8 rounded-lg border border-[#E2E8F0] bg-white/90 text-[#475569] hover:text-[#111827] hover:bg-white dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] dark:hover:bg-white/10 flex items-center justify-center transition-colors"
                     >
                       {list.isPublic ? (
                         <Lock className="h-3.5 w-3.5" />
@@ -765,7 +765,7 @@ export function ListsClient({
                       }}
                       title="Adicionar produto"
                       aria-label="Adicionar produto"
-                      className="h-8 w-8 rounded-lg border border-black/10 bg-white/80 text-[#5B5FC7] hover:bg-[#EEF0FF] flex items-center justify-center transition-colors"
+                      className="h-8 w-8 rounded-lg border border-[#E2E8F0] bg-white/90 text-[#D63010] hover:bg-[#FFF1EE] dark:border-white/15 dark:bg-white/5 dark:text-[#FF4D2D] dark:hover:bg-white/10 flex items-center justify-center transition-colors"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -775,7 +775,7 @@ export function ListsClient({
                       onClick={() => handleDeleteList(list)}
                       title="Excluir vitrine"
                       aria-label="Excluir vitrine"
-                      className="h-8 w-8 rounded-lg border border-black/10 bg-white/80 text-[#5A6275] hover:text-[#B91C1C] hover:bg-[#FEF2F2] flex items-center justify-center transition-colors"
+                      className="h-8 w-8 rounded-lg border border-[#E2E8F0] bg-white/90 text-[#475569] hover:text-[#DC2626] hover:bg-[#FEF2F2] dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#FCA5A5] dark:hover:bg-[#DC2626]/15 flex items-center justify-center transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -785,7 +785,7 @@ export function ListsClient({
                       onClick={() => toggleListExpand(list.id)}
                       title={isExpanded ? "Recolher" : "Expandir"}
                       aria-label={isExpanded ? "Recolher" : "Expandir"}
-                      className="h-8 w-8 rounded-lg flex items-center justify-center text-[#5A6275] hover:text-[#14171F]"
+                      className="h-8 w-8 rounded-lg flex items-center justify-center text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                     >
                       {isExpanded ? (
                         <ChevronUp className="h-4 w-4" />
@@ -798,22 +798,22 @@ export function ListsClient({
 
                 {/* ==================== DROPDOWN DE PERSONALIZAÇÃO VISUAL ==================== */}
                 {isCustomizing && (
-                  <div className="border-t border-black/10 bg-white/65 backdrop-blur-md p-5 space-y-4 view-motion-in">
+                  <div className="border-t border-[#E2E8F0] dark:border-white/10 bg-[#F6F8FC]/85 dark:bg-[#0B0F19]/65 backdrop-blur-md p-5 space-y-4 view-motion-in">
                     {/* Topo do editor: Switcher Presets/Estúdio com motion + botões X e Disquete ao lado */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
-                        <Palette className="h-4 w-4 text-[#5B5FC7]" />
-                        <span className="text-sm font-bold text-[#14171F]">
+                        <Palette className="h-4 w-4 text-[#EA3815] dark:text-[#FF4D2D]" />
+                        <span className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">
                           Personalizar visual
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
                         {/* Switcher deslizante Presets prontos ↔ Estúdio livre */}
-                        <div className="relative inline-grid grid-cols-2 rounded-xl border border-black/10 bg-white/85 p-0.5 shadow-xs">
+                        <div className="relative inline-grid grid-cols-2 rounded-xl border border-[#E2E8F0] dark:border-white/15 bg-white/90 dark:bg-[#161C2C] p-0.5 shadow-xs">
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 rounded-lg bg-[#14171F] shadow-sm transition-transform duration-200 ease-out"
+                            className="pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 rounded-lg bg-[#111827] dark:bg-[#D63010] shadow-sm transition-transform duration-200 ease-out"
                             style={{
                               width: "calc((100% - 4px) / 2)",
                               transform: `translateX(${
@@ -827,7 +827,7 @@ export function ListsClient({
                             className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                               customizerSection === "presets"
                                 ? "text-white"
-                                : "text-[#5A6275] hover:text-[#14171F]"
+                                : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                             }`}
                           >
                             <Wand2 className="h-3.5 w-3.5" />
@@ -839,7 +839,7 @@ export function ListsClient({
                             className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                               customizerSection === "manual"
                                 ? "text-white"
-                                : "text-[#5A6275] hover:text-[#14171F]"
+                                : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                             }`}
                           >
                             <Sliders className="h-3.5 w-3.5" />
@@ -853,7 +853,7 @@ export function ListsClient({
                           onClick={() => setCustomizingListId(null)}
                           title="Cancelar alterações"
                           aria-label="Cancelar"
-                          className="h-8 w-8 rounded-xl border border-black/10 bg-white text-[#5A6275] hover:text-[#B91C1C] hover:bg-[#FEF2F2] flex items-center justify-center transition-colors"
+                          className="h-8 w-8 rounded-xl border border-[#E2E8F0] bg-white text-[#475569] hover:text-[#DC2626] hover:bg-[#FEF2F2] dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#FCA5A5] dark:hover:bg-[#DC2626]/15 flex items-center justify-center transition-colors"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -863,7 +863,7 @@ export function ListsClient({
                           onClick={() => handleSaveTheme(list.id)}
                           title="Salvar visual"
                           aria-label="Salvar visual"
-                          className="h-8 w-8 rounded-xl bg-[#14171F] text-white hover:bg-[#2A2F3D] disabled:opacity-50 flex items-center justify-center shadow-xs transition-colors"
+                          className="h-8 w-8 rounded-xl bg-[#D63010] text-white hover:bg-[#C82D0E] disabled:opacity-50 flex items-center justify-center shadow-xs transition-colors"
                         >
                           {savingTheme ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -878,34 +878,34 @@ export function ListsClient({
                       {/* Controles à esquerda */}
                       <div className="xl:col-span-6 space-y-3.5">
                         {/* Renomear + Descrição + Sua assinatura */}
-                        <div className="rounded-xl border border-black/10 bg-white/80 p-3.5 space-y-3">
+                        <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 p-3.5 space-y-3">
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div className="space-y-1">
-                              <Label className="text-xs font-bold text-[#14171F]">
+                              <Label className="text-xs font-bold">
                                 Nome da vitrine
                               </Label>
                               <Input
                                 value={draftTitle}
                                 onChange={(e) => setDraftTitle(e.target.value)}
                                 placeholder="Ex: Setup Home Office"
-                                className="h-8 text-xs bg-white"
+                                className="h-8 text-xs"
                               />
                             </div>
                             <div className="space-y-1">
-                              <Label className="text-xs font-bold text-[#14171F]">
+                              <Label className="text-xs font-bold">
                                 Sua assinatura (opcional)
                               </Label>
                               <Input
                                 value={draftAuthor}
                                 onChange={(e) => setDraftAuthor(e.target.value)}
                                 placeholder="Ex: @rafatech"
-                                className="h-8 text-xs bg-white"
+                                className="h-8 text-xs"
                               />
                             </div>
                           </div>
 
                           <div className="space-y-1">
-                            <Label className="text-xs font-bold text-[#14171F]">
+                            <Label className="text-xs font-bold">
                               Descrição da vitrine
                             </Label>
                             <textarea
@@ -914,7 +914,7 @@ export function ListsClient({
                               value={draftDescription}
                               onChange={(e) => setDraftDescription(e.target.value)}
                               placeholder="Usada na página pública e no disparo no WhatsApp, Telegram e redes sociais"
-                              className="w-full rounded-lg border border-black/15 bg-white px-3 py-2 text-xs text-[#14171F] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#5B5FC7]/40 resize-none"
+                              className="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-xs text-[#111827] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#EA3815]/30 resize-none dark:border-white/15 dark:bg-[#0B0F19]/80 dark:text-[#F8FAFC] dark:placeholder:text-[#94A3B8]"
                             />
                           </div>
                         </div>
@@ -923,8 +923,8 @@ export function ListsClient({
                         <div key={customizerSection} className="view-motion-in">
                           {customizerSection === "presets" ? (
                             /* -------- PRESETS PRONTOS EM DROPDOWN -------- */
-                            <div className="rounded-xl border border-black/10 bg-white/80 p-3.5 space-y-2">
-                              <Label className="text-xs font-bold text-[#14171F]">
+                            <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 p-3.5 space-y-2">
+                              <Label className="text-xs font-bold">
                                 Estilo pronto
                               </Label>
                               <div className="relative">
@@ -932,20 +932,20 @@ export function ListsClient({
                                   type="button"
                                   onClick={() => setPresetDropdownOpen((v) => !v)}
                                   aria-expanded={presetDropdownOpen}
-                                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-black/15 bg-white px-3 py-2.5 text-left text-xs font-bold text-[#14171F] hover:border-[#5B5FC7]"
+                                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2.5 text-left text-xs font-bold text-[#111827] hover:border-[#EA3815] dark:border-white/15 dark:bg-[#0B0F19]/80 dark:text-[#F8FAFC]"
                                 >
                                   <span className="flex items-center gap-2.5 min-w-0">
                                     <span className="flex items-center gap-1 shrink-0">
                                       <span
-                                        className="h-3.5 w-3.5 rounded-full border border-black/15"
+                                        className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
                                         style={{ backgroundColor: draftTheme.pageBg }}
                                       />
                                       <span
-                                        className="h-3.5 w-3.5 rounded-full border border-black/15"
+                                        className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
                                         style={{ backgroundColor: draftTheme.bannerBg }}
                                       />
                                       <span
-                                        className="h-3.5 w-3.5 rounded-full border border-black/15"
+                                        className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
                                         style={{ backgroundColor: draftTheme.accentColor }}
                                       />
                                     </span>
@@ -956,14 +956,14 @@ export function ListsClient({
                                     </span>
                                   </span>
                                   <ChevronDown
-                                    className={`h-4 w-4 text-[#5A6275] transition-transform ${
+                                    className={`h-4 w-4 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                                       presetDropdownOpen ? "rotate-180" : ""
                                     }`}
                                   />
                                 </button>
 
                                 {presetDropdownOpen && (
-                                  <div className="mt-1.5 rounded-xl border border-black/10 bg-white shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-1 view-motion-in">
+                                  <div className="mt-1.5 rounded-xl border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B0F19] shadow-lg p-1.5 max-h-60 overflow-y-auto space-y-1 view-motion-in">
                                     {WISHLIST_THEME_PRESETS.map((preset) => {
                                       const active = draftTheme.presetId === preset.id;
                                       return (
@@ -976,29 +976,29 @@ export function ListsClient({
                                           }}
                                           className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors ${
                                             active
-                                              ? "bg-[#EEF0FF] text-[#14171F]"
-                                              : "hover:bg-[#EEF2F7] dark:hover:bg-white/10 text-[#475569]"
+                                              ? "bg-[#EEF2F7] text-[#111827] dark:bg-white/10 dark:text-[#F8FAFC]"
+                                              : "hover:bg-[#EEF2F7] text-[#475569] dark:text-[#94A3B8] dark:hover:bg-white/5"
                                           }`}
                                         >
                                           <div className="min-w-0">
-                                            <p className="text-xs font-bold text-[#14171F] truncate">
+                                            <p className="text-xs font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
                                               {preset.name}
                                             </p>
-                                            <p className="text-[10px] text-[#5A6275] truncate">
+                                            <p className="text-[10px] text-[#475569] dark:text-[#94A3B8] truncate">
                                               {preset.tagline}
                                             </p>
                                           </div>
                                           <div className="flex items-center gap-1 shrink-0">
                                             <span
-                                              className="h-3 w-3 rounded-full border border-black/15"
+                                              className="h-3 w-3 rounded-full border border-black/15 dark:border-white/20"
                                               style={{ backgroundColor: preset.theme.pageBg }}
                                             />
                                             <span
-                                              className="h-3 w-3 rounded-full border border-black/15"
+                                              className="h-3 w-3 rounded-full border border-black/15 dark:border-white/20"
                                               style={{ backgroundColor: preset.theme.bannerBg }}
                                             />
                                             <span
-                                              className="h-3 w-3 rounded-full border border-black/15"
+                                              className="h-3 w-3 rounded-full border border-black/15 dark:border-white/20"
                                               style={{ backgroundColor: preset.theme.accentColor }}
                                             />
                                           </div>
@@ -1013,7 +1013,7 @@ export function ListsClient({
                             /* -------- ESTÚDIO LIVRE EM DROPDOWNS COMPACTOS -------- */
                             <div className="space-y-2">
                               {/* Dropdown 1: Cores (Roda de cores inline sem pop-ups) */}
-                              <div className="rounded-xl border border-black/10 bg-white/80 overflow-hidden">
+                              <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 overflow-hidden">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -1021,20 +1021,20 @@ export function ListsClient({
                                       g === "colors" ? null : "colors"
                                     )
                                   }
-                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#14171F] hover:bg-white"
+                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F6F8FC] dark:hover:bg-white/5"
                                 >
                                   <span className="flex items-center gap-2">
-                                    <Palette className="h-3.5 w-3.5 text-[#5B5FC7]" />
+                                    <Palette className="h-3.5 w-3.5 text-[#EA3815] dark:text-[#FF4D2D]" />
                                     Cores (HEX + roda de cores)
                                   </span>
                                   <ChevronDown
-                                    className={`h-4 w-4 text-[#5A6275] transition-transform ${
+                                    className={`h-4 w-4 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                                       openStudioGroup === "colors" ? "rotate-180" : ""
                                     }`}
                                   />
                                 </button>
                                 {openStudioGroup === "colors" && (
-                                  <div className="p-3 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-black/5 view-motion-in">
+                                  <div className="p-3 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-[#E2E8F0] dark:border-white/10 view-motion-in">
                                     <InlineColorWheel
                                       label="Fundo da página"
                                       value={draftTheme.pageBg}
@@ -1094,8 +1094,8 @@ export function ListsClient({
                                 )}
                               </div>
 
-                              {/* Dropdown 2: Imagem de fundo (Presets + Upload do computador/Drive — SEM URL) */}
-                              <div className="rounded-xl border border-black/10 bg-white/80 overflow-hidden">
+                              {/* Dropdown 2: Imagem de fundo */}
+                              <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 overflow-hidden">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -1103,20 +1103,20 @@ export function ListsClient({
                                       g === "background" ? null : "background"
                                     )
                                   }
-                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#14171F] hover:bg-white"
+                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F6F8FC] dark:hover:bg-white/5"
                                 >
                                   <span className="flex items-center gap-2">
-                                    <ImageIcon className="h-3.5 w-3.5 text-[#5B5FC7]" />
+                                    <ImageIcon className="h-3.5 w-3.5 text-[#EA3815] dark:text-[#FF4D2D]" />
                                     Imagem de fundo
                                   </span>
                                   <ChevronDown
-                                    className={`h-4 w-4 text-[#5A6275] transition-transform ${
+                                    className={`h-4 w-4 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                                       openStudioGroup === "background" ? "rotate-180" : ""
                                     }`}
                                   />
                                 </button>
                                 {openStudioGroup === "background" && (
-                                  <div className="p-3 pt-2 space-y-2.5 border-t border-black/5 view-motion-in">
+                                  <div className="p-3 pt-2 space-y-2.5 border-t border-[#E2E8F0] dark:border-white/10 view-motion-in">
                                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                                       {BACKGROUND_IMAGE_PRESETS.map((bg) => {
                                         const active =
@@ -1134,8 +1134,8 @@ export function ListsClient({
                                             }
                                             className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold text-center transition-all ${
                                               active
-                                                ? "border-[#5B5FC7] bg-[#EEF0FF] text-[#14171F]"
-                                                : "border-black/10 bg-white text-[#5A6275] hover:border-black/25"
+                                                ? "border-[#D63010] bg-[#D63010] text-white"
+                                                : "border-[#E2E8F0] bg-white text-[#475569] hover:text-[#111827] dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                                             }`}
                                           >
                                             {bg.label}
@@ -1144,8 +1144,8 @@ export function ListsClient({
                                       })}
                                     </div>
 
-                                    <div className="rounded-xl border border-dashed border-[#CBD5E1] bg-[#F6F8FC] px-3 py-2.5 text-[11px] text-[#475569] leading-relaxed">
-                                      <strong className="text-[#111827]">
+                                    <div className="rounded-xl border border-dashed border-[#CBD5E1] dark:border-white/15 bg-[#F6F8FC] dark:bg-white/5 px-3 py-2.5 text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+                                      <strong className="text-[#111827] dark:text-[#F8FAFC]">
                                         Upload de imagem própria desativado na v1:
                                       </strong>{" "}
                                       use os fundos CSS/SVG prontos acima e a personalização livre de cores e banners.
@@ -1154,8 +1154,8 @@ export function ListsClient({
                                 )}
                               </div>
 
-                              {/* Dropdown 3: Estilo do banner (5 presets) */}
-                              <div className="rounded-xl border border-black/10 bg-white/80 overflow-hidden">
+                              {/* Dropdown 3: Estilo do banner */}
+                              <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 overflow-hidden">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -1163,17 +1163,17 @@ export function ListsClient({
                                       g === "banner" ? null : "banner"
                                     )
                                   }
-                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#14171F] hover:bg-white"
+                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F6F8FC] dark:hover:bg-white/5"
                                 >
                                   <span>Estilo do banner</span>
                                   <ChevronDown
-                                    className={`h-4 w-4 text-[#5A6275] transition-transform ${
+                                    className={`h-4 w-4 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                                       openStudioGroup === "banner" ? "rotate-180" : ""
                                     }`}
                                   />
                                 </button>
                                 {openStudioGroup === "banner" && (
-                                  <div className="p-3 pt-2 grid grid-cols-2 sm:grid-cols-5 gap-1.5 border-t border-black/5 view-motion-in">
+                                  <div className="p-3 pt-2 grid grid-cols-2 sm:grid-cols-5 gap-1.5 border-t border-[#E2E8F0] dark:border-white/10 view-motion-in">
                                     {BANNER_STYLE_PRESETS.map((preset) => {
                                       const active = draftTheme.bannerStyle === preset.id;
                                       return (
@@ -1189,8 +1189,8 @@ export function ListsClient({
                                           }
                                           className={`rounded-lg border px-2 py-2 text-center text-[11px] font-semibold transition-all ${
                                             active
-                                              ? "border-[#14171F] bg-[#14171F] text-white"
-                                              : "border-black/10 bg-white text-[#5A6275] hover:text-[#14171F]"
+                                              ? "border-[#111827] bg-[#111827] text-white dark:border-[#D63010] dark:bg-[#D63010]"
+                                              : "border-[#E2E8F0] bg-white text-[#475569] hover:text-[#111827] dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                                           }`}
                                         >
                                           {preset.label}
@@ -1201,8 +1201,8 @@ export function ListsClient({
                                 )}
                               </div>
 
-                              {/* Dropdown 4: Cantos dos cards (5 presets) */}
-                              <div className="rounded-xl border border-black/10 bg-white/80 overflow-hidden">
+                              {/* Dropdown 4: Cantos dos cards */}
+                              <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 overflow-hidden">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -1210,17 +1210,17 @@ export function ListsClient({
                                       g === "radius" ? null : "radius"
                                     )
                                   }
-                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#14171F] hover:bg-white"
+                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F6F8FC] dark:hover:bg-white/5"
                                 >
                                   <span>Cantos dos cards</span>
                                   <ChevronDown
-                                    className={`h-4 w-4 text-[#5A6275] transition-transform ${
+                                    className={`h-4 w-4 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                                       openStudioGroup === "radius" ? "rotate-180" : ""
                                     }`}
                                   />
                                 </button>
                                 {openStudioGroup === "radius" && (
-                                  <div className="p-3 pt-2 grid grid-cols-2 sm:grid-cols-5 gap-1.5 border-t border-black/5 view-motion-in">
+                                  <div className="p-3 pt-2 grid grid-cols-2 sm:grid-cols-5 gap-1.5 border-t border-[#E2E8F0] dark:border-white/10 view-motion-in">
                                     {CARD_RADIUS_PRESETS.map((preset) => {
                                       const active = draftTheme.cardRadius === preset.id;
                                       return (
@@ -1236,8 +1236,8 @@ export function ListsClient({
                                           }
                                           className={`rounded-lg border px-2 py-1.5 text-center transition-all ${
                                             active
-                                              ? "border-[#14171F] bg-[#14171F] text-white"
-                                              : "border-black/10 bg-white text-[#5A6275] hover:text-[#14171F]"
+                                              ? "border-[#111827] bg-[#111827] text-white dark:border-[#D63010] dark:bg-[#D63010]"
+                                              : "border-[#E2E8F0] bg-white text-[#475569] hover:text-[#111827] dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                                           }`}
                                         >
                                           <span className="block text-[11px] font-semibold">
@@ -1254,7 +1254,7 @@ export function ListsClient({
                               </div>
 
                               {/* Dropdown 5: Disposição dos produtos */}
-                              <div className="rounded-xl border border-black/10 bg-white/80 overflow-hidden">
+                              <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C]/90 overflow-hidden">
                                 <button
                                   type="button"
                                   onClick={() =>
@@ -1262,22 +1262,22 @@ export function ListsClient({
                                       g === "layout" ? null : "layout"
                                     )
                                   }
-                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#14171F] hover:bg-white"
+                                  className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F6F8FC] dark:hover:bg-white/5"
                                 >
                                   <span>Disposição dos produtos</span>
                                   <ChevronDown
-                                    className={`h-4 w-4 text-[#5A6275] transition-transform ${
+                                    className={`h-4 w-4 text-[#475569] dark:text-[#94A3B8] transition-transform ${
                                       openStudioGroup === "layout" ? "rotate-180" : ""
                                     }`}
                                   />
                                 </button>
                                 {openStudioGroup === "layout" && (
-                                  <div className="p-3 pt-2 grid grid-cols-3 gap-1.5 border-t border-black/5 view-motion-in">
+                                  <div className="p-3 pt-2 grid grid-cols-3 gap-1.5 border-t border-[#E2E8F0] dark:border-white/10 view-motion-in">
                                     {(
                                       [
+                                        { id: "list", label: "Linktree 1 col", icon: ListIcon },
                                         { id: "grid", label: "Grade 2 col", icon: LayoutGrid },
                                         { id: "compact", label: "Compacta 3 col", icon: Columns3 },
-                                        { id: "list", label: "Lista", icon: ListIcon },
                                       ] as const
                                     ).map((opt) => {
                                       const Icon = opt.icon;
@@ -1294,8 +1294,8 @@ export function ListsClient({
                                           }
                                           className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] font-semibold transition-all ${
                                             active
-                                              ? "border-[#14171F] bg-[#14171F] text-white"
-                                              : "border-black/10 bg-white text-[#5A6275] hover:text-[#14171F]"
+                                              ? "border-[#111827] bg-[#111827] text-white dark:border-[#D63010] dark:bg-[#D63010]"
+                                              : "border-[#E2E8F0] bg-white text-[#475569] hover:text-[#111827] dark:border-white/15 dark:bg-white/5 dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                                           }`}
                                         >
                                           <Icon className="h-3.5 w-3.5" />
@@ -1311,21 +1311,21 @@ export function ListsClient({
                         </div>
                       </div>
 
-                      {/* Pré-visualização AO VIVO (Desktop e Mobile, sem espaço em branco abaixo) */}
+                      {/* Pré-visualização AO VIVO */}
                       <div className="xl:col-span-6 space-y-2.5">
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-bold text-[#14171F]">
+                          <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">
                             Pré-visualização
                           </span>
 
-                          <div className="inline-flex rounded-lg border border-black/10 bg-white p-0.5">
+                          <div className="inline-flex rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#161C2C] p-0.5">
                             <button
                               type="button"
                               onClick={() => setPreviewDevice("desktop")}
                               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                                 previewDevice === "desktop"
-                                  ? "bg-[#14171F] text-white"
-                                  : "text-[#5A6275] hover:text-[#14171F]"
+                                  ? "bg-[#111827] text-white dark:bg-[#D63010]"
+                                  : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                               }`}
                             >
                               <Monitor className="h-3 w-3" />
@@ -1336,8 +1336,8 @@ export function ListsClient({
                               onClick={() => setPreviewDevice("mobile")}
                               className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                                 previewDevice === "mobile"
-                                  ? "bg-[#14171F] text-white"
-                                  : "text-[#5A6275] hover:text-[#14171F]"
+                                  ? "bg-[#111827] text-white dark:bg-[#D63010]"
+                                  : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
                               }`}
                             >
                               <Smartphone className="h-3 w-3" />
@@ -1482,25 +1482,15 @@ export function ListsClient({
 
                 {/* ==================== DROPDOWN DE PRODUTOS (COM DRAG-AND-DROP) ==================== */}
                 {isExpanded && (
-                  <div className="border-t border-black/10 bg-white/45 p-4 space-y-3 view-motion-in">
+                  <div className="border-t border-[#E2E8F0] dark:border-white/10 bg-[#F6F8FC]/70 dark:bg-[#0B0F19]/55 p-4 space-y-3 view-motion-in">
                     {list.description && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/70 border border-black/5 px-3 py-2 text-xs text-[#5A6275]">
-                        <p className="flex-1">{list.description}</p>
-                        {list.isPublic && (
-                          <button
-                            type="button"
-                            onClick={() => handleOpenWhatsApp(list)}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] text-[#052E16] px-2.5 py-1 text-[11px] font-bold hover:bg-[#20BD5A] transition-colors shrink-0"
-                          >
-                            <MessageCircle className="h-3 w-3" />
-                            WhatsApp
-                          </button>
-                        )}
+                      <div className="rounded-xl bg-white/85 dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 px-3 py-2 text-xs text-[#475569] dark:text-[#94A3B8]">
+                        <p>{list.description}</p>
                       </div>
                     )}
 
                     {addingToListId === list.id && (
-                      <div className="rounded-xl border border-black/10 bg-white/85 p-3 flex flex-col sm:flex-row gap-2">
+                      <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C] p-3 flex flex-col sm:flex-row gap-2">
                         <NativeSelect
                           value={selectedProductId}
                           onChange={(e) => setSelectedProductId(e.target.value)}
@@ -1516,12 +1506,12 @@ export function ListsClient({
                           placeholder="Nota opcional"
                           value={itemNote}
                           onChange={(e) => setItemNote(e.target.value)}
-                          className="sm:w-52 bg-white"
+                          className="sm:w-52"
                         />
                         <div className="flex gap-1.5">
                           <Button
                             size="sm"
-                            variant="graphite"
+                            variant="default"
                             onClick={() => handleAddItem(list.id)}
                           >
                             Incluir
@@ -1538,8 +1528,8 @@ export function ListsClient({
                     )}
 
                     {list.items.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-black/15 bg-white/50 p-6 text-center space-y-2">
-                        <p className="text-xs text-[#5A6275]">
+                      <div className="rounded-xl border border-dashed border-[#CBD5E1] dark:border-white/15 bg-white/60 dark:bg-white/[0.03] p-6 text-center space-y-2">
+                        <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
                           Nenhum produto nesta vitrine.
                         </p>
                         <Button
@@ -1591,21 +1581,21 @@ export function ListsClient({
                                 setDragState(null);
                                 setDragOverProductId(null);
                               }}
-                              className={`flex items-center justify-between gap-3 rounded-xl border p-2.5 bg-white/85 transition-all cursor-grab active:cursor-grabbing ${
+                              className={`flex items-center justify-between gap-3 rounded-xl border p-2.5 bg-white/90 dark:bg-[#161C2C]/90 transition-all cursor-grab active:cursor-grabbing ${
                                 isDragging
-                                  ? "opacity-45 border-[#5B5FC7]"
+                                  ? "opacity-45 border-[#EA3815]"
                                   : isDropTarget
-                                    ? "border-[#5B5FC7] ring-2 ring-[#5B5FC7]/30 bg-[#EEF0FF]/50"
-                                    : "border-black/10 hover:border-black/20"
+                                    ? "border-[#EA3815] ring-2 ring-[#EA3815]/30 bg-[#FFF1EE]/50 dark:bg-[#EA3815]/10"
+                                    : "border-[#E2E8F0] hover:border-[#CBD5E1] dark:border-white/10 dark:hover:border-white/20"
                               }`}
                             >
                               <div className="flex items-center gap-2.5 min-w-0 flex-1">
                                 <div
-                                  className="text-[#9CA3AF] hover:text-[#14171F] shrink-0 flex items-center gap-1"
+                                  className="text-[#64748B] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] shrink-0 flex items-center gap-1"
                                   title="Arraste para reordenar"
                                 >
                                   <GripVertical className="h-4 w-4" />
-                                  <span className="font-mono text-[10px] w-4 text-center text-[#5A6275]">
+                                  <span className="font-mono text-[10px] w-4 text-center text-[#475569] dark:text-[#94A3B8]">
                                     {idx + 1}
                                   </span>
                                 </div>
@@ -1623,11 +1613,11 @@ export function ListsClient({
                                       marketplace={item.product.marketplace}
                                       compact
                                     />
-                                    <span className="font-price text-xs font-extrabold text-[#14171F]">
+                                    <span className="font-price text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                                       {formatBRL(item.product.currentPriceCents)}
                                     </span>
                                   </div>
-                                  <p className="text-xs font-semibold text-[#14171F] truncate mt-0.5">
+                                  <p className="text-xs font-semibold text-[#111827] dark:text-[#F8FAFC] truncate mt-0.5">
                                     {item.product.title}
                                   </p>
                                 </div>
@@ -1640,7 +1630,7 @@ export function ListsClient({
                                   onClick={() => handleMoveItemByStep(list, idx, -1)}
                                   title="Mover para cima"
                                   aria-label="Mover para cima"
-                                  className="h-7 w-7 rounded-md border border-black/10 bg-white flex items-center justify-center text-[#5A6275] hover:text-[#14171F] disabled:opacity-30"
+                                  className="h-7 w-7 rounded-md border border-[#E2E8F0] bg-white dark:border-white/15 dark:bg-white/5 flex items-center justify-center text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] disabled:opacity-30"
                                 >
                                   <ArrowUp className="h-3.5 w-3.5" />
                                 </button>
@@ -1650,7 +1640,7 @@ export function ListsClient({
                                   onClick={() => handleMoveItemByStep(list, idx, 1)}
                                   title="Mover para baixo"
                                   aria-label="Mover para baixo"
-                                  className="h-7 w-7 rounded-md border border-black/10 bg-white flex items-center justify-center text-[#5A6275] hover:text-[#14171F] disabled:opacity-30"
+                                  className="h-7 w-7 rounded-md border border-[#E2E8F0] bg-white dark:border-white/15 dark:bg-white/5 flex items-center justify-center text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC] disabled:opacity-30"
                                 >
                                   <ArrowDown className="h-3.5 w-3.5" />
                                 </button>
@@ -1661,7 +1651,7 @@ export function ListsClient({
                                   }
                                   title="Remover"
                                   aria-label="Remover produto"
-                                  className="h-7 w-7 rounded-md border border-black/10 bg-white flex items-center justify-center text-[#5A6275] hover:text-[#B91C1C] hover:bg-[#FEF2F2]"
+                                  className="h-7 w-7 rounded-md border border-[#E2E8F0] bg-white dark:border-white/15 dark:bg-white/5 flex items-center justify-center text-[#475569] hover:text-[#DC2626] hover:bg-[#FEF2F2] dark:text-[#94A3B8] dark:hover:text-[#FCA5A5] dark:hover:bg-[#DC2626]/15"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
                                 </button>

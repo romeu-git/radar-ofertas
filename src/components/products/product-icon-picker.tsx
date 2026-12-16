@@ -119,19 +119,19 @@ export function ProductIconPicker({
             onClick={() => handleSave(null)}
             className={`w-full flex items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors ${
               selected === null
-                ? "border-2 border-[#D9381E] bg-[#FFF1EE]/60"
-                : "border-[#E5E7EB] bg-[#F8F9FC] hover:bg-[#F1F3F9]"
+                ? "border-2 border-[#EA3815] bg-[#FFF1EE]/60 dark:bg-[#EA3815]/15"
+                : "border-[#E2E8F0] bg-[#F6F8FC] hover:bg-[#EEF2F7] dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="h-11 w-11 rounded-lg border border-[#E5E7EB] bg-white flex items-center justify-center shrink-0">
-                <ImageIcon className="h-5 w-5 text-[#111318]" />
+              <div className="h-11 w-11 rounded-lg border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#0B0F19] flex items-center justify-center shrink-0">
+                <ImageIcon className="h-5 w-5 text-[#111827] dark:text-[#F8FAFC]" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-[#111318]">
+                <p className="text-sm font-semibold text-[#111827] dark:text-[#F8FAFC]">
                   Imagem do anúncio (Padrão automático)
                 </p>
-                <p className="text-xs text-[#4B5563]">
+                <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
                   {hasPhoto
                     ? "Miniatura oficial detectada para este produto."
                     : "Nenhuma foto reconhecida neste anúncio — escolha um ícone abaixo."}
@@ -139,13 +139,13 @@ export function ProductIconPicker({
               </div>
             </div>
             {selected === null && (
-              <Check className="h-4 w-4 text-[#D9381E] shrink-0" />
+              <Check className="h-4 w-4 text-[#EA3815] dark:text-[#FF4D2D] shrink-0" />
             )}
           </button>
 
           {/* Galeria de 16 Ícones */}
           <div className="space-y-2">
-            <p className="label-caps text-[#4B5563]">
+            <p className="label-caps text-[#475569] dark:text-[#94A3B8]">
               Ou escolha um ícone personalizado
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto p-0.5">
@@ -159,8 +159,8 @@ export function ProductIconPicker({
                     onClick={() => handleSave(opt.id)}
                     className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border p-3 text-center transition-all duration-state ${
                       active
-                        ? "border-2 border-[#D9381E] bg-[#FFF1EE]/70 shadow-xs"
-                        : "border-[#E5E7EB] bg-white hover:border-[#9CA3AF] hover:bg-[#F8F9FC]"
+                        ? "border-2 border-[#EA3815] bg-[#FFF1EE]/70 dark:bg-[#EA3815]/15 shadow-xs"
+                        : "border-[#E2E8F0] bg-white hover:border-[#CBD5E1] hover:bg-[#F6F8FC] dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
                     }`}
                   >
                     <span
@@ -169,7 +169,7 @@ export function ProductIconPicker({
                     >
                       <ProductGlyph iconId={opt.id} className="h-5 w-5" />
                     </span>
-                    <span className="text-[11px] font-semibold text-[#111318] leading-tight">
+                    <span className="text-[11px] font-semibold text-[#111827] dark:text-[#F8FAFC] leading-tight">
                       {opt.label}
                     </span>
                   </button>

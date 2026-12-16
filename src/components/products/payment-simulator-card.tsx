@@ -66,7 +66,7 @@ export function PaymentSimulatorCard({
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="space-y-1">
-            <Label htmlFor="sim-pix" className="text-xs text-[#4B5563]">
+            <Label htmlFor="sim-pix" className="text-xs text-[#475569] dark:text-[#94A3B8]">
               Desconto Pix (%)
             </Label>
             <Input
@@ -81,7 +81,7 @@ export function PaymentSimulatorCard({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="sim-cb" className="text-xs text-[#4B5563]">
+            <Label htmlFor="sim-cb" className="text-xs text-[#475569] dark:text-[#94A3B8]">
               Cashback (%)
             </Label>
             <Input
@@ -96,7 +96,7 @@ export function PaymentSimulatorCard({
             />
           </div>
           <div className="space-y-1">
-            <Label htmlFor="sim-inst" className="text-xs text-[#4B5563]">
+            <Label htmlFor="sim-inst" className="text-xs text-[#475569] dark:text-[#94A3B8]">
               Parcelas sem juros
             </Label>
             <Input
@@ -116,23 +116,23 @@ export function PaymentSimulatorCard({
           <div
             className={`rounded-xl border p-4 space-y-1.5 ${
               result.recommendation === "PIX"
-                ? "border-2 border-[#047857] bg-[#ECFDF5]/40"
-                : "border-[#E5E7EB] bg-[#F8F9FC]"
+                ? "border-2 border-[#047857] dark:border-[#22C55E]/60 bg-[#ECFDF5]/60 dark:bg-[#22C55E]/10"
+                : "border-[#E2E8F0] dark:border-white/10 bg-[#F6F8FC] dark:bg-white/5"
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#111318] flex items-center gap-1.5">
-                <QrCode className="h-4 w-4 text-[#047857]" />
+              <span className="text-xs font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                <QrCode className="h-4 w-4 text-[#047857] dark:text-[#22C55E]" />
                 À vista no Pix
               </span>
               {result.recommendation === "PIX" && (
                 <Badge variant="success">Vantagem</Badge>
               )}
             </div>
-            <p className="text-2xl font-extrabold font-price text-[#047857]">
+            <p className="text-2xl font-extrabold font-price text-[#047857] dark:text-[#22C55E]">
               {formatBRL(result.pixEffectiveCents)}
             </p>
-            <p className="text-[11px] text-[#4B5563] font-price">
+            <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] font-price">
               Paga {formatBRL(result.pixGrossCents)} • Cashback volta{" "}
               {formatBRL(result.pixCashbackCents)}
             </p>
@@ -142,32 +142,32 @@ export function PaymentSimulatorCard({
           <div
             className={`rounded-xl border p-4 space-y-1.5 ${
               result.recommendation === "INSTALLMENTS"
-                ? "border-2 border-[#1D4ED8] bg-[#EFF6FF]/50"
-                : "border-[#E5E7EB] bg-[#F8F9FC]"
+                ? "border-2 border-[#2563EB] dark:border-[#60A5FA]/60 bg-[#EFF6FF]/60 dark:bg-[#2563EB]/10"
+                : "border-[#E2E8F0] dark:border-white/10 bg-[#F6F8FC] dark:bg-white/5"
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#111318] flex items-center gap-1.5">
-                <CreditCard className="h-4 w-4 text-[#1D4ED8]" />
+              <span className="text-xs font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                <CreditCard className="h-4 w-4 text-[#2563EB] dark:text-[#60A5FA]" />
                 Parcelado {result.installmentsCount}x sem juros
               </span>
               {result.recommendation === "INSTALLMENTS" && (
                 <Badge variant="accent">Vantagem</Badge>
               )}
             </div>
-            <p className="text-2xl font-extrabold font-price text-[#111318]">
+            <p className="text-2xl font-extrabold font-price text-[#111827] dark:text-[#F8FAFC]">
               {result.installmentsCount}x {formatBRL(result.installmentMonthlyCents)}
             </p>
-            <p className="text-[11px] text-[#4B5563] font-price">
+            <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] font-price">
               Valor presente líq.: {formatBRL(result.installmentPresentValueCents)} • Cashback{" "}
               {formatBRL(result.installmentCashbackCents)}
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-[#4B5563] bg-[#F1F3F9] rounded-lg px-3 py-2 border border-[#E5E7EB]">
-          <strong className="text-[#111318]">Análise:</strong> {result.explanation} (diferença estimada de{" "}
-          <strong className="font-price text-[#111318]">
+        <p className="text-xs text-[#475569] dark:text-[#94A3B8] bg-[#F6F8FC] dark:bg-white/5 rounded-lg px-3 py-2 border border-[#E2E8F0] dark:border-white/10">
+          <strong className="text-[#111827] dark:text-[#F8FAFC]">Análise:</strong> {result.explanation} (diferença estimada de{" "}
+          <strong className="font-price text-[#111827] dark:text-[#F8FAFC]">
             {formatBRL(result.savingsWithRecommendedCents)}
           </strong>
           ).

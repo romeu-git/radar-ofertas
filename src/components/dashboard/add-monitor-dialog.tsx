@@ -180,27 +180,28 @@ export function AddMonitorDialog() {
           Monitorar produto
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-xl">
-        <DialogHeader>
+      <DialogContent className="max-w-xl w-[calc(100vw-2rem)]">
+        <DialogHeader className="min-w-0">
           <DialogTitle>Novo monitoramento por link</DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="break-words">
             Cole o link do produto (incluindo links curtos como{" "}
             <code className="font-mono text-xs">meli.la</code> ou{" "}
             <code className="font-mono text-xs">mercadolivre.com/sec</code>) e defina seu preço-alvo.
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4 mt-1">
+        <form onSubmit={handleSubmit} className="space-y-4 mt-1 min-w-0 w-full">
           {/* 1. URL do produto */}
-          <div className="space-y-2">
+          <div className="space-y-2 min-w-0">
             <Label htmlFor="product-url">URL do produto</Label>
-            <div className="flex gap-2">
+            <div className="flex gap-2 min-w-0">
               <Input
                 id="product-url"
                 type="url"
                 placeholder="https://produto.mercadolivre.com.br/MLB-..."
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
+                className="min-w-0 flex-1"
                 required
               />
               <Button
@@ -239,8 +240,8 @@ export function AddMonitorDialog() {
           </div>
 
           {preview && (
-            <div className="rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] dark:border-white/10 dark:bg-[#0B0F19]/70 p-4 space-y-3">
-              <div className="flex items-start gap-3">
+            <div className="min-w-0 w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F6F8FC] dark:border-white/10 dark:bg-[#0B0F19]/70 p-4 space-y-3">
+              <div className="flex items-start gap-3 min-w-0">
                 <ProductThumbnail
                   imageUrl={preview.metadata.imageUrl}
                   alt={preview.metadata.title}
@@ -283,12 +284,12 @@ export function AddMonitorDialog() {
                   </div>
                 </div>
               </div>
-              <div className="text-[11px] text-[#475569] dark:text-[#94A3B8] bg-white dark:bg-[#161C2C] rounded-lg border border-[#E2E8F0] dark:border-white/10 px-2.5 py-2 flex items-center gap-1.5 overflow-hidden">
+              <div className="w-full min-w-0 text-[11px] text-[#475569] dark:text-[#94A3B8] bg-white dark:bg-[#161C2C] rounded-lg border border-[#E2E8F0] dark:border-white/10 px-2.5 py-2 flex items-center gap-1.5 overflow-hidden">
                 <Link2 className="h-3.5 w-3.5 text-[#047857] dark:text-[#22C55E] shrink-0" />
                 <span className="font-semibold text-[#111827] dark:text-[#F8FAFC] shrink-0">
                   Link afiliado:
                 </span>
-                <span className="truncate font-mono">
+                <span className="min-w-0 flex-1 truncate font-mono">
                   {preview.affiliate.affiliateUrl}
                 </span>
               </div>

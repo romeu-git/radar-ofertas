@@ -73,7 +73,7 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[#E2E8F0] dark:border-white/10">
         <div className="space-y-1">
           <p className="label-caps text-[#D63010] dark:text-[#FF4D2D]">Auditoria de Mensageria</p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
             Histórico de Alertas &amp; Cooldown
           </h1>
           <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
@@ -108,11 +108,11 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
       {filtered.length === 0 ? (
         <Card>
           <CardContent className="p-10 text-center space-y-2">
-            <Bell className="h-8 w-8 mx-auto text-[#CBC6B8]" />
-            <p className="text-sm font-semibold text-[#111827]">
+            <Bell className="h-8 w-8 mx-auto text-[#94A3B8] dark:text-[#64748B]" />
+            <p className="text-sm font-semibold text-[#111827] dark:text-[#F8FAFC]">
               Nenhum log encontrado para este filtro.
             </p>
-            <p className="text-xs text-[#57534E]">
+            <p className="text-xs text-[#475569] dark:text-[#94A3B8]">
               Use o painel Worker &amp; Simulador para testar uma queda de preço e ver os alertas aparecerem aqui.
             </p>
           </CardContent>
@@ -130,25 +130,25 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
                       <Badge variant="secondary">{log.triggerReason}</Badge>
                     )}
                     {log.priceCents !== null && (
-                      <span className="text-xs font-bold text-[#111827] font-price">
+                      <span className="text-xs font-bold text-[#111827] dark:text-[#F8FAFC] font-price">
                         {formatBRL(log.priceCents)}
                       </span>
                     )}
                   </div>
-                  <span className="text-xs text-[#57534E] font-price">
+                  <span className="text-xs text-[#475569] dark:text-[#94A3B8] font-price">
                     {formatDateTimeBR(log.createdAt)}
                   </span>
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold text-[#111827]">
+                  <p className="text-sm font-semibold text-[#111827] dark:text-[#F8FAFC]">
                     {log.subject ?? "Notificação de monitoramento"}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#57534E] mt-0.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                     {log.message}
                   </p>
                   {log.errorMessage && (
-                    <p className="text-xs text-[#B91C1C] mt-1 font-medium">
+                    <p className="text-xs text-[#DC2626] dark:text-[#FCA5A5] mt-1 font-medium">
                       Erro: {log.errorMessage}
                     </p>
                   )}
@@ -175,7 +175,7 @@ export function AlertsClient({ logs }: { logs: AlertLogItem[] }) {
                         href={log.affiliateUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#065F46] hover:underline font-semibold"
+                        className="inline-flex items-center gap-1 text-[#047857] dark:text-[#22C55E] hover:underline font-semibold"
                       >
                         Link afiliado
                         <ExternalLink className="h-3 w-3" />

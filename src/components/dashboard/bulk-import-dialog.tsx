@@ -89,7 +89,7 @@ export function BulkImportDialog() {
               <button
                 type="button"
                 onClick={() => setUrlsText(SAMPLE_BULK)}
-                className="text-xs font-semibold text-[#D9381E] hover:underline"
+                className="text-xs font-semibold text-[#D63010] dark:text-[#FF4D2D] hover:underline"
               >
                 Preencher 3 exemplos
               </button>
@@ -132,24 +132,24 @@ export function BulkImportDialog() {
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-[#111318] cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-[#111827] dark:text-[#F8FAFC] cursor-pointer">
             <input
               type="checkbox"
               checked={notifyOnRestock}
               onChange={(e) => setNotifyOnRestock(e.target.checked)}
-              className="accent-[#D9381E]"
+              className="accent-[#EA3815]"
             />
             Avisar também quando um item esgotado voltar ao estoque
           </label>
 
           {results && (
-            <div className="rounded-lg border border-[#E5E7EB] bg-[#F8F9FC] p-3 space-y-1.5 max-h-48 overflow-y-auto">
+            <div className="rounded-lg border border-[#E2E8F0] dark:border-white/10 bg-[#F6F8FC] dark:bg-white/5 p-3 space-y-1.5 max-h-48 overflow-y-auto">
               {results.map((r, i) => (
                 <div
                   key={i}
-                  className="flex items-center justify-between gap-2 text-xs py-1 border-b border-[#E5E7EB] last:border-b-0"
+                  className="flex items-center justify-between gap-2 text-xs py-1 border-b border-[#E2E8F0] dark:border-white/10 last:border-b-0"
                 >
-                  <span className="truncate text-[#111318] font-medium">
+                  <span className="truncate text-[#111827] dark:text-[#F8FAFC] font-medium">
                     {r.title ?? r.url}
                   </span>
                   <Badge
@@ -181,7 +181,7 @@ export function BulkImportDialog() {
             </div>
           )}
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E5E7EB]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E8F0] dark:border-white/10">
             <Button
               type="button"
               variant="outline"

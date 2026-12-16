@@ -93,22 +93,22 @@ export function PriceHistoryChart({
               const point = payload[0].payload as (typeof data)[number];
               return (
                 <div className="rounded-xl border border-[#E2E8F0] dark:border-white/15 bg-white dark:bg-[#161C2C] p-3 shadow-md text-xs space-y-1">
-                  <p className="label-caps text-[#57534E]">{point.fullDate}</p>
-                  <p className="text-base font-bold text-[#111827] font-price">
+                  <p className="label-caps text-[#475569] dark:text-[#94A3B8]">{point.fullDate}</p>
+                  <p className="text-base font-bold text-[#111827] dark:text-[#F8FAFC] font-price">
                     {formatBRL(point.priceCents)}
                   </p>
                   {point.originalPriceCents &&
                     point.originalPriceCents > point.priceCents && (
-                      <p className="text-[#57534E] font-price">
+                      <p className="text-[#475569] dark:text-[#94A3B8] font-price">
                         Preço &ldquo;De&rdquo;:{" "}
                         <span className="line-through">
                           {formatBRL(point.originalPriceCents)}
                         </span>
                       </p>
                     )}
-                  <p className="text-[#57534E]">
+                  <p className="text-[#475569] dark:text-[#94A3B8]">
                     Estoque:{" "}
-                    <strong className="text-[#111827]">
+                    <strong className="text-[#111827] dark:text-[#F8FAFC]">
                       {point.inStock ? "Disponível" : "Indisponível"}
                     </strong>
                   </p>

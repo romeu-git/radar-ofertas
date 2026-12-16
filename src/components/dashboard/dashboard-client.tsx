@@ -12,13 +12,11 @@ import {
   Ticket,
   SlidersHorizontal,
   ChevronDown,
-  Flame,
   BellRing,
   Sparkles,
   LayoutGrid,
   List as ListIcon,
   LineChart,
-  ArrowUpRight,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -271,7 +269,7 @@ export function DashboardClient({
     <div className="space-y-6">
       {/* Cabeçalho limpo e espaçoso (referência Hostinger/Omnisend) */}
       <div className="space-y-1.5">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
           Seu Dashboard
         </h1>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pt-0.5">
@@ -477,20 +475,28 @@ export function DashboardClient({
             />
           </div>
 
-          {/* Alternador Grade ↔ Lista */}
+          {/* Alternador Grade ↔ Lista com indicador deslizante suave (motion) */}
           <div
             role="group"
             aria-label="Alternar visualização dos produtos"
-            className="inline-flex items-center rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C] p-0.5 shrink-0"
+            className="relative inline-grid grid-cols-2 items-center rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/90 dark:bg-[#161C2C] p-0.5 shrink-0"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 rounded-lg bg-[#111827] dark:bg-[#D63010] shadow-sm transition-transform duration-200 ease-out motion-reduce:transition-none"
+              style={{
+                width: "calc((100% - 4px) / 2)",
+                transform: `translateX(${viewMode === "grid" ? "0%" : "100%"})`,
+              }}
+            />
             <button
               type="button"
               onClick={() => handleChangeViewMode("grid")}
               aria-pressed={viewMode === "grid"}
               title="Visualização em Grade de Cards"
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                 viewMode === "grid"
-                  ? "bg-[#111827] text-white dark:bg-[#D63010]"
+                  ? "text-white"
                   : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
               }`}
             >
@@ -502,9 +508,9 @@ export function DashboardClient({
               onClick={() => handleChangeViewMode("list")}
               aria-pressed={viewMode === "list"}
               title="Visualização em Lista Horizontal"
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                 viewMode === "list"
-                  ? "bg-[#111827] text-white dark:bg-[#D63010]"
+                  ? "text-white"
                   : "text-[#475569] hover:text-[#111827] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]"
               }`}
             >
@@ -527,7 +533,7 @@ export function DashboardClient({
         </Card>
       ) : viewMode === "grid" ? (
         /* ==================== GRADE DE CARDS (RESPIRADA, FOCO NO PREÇO FINAL) ==================== */
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div key="grid-view" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 view-motion-in">
           {filtered.map((item) => {
             const isFake = item.intelligence.fakePromo.isFakePromo;
             const isAllTimeLow = item.intelligence.isAtAllTimeLow && !isFake;
@@ -548,20 +554,13 @@ export function DashboardClient({
                   }
                 }}
                 className={`perf-list-item card-lift overflow-hidden flex flex-col justify-between transition-all duration-state ${
-                  isBestDeal
-                    ? "ring-2 ring-[#EA3815]/50 dark:ring-[#FF4D2D]/60 shadow-[0_12px_32px_rgba(234,56,21,0.14)]"
-                    : ""
+                  isBestDeal ? "hot-deal-card pl-1.5" : ""
                 }`}
               >
                 <div>
-                  {/* Faixa de Oferta Quente (sem colorir o card com cor de loja) */}
+                  {/* Faixa discreta de Oferta Quente (o efeito de fogo fica em toda a borda esquerda) */}
                   {isBestDeal && (
-                    <div className="px-5 py-2 bg-[#111827] dark:bg-[#0B0F19] border-b border-white/10 flex items-center gap-2 text-xs font-bold text-white">
-                      <Flame
-                        className={`h-4 w-4 text-[#FF4D2D] shrink-0 motion-reduce:animate-none ${
-                          flameOn ? "flame-active" : ""
-                        }`}
-                      />
+                    <div className="px-5 py-2 bg-[#111827] dark:bg-[#0B0F19] border-b border-white/10 flex items-center text-xs font-bold text-white">
                       <span>Oferta quente — melhor preço efetivo</span>
                     </div>
                   )}
@@ -694,19 +693,6 @@ export function DashboardClient({
                       <BellRing className="h-4 w-4" />
                     </Button>
                     <Button
-                      variant="ghost"
-                      size="icon"
-                      asChild
-                      title="Detalhes, histórico e simulador Pix/parcelas"
-                    >
-                      <Link
-                        href={`/products/${item.product.id}`}
-                        aria-label="Ver detalhes do produto"
-                      >
-                        <ArrowUpRight className="h-4 w-4" />
-                      </Link>
-                    </Button>
-                    <Button
                       type="button"
                       variant="ghost"
                       size="icon"
@@ -726,7 +712,7 @@ export function DashboardClient({
         </div>
       ) : (
         /* ==================== LISTA HORIZONTAL ==================== */
-        <div className="space-y-3">
+        <div key="list-view" className="space-y-3 view-motion-in">
           {filtered.map((item) => {
             const isFake = item.intelligence.fakePromo.isFakePromo;
             const isAllTimeLow = item.intelligence.isAtAllTimeLow && !isFake;
@@ -747,18 +733,11 @@ export function DashboardClient({
                   }
                 }}
                 className={`perf-list-item overflow-hidden transition-all duration-state ${
-                  isBestDeal
-                    ? "ring-2 ring-[#EA3815]/50 dark:ring-[#FF4D2D]/60 shadow-[0_10px_28px_rgba(234,56,21,0.12)]"
-                    : ""
+                  isBestDeal ? "hot-deal-card pl-1.5" : ""
                 }`}
               >
                 {isBestDeal && (
-                  <div className="px-5 py-1.5 bg-[#111827] dark:bg-[#0B0F19] border-b border-white/10 flex items-center gap-2 text-xs font-bold text-white">
-                    <Flame
-                      className={`h-3.5 w-3.5 text-[#FF4D2D] shrink-0 motion-reduce:animate-none ${
-                        flameOn ? "flame-active" : ""
-                      }`}
-                    />
+                  <div className="px-5 py-1.5 bg-[#111827] dark:bg-[#0B0F19] border-b border-white/10 flex items-center text-xs font-bold text-white">
                     <span>Oferta quente — melhor preço efetivo</span>
                   </div>
                 )}
@@ -875,19 +854,6 @@ export function DashboardClient({
                         aria-label="Editar alerta"
                       >
                         <BellRing className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        asChild
-                        title="Detalhes completos e simulador Pix/parcelas"
-                      >
-                        <Link
-                          href={`/products/${item.product.id}`}
-                          aria-label="Ver detalhes do produto"
-                        >
-                          <ArrowUpRight className="h-4 w-4" />
-                        </Link>
                       </Button>
                       <Button
                         type="button"

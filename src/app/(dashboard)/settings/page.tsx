@@ -60,7 +60,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl space-y-6">
       <div className="space-y-1 pb-5 border-b border-[#E2E8F0] dark:border-white/10">
         <p className="label-caps text-[#D63010] dark:text-[#FF4D2D]">Preferências de Conta</p>
-        <h1 className="text-2xl font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
           Canais de Notificação &amp; Perfil
         </h1>
         <p className="text-sm text-[#475569] dark:text-[#94A3B8]">
@@ -77,7 +77,7 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-sm text-[#57534E]">Carregando...</p>
+            <p className="text-sm text-[#475569] dark:text-[#94A3B8]">Carregando...</p>
           ) : (
             <form onSubmit={handleSave} className="space-y-4">
               <div className="space-y-1.5">
@@ -94,7 +94,7 @@ export default function SettingsPage() {
                   htmlFor="settings-email"
                   className="flex items-center gap-1.5"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#57534E]" />
+                  <Mail className="h-3.5 w-3.5 text-[#475569] dark:text-[#94A3B8]" />
                   E-mail (alertas e resumos)
                 </Label>
                 <Input id="settings-email" value={email} disabled />
@@ -120,7 +120,7 @@ export default function SettingsPage() {
                   htmlFor="settings-wa"
                   className="flex items-center gap-1.5"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#065F46]" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[#047857] dark:text-[#22C55E]" />
                   WhatsApp (somente alertas instantâneos)
                 </Label>
                 <Input

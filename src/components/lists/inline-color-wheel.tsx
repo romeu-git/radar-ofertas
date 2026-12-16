@@ -213,15 +213,15 @@ export function InlineColorWheel({
   const markerY = wheelSize / 2 + Math.sin(rad) * markerRadius;
 
   return (
-    <div className="rounded-xl border border-black/10 bg-white/75 backdrop-blur-sm p-3 flex items-center justify-between gap-3">
+    <div className="rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-white/85 dark:bg-[#0B0F19]/80 backdrop-blur-sm p-3 flex items-center justify-between gap-3">
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex items-center gap-2">
           <span
-            className="h-4 w-4 rounded-full border border-black/15 shadow-inner shrink-0"
+            className="h-4 w-4 rounded-full border border-black/15 dark:border-white/20 shadow-inner shrink-0"
             style={{ backgroundColor: value }}
             aria-hidden="true"
           />
-          <span className="text-xs font-bold text-[#1C202A] truncate">
+          <span className="text-xs font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
             {label}
           </span>
         </div>
@@ -230,14 +230,14 @@ export function InlineColorWheel({
           type="text"
           value={hexInput}
           onChange={(e) => handleHexInputChange(e.target.value)}
-          placeholder="#5B5FC7"
+          placeholder="#EA3815"
           maxLength={7}
           aria-label={`Código hexadecimal de ${label}`}
-          className="w-full rounded-lg border border-black/15 bg-white px-2.5 py-1.5 font-mono text-xs font-semibold text-[#1C202A] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#5B5FC7]/40"
+          className="w-full rounded-lg border border-[#CBD5E1] dark:border-white/15 bg-white dark:bg-[#161C2C] px-2.5 py-1.5 font-mono text-xs font-semibold text-[#111827] dark:text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#EA3815]/30"
         />
 
         <div className="space-y-1">
-          <div className="flex items-center justify-between text-[10px] text-[#5A6275]">
+          <div className="flex items-center justify-between text-[10px] text-[#475569] dark:text-[#94A3B8]">
             <span>Brilho</span>
             <span className="font-mono">{Math.round(val * 100)}%</span>
           </div>
@@ -248,7 +248,7 @@ export function InlineColorWheel({
             value={Math.round(val * 100)}
             onChange={(e) => handleBrightnessChange(Number(e.target.value))}
             aria-label={`Brilho de ${label}`}
-            className="w-full h-1.5 rounded-full accent-[#1C202A] cursor-pointer"
+            className="w-full h-1.5 rounded-full accent-[#EA3815] cursor-pointer"
           />
         </div>
       </div>
