@@ -33,6 +33,7 @@ import { MarketplaceTag } from "@/components/ui/marketplace-tag";
 import { BuyWithCouponButton } from "@/components/deals/buy-with-coupon-button";
 import { AddMonitorDialog } from "@/components/dashboard/add-monitor-dialog";
 import { BulkImportDialog } from "@/components/dashboard/bulk-import-dialog";
+import { HotDealEdgeFlames } from "@/components/dashboard/hot-deal-edge-flames";
 import { ProductIconPicker } from "@/components/products/product-icon-picker";
 import { EditMonitorForm } from "@/components/products/edit-monitor-form";
 import {
@@ -543,20 +544,21 @@ export function DashboardClient({
               computeCleanDiscount(item);
 
             return (
-              <Card
-                key={item.id}
-                onMouseEnter={() => {
-                  if (isBestDeal && !flameTriggeredIds[item.id]) {
-                    setFlameTriggeredIds((prev) => ({
-                      ...prev,
-                      [item.id]: true,
-                    }));
-                  }
-                }}
-                className={`perf-list-item card-lift overflow-hidden flex flex-col justify-between transition-all duration-state ${
-                  isBestDeal ? "hot-deal-card pl-1.5" : ""
-                }`}
-              >
+              <div key={item.id} className="relative flex flex-col">
+                {isBestDeal && <HotDealEdgeFlames />}
+                <Card
+                  onMouseEnter={() => {
+                    if (isBestDeal && !flameTriggeredIds[item.id]) {
+                      setFlameTriggeredIds((prev) => ({
+                        ...prev,
+                        [item.id]: true,
+                      }));
+                    }
+                  }}
+                  className={`perf-list-item card-lift overflow-hidden flex flex-col justify-between flex-1 transition-all duration-state ${
+                    isBestDeal ? "hot-deal-card" : ""
+                  }`}
+                >
                 <div>
                   {/* Faixa discreta de Oferta Quente (o efeito de fogo fica em toda a borda esquerda) */}
                   {isBestDeal && (
@@ -707,6 +709,7 @@ export function DashboardClient({
                   </div>
                 </div>
               </Card>
+              </div>
             );
           })}
         </div>
@@ -722,20 +725,21 @@ export function DashboardClient({
               computeCleanDiscount(item);
 
             return (
-              <Card
-                key={item.id}
-                onMouseEnter={() => {
-                  if (isBestDeal && !flameTriggeredIds[item.id]) {
-                    setFlameTriggeredIds((prev) => ({
-                      ...prev,
-                      [item.id]: true,
-                    }));
-                  }
-                }}
-                className={`perf-list-item overflow-hidden transition-all duration-state ${
-                  isBestDeal ? "hot-deal-card pl-1.5" : ""
-                }`}
-              >
+              <div key={item.id} className="relative">
+                {isBestDeal && <HotDealEdgeFlames compact />}
+                <Card
+                  onMouseEnter={() => {
+                    if (isBestDeal && !flameTriggeredIds[item.id]) {
+                      setFlameTriggeredIds((prev) => ({
+                        ...prev,
+                        [item.id]: true,
+                      }));
+                    }
+                  }}
+                  className={`perf-list-item overflow-hidden transition-all duration-state ${
+                    isBestDeal ? "hot-deal-card" : ""
+                  }`}
+                >
                 {isBestDeal && (
                   <div className="px-5 py-1.5 bg-[#111827] dark:bg-[#0B0F19] border-b border-white/10 flex items-center text-xs font-bold text-white">
                     <span>Oferta quente — melhor preço efetivo</span>
@@ -871,6 +875,7 @@ export function DashboardClient({
                   </div>
                 </div>
               </Card>
+              </div>
             );
           })}
         </div>
